@@ -60,7 +60,7 @@ def setup(at, na, xc):
         nA_atoms = mol.natm//2
         indA = np.array([1.0 if pop[:nA_atoms, p].sum() > 0.5 else 0.0 for p in range(na)])
     return dict(mol=mol, C=C, k=k, pr=pr, S=S, pop=pop, indA=indA,
-                M_eigs=x.copy())
+                M=M, M_eigs=x.copy())
 
 
 def rot(z, na, pr, S, mode):
@@ -114,12 +114,14 @@ def sample(at, na, ne, mode, occ, seed, xc, NS):
     b = []
     q = []
     nA = []
+    Ds = []
     h = k.get_hcore()
     for z, (oa, ob) in zip(Z, itertools.cycle(occ)):
         D = []
         for j, o in ((0, oa), (1, ob)):
             qq = rot(z[j*na*na:(j+1)*na*na], na, pr, S, mode)[:, list(o)]
             D.append(qq@qq.T)
+        Ds.append(D)
         P = np.array([C@d@C.T for d in D])
         v = k.get_veff(mol, P)
         e = np.einsum('ij,sji->', h, P) + v.ecoul + v.exc + mol.energy_nuc()
@@ -137,7 +139,8 @@ def sample(at, na, ne, mode, occ, seed, xc, NS):
     nA = np.array(nA)
     q = np.array(q)
     return dict(A=A, b=b, q=q, nA=nA, na=na, ne=ne, indA=indA,
-                M_eigs=st['M_eigs'], pop=st['pop'], S=st['S'])
+                M_eigs=st['M_eigs'], M=st['M'], pr=st['pr'], pop=st['pop'], S=st['S'],
+                mol=mol, C=C, k=k, Ds=Ds)
 
 
 def fit_solve(sample_d, eps=None):

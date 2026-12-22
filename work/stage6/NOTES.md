@@ -58,4 +58,40 @@ Running record of runs, failed runs, deviations and surprises.  Updated as work 
   ns=1024, seed 1, 5 bond lengths, both functionals) saved in
   `results/two_atom/two_atom_scan1.json`.  With this sampling, eps below 0.04 Ha leaves
   Neff ~ 10-30 and the fit degrades; eps 0.05-0.5 Ha changes the spectrum smoothly.
-- Weighted fragment scan (`task2_scan.py`): running.
+- Weighted fragment scan (`task2_scan.py`, N=1024, local currents, seeds 1,2, lc_blyp and
+  pbe; `results/task2/task2_scan_local_1024.json`, `task2_scan.log`): for every eps in
+  [0.01, 0.5] Ha the fragment gates are missed.  Best excitation difference is about
+  -0.29 eV (lc_blyp, eps 0.1 seed 2) and -0.15 eV (pbe, eps 0.03 seed 1, but seed 2 gives
+  -0.65 eV); ground-state error stays 0.08-0.16 eV for eps >= 0.03 Ha, and below 0.04 Ha
+  Neff drops to 10-40 and the spectra become unstable.  A neutral-only fit (q_A = 0) at
+  eps 0.1 gives the same pair-vs-alone excitation offset as the full weighted fit
+  (-0.44 eV vs -0.44 eV lc_blyp seed 1), so charged fragments are not the cause.
+  Mechanism: the joint 4-orbital fit uses cross-fragment features to absorb the
+  non-two-body part of the DFA energy; its weighted residual is lower than that of the
+  embedded single-fragment operator (0.275 vs 0.328 eV at eps 0.1, lc_blyp seed 1).
+- Two-atom model calibration (`two_atom_calib.py`, neutral M_S = 0 manifold, USK energies,
+  exact full-basis FCI reference, 5 bond lengths, both functionals; RHF and RKS orbitals):
+  `results/two_atom/two_atom_calib16.json` and `two_atom_calib16_rks.json`,
+  `two_atom_calib_rks.log`.  Quadrature 16x16 vs 24x24 identical to 0.001 eV
+  (`two_atom_conv24.json`).  Aggregate error is smallest at eps = infinity (RHF: 1.041 eV;
+  RKS: 0.852 eV at infinity vs 0.840 eV at eps 0.5 Ha, flat) and grows monotonically as
+  eps decreases; excitation errors grow fastest.  Choice: eps = infinity (weight 1, no
+  occupation weighting).  The weight machinery remains implemented (`eps` in
+  `requant.evaluate` and `c_local.fit_solve`).
+- Hypothesis 3 (`cumulant.py`, `task2_h3.py`): the current matrix M partitions the four
+  active orbitals of the pair into [[0, 2], [1, 3]] (affinity threshold tol = 1e-4 of the
+  largest pair current).  Each fragment operator is fitted to fragment DFA energies (the
+  whole-molecule UKS energy of the fragment density minus other fragments' nuclear
+  attraction and nuclear repulsion); fragments are coupled by cross-fragment nuclear
+  attraction, exact two-body integrals (pq|rs) and the inter-fragment nuclear repulsion.
+  Same-seed (by construction) additivity: E(AB)-2E(A) and excitation difference are
+  1e-8 eV for lc_blyp and pbe, seeds 1,2, N=1024 (`results/task2/task2_h3_1024_1024.json`).
+  Independent-sample fragment fits (projected pair determinants) at N=1024:
+  lc_blyp seeds 1,2: dE -0.0415, +0.0090 eV, dexc +0.0056, -0.0212 eV;
+  pbe seeds 1,2: dE -0.0554, +0.0022 eV, dexc +0.0023, -0.0204 eV.  The residual deviation
+  is the sampling noise of the 1024-point Sobol sample (single-fragment fit ground energy
+  varies by 0.024-0.041 eV between seeds), not a coupling error.
+- `requant.py` extended: the full AO ERI tensor is no longer formed (orbital-block ao2mo
+  kernels with compact=False and scf.hf.get_jk), and the XC kernel screening is
+  accumulated over grid chunks, so molecules with more than 90 basis functions can be
+  treated.  Verified against the previous path on CH2O (identical to 1e-6 hartree).

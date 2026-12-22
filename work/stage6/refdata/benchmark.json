@@ -1,0 +1,475 @@
+{
+ "source": "Kossoski, Boggio-Pasqua, Loos, Jacquemin, J. Chem. Theory Comput. 20, 5655 (2024), Table 1",
+ "states": [
+  {
+   "id": 0,
+   "molecule": "Acrolein",
+   "state": "1A'",
+   "percent_T1": 75.0,
+   "kind": "P",
+   "tbe_pople": 8.034,
+   "tbe_avdz": 7.94,
+   "tbe_avtz": 7.928
+  },
+  {
+   "id": 1,
+   "molecule": "Benzene",
+   "state": "1E2g",
+   "percent_T1": 73.0,
+   "kind": "P",
+   "tbe_pople": 8.259,
+   "tbe_avdz": 8.211,
+   "tbe_avtz": 8.19
+  },
+  {
+   "id": 2,
+   "molecule": "Benzene",
+   "state": "1A1g",
+   "percent_T1": null,
+   "kind": "G",
+   "tbe_pople": 10.531,
+   "tbe_avdz": 10.36,
+   "tbe_avtz": 10.315
+  },
+  {
+   "id": 3,
+   "molecule": "Benzoquinone",
+   "state": "1Ag",
+   "percent_T1": 63.0,
+   "kind": "P",
+   "tbe_pople": 6.339,
+   "tbe_avdz": 6.381,
+   "tbe_avtz": 6.351
+  },
+  {
+   "id": 4,
+   "molecule": "Benzoquinone",
+   "state": "1B3u",
+   "percent_T1": 80.0,
+   "kind": "P",
+   "tbe_pople": 5.819,
+   "tbe_avdz": 5.67,
+   "tbe_avtz": 5.656
+  },
+  {
+   "id": 5,
+   "molecule": "Benzoquinone",
+   "state": "1B2g",
+   "percent_T1": 76.0,
+   "kind": "P",
+   "tbe_pople": 5.898,
+   "tbe_avdz": 5.766,
+   "tbe_avtz": 5.764
+  },
+  {
+   "id": 6,
+   "molecule": "Benzoquinone",
+   "state": "1Au",
+   "percent_T1": 75.0,
+   "kind": "P",
+   "tbe_pople": 6.2,
+   "tbe_avdz": 6.109,
+   "tbe_avtz": 6.083
+  },
+  {
+   "id": 7,
+   "molecule": "Benzoquinone",
+   "state": "1B1g",
+   "percent_T1": 70.0,
+   "kind": "P",
+   "tbe_pople": 6.529,
+   "tbe_avdz": 6.495,
+   "tbe_avtz": 6.469
+  },
+  {
+   "id": 8,
+   "molecule": "Benzoquinone",
+   "state": "1Ag",
+   "percent_T1": 0.0,
+   "kind": "G",
+   "tbe_pople": 4.665,
+   "tbe_avdz": 4.593,
+   "tbe_avtz": 4.566
+  },
+  {
+   "id": 9,
+   "molecule": "Beryllium",
+   "state": "1D",
+   "percent_T1": 31.0,
+   "kind": "G",
+   "tbe_pople": 8.038,
+   "tbe_avdz": 7.225,
+   "tbe_avtz": 7.151
+  },
+  {
+   "id": 10,
+   "molecule": "Borole",
+   "state": "1A1",
+   "percent_T1": 81.0,
+   "kind": "P",
+   "tbe_pople": 6.579,
+   "tbe_avdz": 6.489,
+   "tbe_avtz": 6.484
+  },
+  {
+   "id": 11,
+   "molecule": "Borole",
+   "state": "1A1",
+   "percent_T1": 20.0,
+   "kind": "G",
+   "tbe_pople": 4.711,
+   "tbe_avdz": 4.702,
+   "tbe_avtz": 4.708
+  },
+  {
+   "id": 12,
+   "molecule": "Butadiene",
+   "state": "1Ag",
+   "percent_T1": 75.0,
+   "kind": "P",
+   "tbe_pople": 6.556,
+   "tbe_avdz": 6.506,
+   "tbe_avtz": 6.515
+  },
+  {
+   "id": 13,
+   "molecule": "Carbon_dimer",
+   "state": "1Delta_g",
+   "percent_T1": 0.0,
+   "kind": "G",
+   "tbe_pople": 2.292,
+   "tbe_avdz": 2.213,
+   "tbe_avtz": 2.091
+  },
+  {
+   "id": 14,
+   "molecule": "Carbon_dimer",
+   "state": "1Sigma_g+",
+   "percent_T1": 0.0,
+   "kind": "G",
+   "tbe_pople": 2.509,
+   "tbe_avdz": 2.503,
+   "tbe_avtz": 2.42
+  },
+  {
+   "id": 15,
+   "molecule": "Carbon_dimer",
+   "state": "3Sigma_g-",
+   "percent_T1": 0.0,
+   "kind": "G",
+   "tbe_pople": 1.394,
+   "tbe_avdz": 1.315,
+   "tbe_avtz": 1.258
+  },
+  {
+   "id": 16,
+   "molecule": "Carbon_trimer",
+   "state": "1Pi_g",
+   "percent_T1": 77.0,
+   "kind": "P",
+   "tbe_pople": 4.042,
+   "tbe_avdz": 4.009,
+   "tbe_avtz": 4.008
+  },
+  {
+   "id": 17,
+   "molecule": "Carbon_trimer",
+   "state": "1Delta_g",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 5.263,
+   "tbe_avdz": 5.222,
+   "tbe_avtz": 5.23
+  },
+  {
+   "id": 18,
+   "molecule": "Carbon_trimer",
+   "state": "1Sigma_g+",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 5.924,
+   "tbe_avdz": 5.897,
+   "tbe_avtz": 5.908
+  },
+  {
+   "id": 19,
+   "molecule": "Criegees_Intermediate",
+   "state": "1A''",
+   "percent_T1": 80.0,
+   "kind": "P",
+   "tbe_pople": 2.474,
+   "tbe_avdz": 2.443,
+   "tbe_avtz": 2.403
+  },
+  {
+   "id": 20,
+   "molecule": "Criegees_Intermediate",
+   "state": "1A'",
+   "percent_T1": 80.0,
+   "kind": "P",
+   "tbe_pople": 3.807,
+   "tbe_avdz": 3.747,
+   "tbe_avtz": 3.715
+  },
+  {
+   "id": 21,
+   "molecule": "Cyclobutadiene",
+   "state": "1Ag",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 4.073,
+   "tbe_avdz": 4.046,
+   "tbe_avtz": 4.036
+  },
+  {
+   "id": 22,
+   "molecule": "Cyclopentadiene",
+   "state": "1A1",
+   "percent_T1": 79.0,
+   "kind": "P",
+   "tbe_pople": 6.522,
+   "tbe_avdz": 6.459,
+   "tbe_avtz": 6.451
+  },
+  {
+   "id": 23,
+   "molecule": "Cyclopentadienethione",
+   "state": "1A1",
+   "percent_T1": 52.0,
+   "kind": "P",
+   "tbe_pople": 5.366,
+   "tbe_avdz": 5.363,
+   "tbe_avtz": 5.329
+  },
+  {
+   "id": 24,
+   "molecule": "Cyclopentadienethione",
+   "state": "1B1",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 3.211,
+   "tbe_avdz": 3.195,
+   "tbe_avtz": 3.156
+  },
+  {
+   "id": 25,
+   "molecule": "Cyclopentadienethione",
+   "state": "1A1",
+   "percent_T1": 3.0,
+   "kind": "G",
+   "tbe_pople": 5.78,
+   "tbe_avdz": 5.615,
+   "tbe_avtz": 5.555
+  },
+  {
+   "id": 26,
+   "molecule": "Cyclopentadienethione",
+   "state": "3B1",
+   "percent_T1": 4.0,
+   "kind": "G",
+   "tbe_pople": 3.17,
+   "tbe_avdz": 3.152,
+   "tbe_avtz": 3.115
+  },
+  {
+   "id": 27,
+   "molecule": "Cyclopentadienone",
+   "state": "1A1",
+   "percent_T1": 50.0,
+   "kind": "P",
+   "tbe_pople": 6.85,
+   "tbe_avdz": 6.798,
+   "tbe_avtz": 6.714
+  },
+  {
+   "id": 28,
+   "molecule": "Cyclopentadienone",
+   "state": "1B1",
+   "percent_T1": 3.0,
+   "kind": "G",
+   "tbe_pople": 5.103,
+   "tbe_avdz": 5.038,
+   "tbe_avtz": 5.009
+  },
+  {
+   "id": 29,
+   "molecule": "Cyclopentadienone",
+   "state": "1A1",
+   "percent_T1": 74.0,
+   "kind": "G",
+   "tbe_pople": 5.826,
+   "tbe_avdz": 5.819,
+   "tbe_avtz": 5.795
+  },
+  {
+   "id": 30,
+   "molecule": "Cyclopentadienone",
+   "state": "3B1",
+   "percent_T1": 10.0,
+   "kind": "G",
+   "tbe_pople": 4.91,
+   "tbe_avdz": 4.844,
+   "tbe_avtz": 4.821
+  },
+  {
+   "id": 31,
+   "molecule": "Diazete",
+   "state": "1A1",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 6.726,
+   "tbe_avdz": 6.635,
+   "tbe_avtz": 6.605
+  },
+  {
+   "id": 32,
+   "molecule": "Ethylene",
+   "state": "1Ag",
+   "percent_T1": 20.0,
+   "kind": "G",
+   "tbe_pople": 13.387,
+   "tbe_avdz": 13.068,
+   "tbe_avtz": 12.899
+  },
+  {
+   "id": 33,
+   "molecule": "Formaldehyde",
+   "state": "1A1",
+   "percent_T1": 5.0,
+   "kind": "G",
+   "tbe_pople": 10.859,
+   "tbe_avdz": 10.422,
+   "tbe_avtz": 10.426
+  },
+  {
+   "id": 34,
+   "molecule": "Glyoxal",
+   "state": "1Ag",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 5.628,
+   "tbe_avdz": 5.522,
+   "tbe_avtz": 5.492
+  },
+  {
+   "id": 35,
+   "molecule": "Hexatriene",
+   "state": "1Ag",
+   "percent_T1": 65.0,
+   "kind": "P",
+   "tbe_pople": 5.471,
+   "tbe_avdz": 5.457,
+   "tbe_avtz": 5.435
+  },
+  {
+   "id": 36,
+   "molecule": "Naphthalene",
+   "state": "1Ag",
+   "percent_T1": 72.0,
+   "kind": "P",
+   "tbe_pople": 6.814,
+   "tbe_avdz": 6.767,
+   "tbe_avtz": 6.748
+  },
+  {
+   "id": 37,
+   "molecule": "Nitrosomethane",
+   "state": "1A'",
+   "percent_T1": 3.0,
+   "kind": "G",
+   "tbe_pople": 4.861,
+   "tbe_avdz": 4.816,
+   "tbe_avtz": 4.732
+  },
+  {
+   "id": 38,
+   "molecule": "Nitrous_acid",
+   "state": "1A'",
+   "percent_T1": 50.0,
+   "kind": "G",
+   "tbe_pople": 8.17,
+   "tbe_avdz": 8.057,
+   "tbe_avtz": 7.969
+  },
+  {
+   "id": 39,
+   "molecule": "Nitroxyl",
+   "state": "1A'",
+   "percent_T1": 0.0,
+   "kind": "G",
+   "tbe_pople": 4.511,
+   "tbe_avdz": 4.397,
+   "tbe_avtz": 4.333
+  },
+  {
+   "id": 40,
+   "molecule": "Octatetraene",
+   "state": "1Ag",
+   "percent_T1": 64.0,
+   "kind": "P",
+   "tbe_pople": 4.709,
+   "tbe_avdz": 4.694,
+   "tbe_avtz": 4.68
+  },
+  {
+   "id": 41,
+   "molecule": "Oxalyl_fluoride",
+   "state": "1Ag",
+   "percent_T1": 2.0,
+   "kind": "G",
+   "tbe_pople": 9.056,
+   "tbe_avdz": 8.976,
+   "tbe_avtz": 8.923
+  },
+  {
+   "id": 42,
+   "molecule": "Pyrazine",
+   "state": "1Ag",
+   "percent_T1": 71.0,
+   "kind": "P",
+   "tbe_pople": 8.582,
+   "tbe_avdz": 8.56,
+   "tbe_avtz": 8.48
+  },
+  {
+   "id": 43,
+   "molecule": "Pyrazine",
+   "state": "1Ag",
+   "percent_T1": 12.0,
+   "kind": "G",
+   "tbe_pople": 8.049,
+   "tbe_avdz": 7.986,
+   "tbe_avtz": 7.904
+  },
+  {
+   "id": 44,
+   "molecule": "Tetrazine",
+   "state": "1Ag",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 5.035,
+   "tbe_avdz": 4.991,
+   "tbe_avtz": 4.951
+  },
+  {
+   "id": 45,
+   "molecule": "Tetrazine",
+   "state": "1B3g",
+   "percent_T1": 1.0,
+   "kind": "G",
+   "tbe_pople": 6.282,
+   "tbe_avdz": 6.25,
+   "tbe_avtz": 6.215
+  },
+  {
+   "id": 46,
+   "molecule": "Tetrazine",
+   "state": "3B3g",
+   "percent_T1": 6.0,
+   "kind": "G",
+   "tbe_pople": 5.919,
+   "tbe_avdz": 5.866,
+   "tbe_avtz": 5.848
+  }
+ ]
+}

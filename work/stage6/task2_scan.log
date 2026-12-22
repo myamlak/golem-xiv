@@ -1,0 +1,56 @@
+== lc_blyp local seed 1 N=1024 (69s sampling)
+  eps   None: dE +0.065 exc alone 2.677 pair 2.123 diff -0.554 | rms 0.263 0.320 Neff 1024
+  eps    0.5: dE +0.079 exc alone 2.725 pair 2.219 diff -0.506 | rms 0.266 0.324 Neff 813
+  eps    0.3: dE +0.080 exc alone 2.759 pair 2.272 diff -0.486 | rms 0.271 0.331 Neff 614
+  eps    0.2: dE +0.081 exc alone 2.796 pair 2.327 diff -0.469 | rms 0.277 0.343 Neff 419
+  eps   0.15: dE +0.083 exc alone 2.827 pair 2.370 diff -0.457 | rms 0.285 0.359 Neff 296
+  eps    0.1: dE +0.086 exc alone 2.877 pair 2.436 diff -0.441 | rms 0.300 0.396 Neff 165
+  eps  0.075: dE +0.079 exc alone 2.914 pair 2.489 diff -0.425 | rms 0.315 0.431 Neff 97
+  eps   0.05: dE +0.024 exc alone 2.968 pair 2.619 diff -0.349 | rms 0.347 0.486 Neff 36
+  eps   0.04: dE -0.035 exc alone 3.000 pair 2.753 diff -0.247 | rms 0.374 0.524 Neff 19
+  eps   0.03: dE -0.124 exc alone 3.048 pair 2.954 diff -0.094 | rms 4.725 0.721 Neff 10
+  eps   0.02: dE -0.210 exc alone 3.147 pair 3.087 diff -0.060 | rms 4.784 9.126 Neff 5
+  eps   0.01: dE +0.296 exc alone 3.660 pair 2.231 diff -1.429 | rms 4.815 9.901 Neff 3
+  eps  0.005: dE +0.980 exc alone 3.943 pair 2.172 diff -1.770 | rms 4.809 8.278 Neff 2
+== lc_blyp local seed 2 N=1024 (64s sampling)
+  eps   None: dE +0.131 exc alone 2.671 pair 2.151 diff -0.520 | rms 0.256 0.325 Neff 1024
+  eps    0.5: dE +0.157 exc alone 2.720 pair 2.271 diff -0.449 | rms 0.260 0.329 Neff 815
+  eps    0.3: dE +0.146 exc alone 2.753 pair 2.359 diff -0.395 | rms 0.264 0.335 Neff 616
+  eps    0.2: dE +0.124 exc alone 2.791 pair 2.459 diff -0.333 | rms 0.270 0.345 Neff 418
+  eps   0.15: dE +0.107 exc alone 2.824 pair 2.525 diff -0.299 | rms 0.277 0.358 Neff 292
+  eps    0.1: dE +0.097 exc alone 2.877 pair 2.586 diff -0.291 | rms 0.292 0.391 Neff 160
+  eps  0.075: dE +0.107 exc alone 2.919 pair 2.616 diff -0.303 | rms 0.307 0.425 Neff 96
+  eps   0.05: dE +0.128 exc alone 2.981 pair 2.653 diff -0.328 | rms 0.342 0.480 Neff 40
+  eps   0.04: dE +0.127 exc alone 3.016 pair 2.658 diff -0.359 | rms 0.373 0.520 Neff 24
+  eps   0.03: dE +0.104 exc alone 3.066 pair 2.601 diff -0.465 | rms 4.730 0.782 Neff 13
+  eps   0.02: dE +0.055 exc alone 3.158 pair 2.455 diff -0.703 | rms 4.784 9.239 Neff 7
+  eps   0.01: dE +0.260 exc alone 3.669 pair 2.438 diff -1.231 | rms 4.805 9.349 Neff 3
+  eps  0.005: dE +1.173 exc alone 3.936 pair 1.988 diff -1.948 | rms 4.802 8.369 Neff 2
+== pbe local seed 1 N=1024 (61s sampling)
+  eps   None: dE +0.086 exc alone 2.525 pair 1.811 diff -0.714 | rms 0.379 0.476 Neff 1024
+  eps    0.5: dE +0.099 exc alone 2.582 pair 1.935 diff -0.647 | rms 0.383 0.481 Neff 815
+  eps    0.3: dE +0.101 exc alone 2.621 pair 2.003 diff -0.618 | rms 0.389 0.491 Neff 618
+  eps    0.2: dE +0.106 exc alone 2.664 pair 2.073 diff -0.592 | rms 0.399 0.510 Neff 427
+  eps   0.15: dE +0.113 exc alone 2.702 pair 2.127 diff -0.575 | rms 0.411 0.534 Neff 305
+  eps    0.1: dE +0.129 exc alone 2.762 pair 2.204 diff -0.558 | rms 0.436 0.591 Neff 173
+  eps  0.075: dE +0.131 exc alone 2.809 pair 2.264 diff -0.544 | rms 0.458 0.646 Neff 103
+  eps   0.05: dE +0.083 exc alone 2.880 pair 2.417 diff -0.462 | rms 0.497 0.736 Neff 38
+  eps   0.04: dE +0.020 exc alone 2.925 pair 2.584 diff -0.341 | rms 0.525 0.808 Neff 20
+  eps   0.03: dE -0.091 exc alone 2.998 pair 2.847 diff -0.151 | rms 4.790 1.055 Neff 10
+  eps   0.02: dE -0.254 exc alone 3.171 pair 2.985 diff -0.186 | rms 4.870 9.326 Neff 5
+  eps   0.01: dE +0.548 exc alone 4.214 pair 1.756 diff -2.458 | rms 4.939 10.590 Neff 3
+  eps  0.005: dE +1.611 exc alone 5.088 pair 2.501 diff -2.587 | rms 4.963 8.444 Neff 2
+== pbe local seed 2 N=1024 (39s sampling)
+  eps   None: dE +0.152 exc alone 2.511 pair 1.863 diff -0.648 | rms 0.370 0.489 Neff 1024
+  eps    0.5: dE +0.183 exc alone 2.568 pair 2.019 diff -0.549 | rms 0.374 0.493 Neff 817
+  eps    0.3: dE +0.168 exc alone 2.608 pair 2.139 diff -0.469 | rms 0.379 0.501 Neff 621
+  eps    0.2: dE +0.138 exc alone 2.653 pair 2.278 diff -0.375 | rms 0.389 0.516 Neff 426
+  eps   0.15: dE +0.114 exc alone 2.692 pair 2.373 diff -0.319 | rms 0.400 0.536 Neff 301
+  eps    0.1: dE +0.103 exc alone 2.758 pair 2.451 diff -0.306 | rms 0.423 0.585 Neff 168
+  eps  0.075: dE +0.122 exc alone 2.810 pair 2.474 diff -0.336 | rms 0.445 0.638 Neff 102
+  eps   0.05: dE +0.164 exc alone 2.892 pair 2.478 diff -0.413 | rms 0.485 0.722 Neff 42
+  eps   0.04: dE +0.170 exc alone 2.942 pair 2.462 diff -0.481 | rms 0.517 0.777 Neff 25
+  eps   0.03: dE +0.145 exc alone 3.019 pair 2.369 diff -0.650 | rms 4.797 1.040 Neff 13
+  eps   0.02: dE +0.021 exc alone 3.182 pair 2.245 diff -0.937 | rms 4.872 9.427 Neff 7
+  eps   0.01: dE +0.383 exc alone 4.228 pair 2.419 diff -1.809 | rms 4.942 9.567 Neff 3
+  eps  0.005: dE +1.906 exc alone 5.099 pair 1.989 diff -3.110 | rms 4.993 8.522 Neff 2
