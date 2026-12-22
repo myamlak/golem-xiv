@@ -1,0 +1,17 @@
+full: 40 widths, max |E(24k)-E(48k)| = 1.92e-06  5.7s
+mu 0.2: done  19.5s  max |dE_lr| 1.29e-06
+mu 0.3: done  34.4s  max |dE_lr| 1.50e-06
+mu 0.4: done  50.7s  max |dE_lr| 1.51e-06
+mu 0.5: done  63.9s  max |dE_lr| 2.03e-06
+mu 0.6: done  84.4s  max |dE_lr| 2.03e-06
+mu 0.8: done  119.8s  max |dE_lr| 2.03e-06
+mu 1.0: done  136.5s  max |dE_lr| 2.03e-06
+convergence: {
+ "n": 1.5466569691646725e-10,
+ "max_exact_full": 1.916602570872783e-06,
+ "max_exact_lr": 2.0322767113611917e-06,
+ "max_epair": 2.0322767113611917e-06,
+ "max_samewell_epair_diff": 0.0013411150142954575,
+ "seconds": 178.53034949302673
+}
+total time 178.53198671340942

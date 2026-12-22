@@ -1,0 +1,4 @@
+Gaussian one-orbital test: local err 3.55e-15, averaged err 6.39e-13, probe err 6.39e-13
+H atom one orbital: sBar - covariance max err 2.96e-11 (covariance diag [0.99085247 0.99085247 0.99085247])
+water minimal basis: two-pass vs explicit double integral max err 4.30e-16
+occupied rotation invariance max err 8.88e-16

@@ -1,0 +1,10 @@
+molecules scored 118 of 118 missing []
+--- N1
+N1 base alone: n=118 mean -62.08 MAE 62.08 max 155.1 | after shifts 4.06
+N1 base + long-range second order: n=118 mean -53.65 MAE 53.65 max 155.1 | after shifts 3.70
+--- cand1
+cand1 base alone: n=118 mean -60.94 MAE 65.13 max 295.1 | after shifts 7.53
+cand1 base + long-range second order: n=118 mean -52.50 MAE 58.20 max 287.2 | after shifts 7.36
+--- cand2
+cand2 base alone: n=118 mean -13.52 MAE 26.00 max 80.7 | after shifts 5.70
+cand2 base + long-range second order: n=118 mean -5.08 MAE 21.83 max 80.7 | after shifts 5.68

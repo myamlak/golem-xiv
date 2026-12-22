@@ -1,0 +1,20 @@
+mu 1e-06
+  He: Ec   30.94 exact   42.0 err  -26.3%
+  Be: Ec   65.53 exact   94.3 err  -30.5%
+  Ne: Ec  300.87 exact  390.5 err  -23.0%
+  Mg: Ec  353.29 exact  438.3 err  -19.4%
+  Ar: Ec  619.09 exact  722.2 err  -14.3%
+  mean abs err 22.69514713514011
+mu 0.4
+  He: Ec   29.87 exact   42.0 err  -28.9%
+  Be: Ec   61.63 exact   94.3 err  -34.6%
+  Ne: Ec  286.54 exact  390.5 err  -26.6%
+  Mg: Ec  336.53 exact  438.3 err  -23.2%
+  Ar: Ec  589.06 exact  722.2 err  -18.4%
+  mean abs err 26.359511202035634
+L9 reserve mu=0
+H-: reserve   23.93 exact   39.94 mHa err  -40.1%
+He: reserve   30.89 exact   42.20 mHa err  -26.8%
+Li+: reserve   33.09 exact   43.53 mHa err  -24.0%
+Be2+: reserve   34.14 exact   44.31 mHa err  -23.0%
+H2: reserve   30.22 exact   41.01 mHa err  -26.3%
