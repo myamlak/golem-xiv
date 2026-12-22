@@ -1,0 +1,18 @@
+RR=6 XC=hf Ar2                    ref   -0.28 | PBE    0.00 | EXX    0.000 field   -0.0183 total   -0.018 | ng 14140 naux 116
+RR=4.5 XC=hf Ar2                    ref   -0.28 | PBE    0.02 | EXX    0.017 field   -0.1502 total   -0.133 | ng 14176 naux 116
+RR=3.76 XC=hf Ar2                    ref   -0.28 | PBE    0.26 | EXX    0.263 field   -0.5907 total   -0.327 | ng 14172 naux 116
+RR=3.5 XC=hf Ar2                    ref   -0.28 | PBE    0.68 | EXX    0.684 field   -0.9974 total   -0.314 | ng 14172 naux 116
+NOAVG=1 XC=pbe He    C6     2.81 ref     1.46  +92%  Ec field -0.0137
+NOAVG=1 XC=pbe Be    C6   608.07 ref   214.00 +184%  Ec field -0.0299
+NOAVG=1 XC=pbe Ne    C6    11.62 ref     6.38  +82%  Ec field -0.1752
+NOAVG=1 XC=pbe Mg    C6  1750.40 ref   627.00 +179%  Ec field -0.2012
+NOAVG=1 XC=pbe Ar    C6   136.08 ref    64.30 +112%  Ec field -0.3747
+RR=8 XC=hf Ar2                    ref   -0.28 | PBE   -0.00 | EXX   -0.000 field   -0.0018 total   -0.002 | ng 14094 naux 116
+RR=11 XC=hf Ar2                    ref   -0.28 | PBE   -0.00 | EXX   -0.000 field   -0.0000 total   -0.000 | ng 13978 naux 116
+NOAVG=1 XC=hf Ar2                    ref   -0.28 | PBE    0.26 | EXX    0.263 field   -1.2882 total   -1.025 | ng 14172 naux 116
+NOAVG=1 XC=pbe H2    C6    23.15 ref    12.10  +91%  Ec field -0.0143
+NOAVG=1 XC=pbe N2    C6   136.00 ref    73.30  +86%  Ec field -0.2439
+NOAVG=1 XC=pbe H2O   C6    90.76 ref    45.30 +100%  Ec field -0.1642
+NOAVG=1 XC=pbe C2H2  C6   404.78 ref   204.10  +98%  Ec field -0.2224
+NOAVG=1 XC=hf Hmet4 C6   174.66 ref    97.06  +80%  Ec field -0.0409
+NOAVG=1 XC=hf Hmet8 C6  1050.96 ref   697.54  +51%  Ec field -0.1164

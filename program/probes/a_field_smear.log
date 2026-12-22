@@ -1,0 +1,33 @@
+He    C6     1.35 ref     1.46   -7%  Ec field -0.0141
+Be    C6   272.58 ref   214.00  +27%  Ec field -0.0343
+H2    C6    11.50 ref    12.10   -5%  Ec field -0.0135
+Ne    C6     4.53 ref     6.38  -29%  Ec field -0.2006
+Mg    C6   657.25 ref   627.00   +5%  Ec field -0.2579
+Ar    C6    59.09 ref    64.30   -8%  Ec field -0.4526
+HF    C6    14.16 ref    19.00  -25%  Ec field -0.1967
+H2O   C6    35.55 ref    45.30  -22%  Ec field -0.1839
+N2    C6    71.94 ref    73.30   -2%  Ec field -0.2746
+CO    C6    72.47 ref    81.40  -11%  Ec field -0.2694
+CO2   C6   142.78 ref   158.70  -10%  Ec field -0.5116
+Ar2                    ref   -0.28 | PBE   -0.09 | EXX    0.37 field   -0.88 total   -0.51 | ng 14486 naux 116
+C2H2  C6   200.60 ref   204.10   -2%  Ec field -0.2561
+Water_dimer            ref   -5.02 | PBE   -4.99 | EXX   -2.72 field   -2.95 total   -5.67 | ng 41950 naux 256
+Methane_dimer          ref   -0.53 | PBE   -0.09 | EXX    0.52 field   -1.19 total   -0.67 | ng 69874 naux 392
+Hmet4 C6   115.25 ref    97.06  +19%  Ec field -0.0451
+CH4   C6   113.30 ref   129.70  -13%  Ec field -0.1476
+H2x4  C6   252.63 ref   208.13  +21%  Ec field -0.0793
+NH3   C6    72.46 ref    89.00  -19%  Ec field -0.1672
+HCl   C6   123.60 ref   130.40   -5%  Ec field -0.4458
+Hmet8 C6  1005.28 ref   697.54  +44%  Ec field -0.1420
+H2S   C6   222.10 ref   216.80   +2%  Ec field -0.4270
+H2x2  C6    52.04 ref    47.39  +10%  Ec field -0.0342
+Kr    C6   123.80 ref   129.60   -4%  Ec field -1.5156
+Cl2   C6   394.07 ref   389.20   +1%  Ec field -0.9434
+CS2   C6  1121.98 ref   871.10  +29%  Ec field -1.1540
+C2H4  C6   278.20 ref   300.20   -7%  Ec field -0.2737
+C2H6  C6   340.25 ref   381.80  -11%  Ec field -0.2937
+Hmet16 C6 12940.68 ref  6904.58  +87%  Ec field -0.3952
+H2x8  C6  1187.84 ref   896.77  +32%  Ec field -0.1725
+SM=0.5 AN=0 Ar2                    ref   -0.28 | PBE   -0.09 | EXX    0.37 field   -1.14 total   -0.77 | ng 14486 naux 116
+SM=2 AN=0 Ar2                    ref   -0.28 | PBE   -0.09 | EXX    0.37 field   -0.65 total   -0.27 | ng 14486 naux 116
+SM=1 AN=3 Ar2                    ref   -0.28 | PBE   -0.09 | EXX    0.37 field   -0.87 total   -0.50 | ng 14486 naux 170

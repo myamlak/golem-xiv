@@ -1,0 +1,60 @@
+H2x1   ref     0.0 | LT-field C6     12.80 /N^2 3.200 a0 7.13 [7.  7.  7.3] | VV-gap field C6     11.42 /N^2 2.855 a0 5.19
+Hmet4  ref     0.0 | LT-field C6    109.80 /N^2 6.862 a0 24.44 [23.1 23.1 27.2] | VV-gap field C6     79.69 /N^2 4.981 a0 16.79
+H2x4   ref     0.0 | LT-field C6    229.47 /N^2 3.585 a0 29.81 [27.3 27.3 34.7] | VV-gap field C6    253.08 /N^2 3.954 a0 28.44
+Hmet8  ref     0.0 | LT-field C6    668.22 /N^2 10.441 a0 69.48 [61.5 61.5 85.4] | VV-gap field C6    382.41 /N^2 5.975 a0 57.44
+He     ref     1.5 | LT-field C6      1.64 /N^2 0.409 a0 1.88 [1.9 1.9 1.9] | VV-gap field C6      1.47 /N^2 0.369 a0 1.35
+Ne     ref     6.4 | LT-field C6      6.52 /N^2 0.065 a0 3.53 [3.5 3.5 3.5] | VV-gap field C6      9.97 /N^2 0.100 a0 3.22
+Be     ref   214.0 | LT-field C6    293.12 /N^2 18.320 a0 53.39 [53.4 53.4 53.4] | VV-gap field C6    236.79 /N^2 14.800 a0 38.72
+Mg     ref   627.0 | LT-field C6    751.46 /N^2 5.218 a0 98.72 [98.7 98.7 98.7] | VV-gap field C6    482.56 /N^2 3.351 a0 60.75
+Ar     ref    64.3 | LT-field C6     76.47 /N^2 0.236 a0 16.03 [16. 16. 16.] | VV-gap field C6     89.86 /N^2 0.277 a0 13.08
+H2     ref    12.1 | LT-field C6     13.11 /N^2 3.277 a0 7.11 [7.  7.  7.3] | VV-gap field C6     11.68 /N^2 2.920 a0 5.30
+Traceback (most recent call last):
+  File "/mnt/project-files/dft-tddft/probes/a_field_coupled.py", line 21, in <module>
+    v=np.array([dP[a].T@chi for a in range(3)]); al.append(np.eye(3)*chi.sum()-v@sl.solve(S,v.T,assume_a='pos'))
+                                                                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/linalg/_basic.py", line 262, in solve
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+    raise LinAlgError(
+        f"A singular matrix detected: slice(s) {singular} are singular."
+    )
+numpy.linalg.LinAlgError: A singular matrix detected: slice(s) [0] are singular.
+CO     ref    81.4 | LT-field C6     87.32 /N^2 0.446 a0 16.05 [15.8 15.8 16.5] | VV-gap field C6    123.02 /N^2 0.628 a0 15.98
+CH4    ref   129.7 | LT-field C6    132.99 /N^2 1.330 a0 22.05 [22.1 22.1 22.1] | VV-gap field C6    169.13 /N^2 1.691 a0 20.36
+HCl    ref   130.4 | LT-field C6    156.38 /N^2 0.483 a0 25.69 [25.7 25.7 25.7] | VV-gap field C6    165.04 /N^2 0.509 a0 19.71
+Hmet16 ref     0.0 | LT-field C6   4750.05 /N^2 18.555 a0 214.54 [168.4 168.4 306.8] | VV-gap field C6   1799.01 /N^2 7.027 a0 757.15
+Traceback (most recent call last):
+  File "/mnt/project-files/dft-tddft/probes/a_field_coupled.py", line 21, in <module>
+    v=np.array([dP[a].T@chi for a in range(3)]); al.append(np.eye(3)*chi.sum()-v@sl.solve(S,v.T,assume_a='pos'))
+                                                                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/linalg/_basic.py", line 262, in solve
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+    raise LinAlgError(
+        f"A singular matrix detected: slice(s) {singular} are singular."
+    )
+numpy.linalg.LinAlgError: A singular matrix detected: slice(s) [0] are singular.
+Cl2    ref   389.2 | LT-field C6    462.37 /N^2 0.400 a0 42.56 [40.9 40.9 45.8] | VV-gap field C6    547.91 /N^2 0.474 a0 37.20
+H2x8   ref     0.0 | LT-field C6    959.94 /N^2 3.750 a0 61.25 [54.5 54.5 74.8] | VV-gap field C6   1124.94 /N^2 4.394 a0 119.72
+H2S    ref   216.8 | LT-field C6    269.69 /N^2 0.832 a0 36.56 [36.  36.4 37.3] | VV-gap field C6    267.56 /N^2 0.826 a0 27.39
+poly1  ref     0.0 | LT-field C6    330.26 /N^2 1.290 a0 36.43 [35.6 35.9 37.7] | VV-gap field C6    431.33 /N^2 1.685 a0 34.23
+Traceback (most recent call last):
+  File "/mnt/project-files/dft-tddft/probes/a_field_coupled.py", line 21, in <module>
+    v=np.array([dP[a].T@chi for a in range(3)]); al.append(np.eye(3)*chi.sum()-v@sl.solve(S,v.T,assume_a='pos'))
+                                                                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/linalg/_basic.py", line 262, in solve
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+    raise LinAlgError(
+        f"A singular matrix detected: slice(s) {singular} are singular."
+    )
+numpy.linalg.LinAlgError: A singular matrix detected: slice(s) [0] are singular.
+Traceback (most recent call last):
+  File "/mnt/project-files/dft-tddft/probes/a_field_coupled.py", line 21, in <module>
+    v=np.array([dP[a].T@chi for a in range(3)]); al.append(np.eye(3)*chi.sum()-v@sl.solve(S,v.T,assume_a='pos'))
+                                                                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/linalg/_basic.py", line 262, in solve
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+    raise LinAlgError(
+        f"A singular matrix detected: slice(s) {singular} are singular."
+    )
+numpy.linalg.LinAlgError: A singular matrix detected: slice(s) [0] are singular.
+poly2  ref     0.0 | LT-field C6   1165.74 /N^2 1.295 a0 69.22 [65.9 66.1 75.7] | VV-gap field C6   1690.29 /N^2 1.878 a0 73.57
+C6H6   ref  1723.0 | LT-field C6   1842.73 /N^2 1.045 a0 82.41 [76.3 85.4 85.4] | VV-gap field C6   2834.78 /N^2 1.607 a0 89.18

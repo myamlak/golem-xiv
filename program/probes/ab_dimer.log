@@ -1,0 +1,4 @@
+Ar2 static-lr monomers -0.00 -0.00 interaction -0.0000 kcal/mol (reference total -0.28)
+Water_dimer static-lr monomers -0.40 -0.40 interaction +0.0629 kcal/mol (reference total -5.02)
+Ammonia_dimer static-lr monomers -1.20 -1.20 interaction +0.0682 kcal/mol (reference total -3.17)
+Methane_dimer static-lr monomers -2.53 -2.53 interaction -0.0057 kcal/mol (reference total -0.53)

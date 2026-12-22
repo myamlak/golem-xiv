@@ -1,0 +1,6 @@
+Ne aug-cc-pvtz ov 205 | KS C6 8.5 | RPA full 5.63 | L0 5.37 (-4.5%) rank 30 | L1 5.57 (-1.0%) rank 108 | expt(DOSD, from memory) 6.38
+Ar aug-cc-pvtz ov 369 | KS C6 129.2 | RPA full 56.36 | L0 54.63 (-3.1%) rank 30 | L1 55.96 (-0.7%) rank 111 | expt(DOSD, from memory) 64.3
+N2 aug-cc-pvtz ov 595 | KS C6 174.9 | RPA full 65.54 | L0 64.04 (-2.3%) rank 56 | L1 65.53 (-0.0%) rank 207 | expt(DOSD, from memory) 73.3
+H2O aug-cc-pvtz ov 435 | KS C6 80.0 | RPA full 40.36 | L0 38.99 (-3.4%) rank 78 | L1 40.25 (-0.3%) rank 288 | expt(DOSD, from memory) 45.3
+C2H4 aug-cc-pvdz ov 592 | KS C6 622.0 | RPA full 250.69 | L0 248.98 (-0.7%) rank 144 | L1 250.56 (-0.1%) rank 439 | expt(DOSD, from memory) 300.2
+C2H4 aug-cc-pvtz ov 1408 | KS C6 629.5 | RPA full 253.70 | L0 248.33 (-2.1%) rank 149 | L1 253.93 (+0.1%) rank 563 | expt(DOSD, from memory) 300.2

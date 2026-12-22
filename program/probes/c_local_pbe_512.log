@@ -1,0 +1,4 @@
+pbe haar  seed 1 N=512: E(AB)-2E(A) = -2.956 eV | lowest local excitation: alone 2.800, in pair 1.573 | fit rms 0.356 1.191 eV
+pbe haar  seed 2 N=512: E(AB)-2E(A) = -3.332 eV | lowest local excitation: alone 2.769, in pair 2.519 | fit rms 0.367 1.186 eV
+pbe local seed 1 N=512: E(AB)-2E(A) = +0.197 eV | lowest local excitation: alone 2.521, in pair 1.583 | fit rms 0.368 0.461 eV
+pbe local seed 2 N=512: E(AB)-2E(A) = -0.411 eV | lowest local excitation: alone 2.456, in pair 2.039 | fit rms 0.366 0.471 eV

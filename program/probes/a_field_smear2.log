@@ -1,0 +1,15 @@
+GAP=LT XC=pbe Ammonia_dimer          ref   -3.17 | PBE   -3.00 | EXX   -0.81 field   -3.00 total   -3.81 | ng 56146 naux 326
+GAP=VV XC=pbe Methane_dimer          ref   -0.53 | PBE   -0.09 | EXX    0.52 field   -4.94 total   -4.42 | ng 69874 naux 392
+GAP=VV XC=pbe Water_dimer            ref   -5.02 | PBE   -4.99 | EXX   -2.72 field   -6.87 total   -9.60 | ng 41950 naux 256
+GAP=VV XC=pbe He    C6     1.99 ref     1.46  +36%  Ec field -0.0146
+GAP=VV XC=pbe Be    C6  2009.30 ref   214.00 +839%  Ec field -0.0259
+GAP=VV XC=pbe Ne    C6    20.30 ref     6.38 +218%  Ec field -0.1939
+GAP=VV XC=pbe Mg    C6  1170.26 ref   627.00  +87%  Ec field -0.2312
+GAP=VV XC=pbe Ar    C6   485.83 ref    64.30 +656%  Ec field -0.4056
+GAP=VV XC=pbe Ar2                    ref   -0.28 | PBE   -0.09 | EXX    0.37 field   -3.20 total   -2.83 | ng 14486 naux 116
+GAP=LT XC=hf GR=40,194 Hmet4 C6    96.05 ref    97.06   -1%  Ec field -0.0402
+GAP=LT XC=hf GR=40,194 Hmet8 C6   637.78 ref   697.54   -9%  Ec field -0.1146
+GAP=LT XC=hf GR=40,194 H2x1  C6    10.62 ref    11.16   -5%  Ec field -0.0134
+GAP=LT XC=hf GR=40,194 H2x4  C6   194.37 ref   208.13   -7%  Ec field -0.0704
+GAP=LT XC=pbe GR=30,110 Methane_dimer          ref   -0.53 | PBE   -0.09 | EXX    0.52 field   -1.19 total   -0.67 | ng 29736 naux 392
+GAP=LT XC=pbe GR=30,110 Ethene_dimer           ref   -1.50 | PBE   -0.32 | EXX    1.14 field   -3.24 total   -2.10 | ng 35648 naux 499

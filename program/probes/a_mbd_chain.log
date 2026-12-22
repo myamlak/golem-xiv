@@ -1,0 +1,7 @@
+H2x1    C6/N^2: TDHF   2.79 | MBD oscillators, Hirshfeld scaled (V/Vfree 0.64)  2.03 (-27%) | free-atom  4.19 (+50%)
+H2x2    C6/N^2: TDHF   2.96 | MBD oscillators, Hirshfeld scaled (V/Vfree 0.65)  2.70 (-9%) | free-atom  5.49 (+85%)
+H2x4    C6/N^2: TDHF   3.25 | MBD oscillators, Hirshfeld scaled (V/Vfree 0.66)  3.58 (+10%) | free-atom  7.97 (+145%)
+H2x8    C6/N^2: TDHF   3.50 | MBD oscillators, Hirshfeld scaled (V/Vfree 0.66)  4.43 (+26%) | free-atom 11.03 (+215%)
+Hmet4   C6/N^2: TDHF   6.07 | MBD oscillators, Hirshfeld scaled (V/Vfree 0.75)  5.25 (-13%) | free-atom  8.38 (+38%)
+Hmet8   C6/N^2: TDHF  10.90 | MBD oscillators, Hirshfeld scaled (V/Vfree 0.73) 10.81 (-1%) | free-atom 19.44 (+78%)
+Hmet16  C6/N^2: TDHF  26.97 | MBD oscillators, Hirshfeld scaled (V/Vfree 0.72) 26.95 (-0%) | free-atom 64.87 (+141%)

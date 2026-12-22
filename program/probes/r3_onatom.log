@@ -1,0 +1,24 @@
+M=1 empty orbitals, pair hopping between them = 0.0 J
+  J/D 0.05  exact  -0.00125  F  -0.00125  ratio 1.000
+  J/D  0.1  exact  -0.00499  F  -0.00499  ratio 1.000
+  J/D  0.2  exact  -0.01980  F  -0.01980  ratio 1.000
+  J/D  0.3  exact  -0.04403  F  -0.04403  ratio 1.000
+  J/D  0.5  exact  -0.11803  F  -0.11803  ratio 1.000
+  J/D  1.0  exact  -0.41421  F  -0.41421  ratio 1.000
+  J/D  3.0  exact  -2.16228  F  -2.16228  ratio 1.000
+M=3 empty orbitals, pair hopping between them = 0.0 J
+  J/D 0.05  exact  -0.00374  F  -0.00375  ratio 1.001
+  J/D  0.1  exact  -0.01489  F  -0.01496  ratio 1.005
+  J/D  0.2  exact  -0.05830  F  -0.05941  ratio 1.019
+  J/D  0.3  exact  -0.12694  F  -0.13209  ratio 1.041
+  J/D  0.5  exact  -0.32288  F  -0.35410  ratio 1.097
+  J/D  1.0  exact  -1.00000  F  -1.24264  ratio 1.243
+  J/D  3.0  exact  -4.29150  F  -6.48683  ratio 1.512
+M=3 empty orbitals, pair hopping between them = 0.5 J
+  J/D 0.05  exact  -0.00365  F  -0.00375  ratio 1.026
+  J/D  0.1  exact  -0.01419  F  -0.01496  ratio 1.054
+  J/D  0.2  exact  -0.05326  F  -0.05941  ratio 1.116
+  J/D  0.3  exact  -0.11194  F  -0.13209  ratio 1.180
+  J/D  0.5  exact  -0.27069  F  -0.35410  ratio 1.308
+  J/D  1.0  exact  -0.79129  F  -1.24264  ratio 1.570
+  J/D  3.0  exact  -3.26628  F  -6.48683  ratio 1.986

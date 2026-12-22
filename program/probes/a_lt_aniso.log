@@ -1,0 +1,67 @@
+Hmet16 ref     0.0 | VV10    857.54 LT   2851.43 LTtens   1520.44 | a0: VV 50.29 LT 159.23 tens eig [ 67.17  67.17 313.09] | C6/N^2 3.350 11.138 5.939
+C2H6   ref   381.8 | VV10    397.01 LT    357.40 LTtens    292.77 | a0: VV 28.95 LT 35.32 tens eig [43.06 46.1  46.1 ] | C6/N^2 1.225 1.103 0.904
+CS2    ref   871.1 | VV10    737.37 LT    995.76 LTtens    708.30 | a0: VV 41.45 LT 68.60 tens eig [67.03 67.03 93.47] | C6/N^2 0.511 0.690 0.491
+Hmet4  ref     0.0 | VV10     57.63 LT     98.79 LTtens     75.62 | a0: VV 11.85 LT 22.93 tens eig [20.56 20.56 44.66] | C6/N^2 3.602 6.174 4.726
+Hmet8  ref     0.0 | VV10    221.26 LT    524.82 LTtens    334.95 | a0: VV 23.08 LT 60.04 tens eig [ 36.53  36.53 118.34] | C6/N^2 3.457 8.200 5.234
+H2x16  ref     0.0 | VV10   2875.18 LT   3385.62 LTtens   2783.12 | a0: VV 90.59 LT 114.17 tens eig [121.74 121.74 181.96] | C6/N^2 2.808 3.306 2.718
+H2x1   ref     0.0 | VV10      9.75 LT     12.34 LTtens     11.92 | a0: VV 4.56 LT 6.95 tens eig [ 9.66  9.66 12.92] | C6/N^2 2.437 3.085 2.980
+H2x2   ref     0.0 | VV10     42.06 LT     51.09 LTtens     45.38 | a0: VV 9.72 LT 14.17 tens eig [17.27 17.27 24.47] | C6/N^2 2.629 3.193 2.836
+H2x4   ref     0.0 | VV10    174.45 LT    207.57 LTtens    176.14 | a0: VV 20.06 LT 27.79 tens eig [32.11 32.11 42.73] | C6/N^2 2.726 3.243 2.752
+H2x8   ref     0.0 | VV10    711.33 LT    837.75 LTtens    696.20 | a0: VV 47.77 LT 55.01 tens eig [61.82 61.82 79.36] | C6/N^2 2.779 3.272 2.720
+/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/__init__.py:732: UserWarning: Basis may be available in basis-set-exchange. It is recommended to install basis-set-exchange: pip install basis-set-exchange
+  warnings.warn(
+Be     ref   214.0 | VV10    188.38 LT    277.26 LTtens    216.37 | a0: VV 32.22 LT 51.58 tens eig [63.45 63.45 63.45] | C6/N^2 11.774 17.329 13.523
+Mg     ref   627.0 | VV10    404.20 LT    701.31 LTtens    518.93 | a0: VV 52.94 LT 94.55 tens eig [109.59 109.59 109.59] | C6/N^2 2.807 4.870 3.604
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/__init__.py", line 720, in load
+    b = fload(join(basis_dir, basmod), symb, optimize)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/parse_nwchem.py", line 102, in load
+    raise BasisNotFoundError('Basis set not found for %s' % symb)
+pyscf.lib.exceptions.BasisNotFoundError: Basis set not found for Ca
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/project-files/dft-tddft/probes/a_lt_aniso.py", line 18, in <module>
+    at,ref=M[s]; big=s.startswith(('poly','H2x','Hmet')) or s=='C6H6'; mol=gto.M(atom=at,basis='aug-cc-pvdz' if big else 'aug-cc-pvtz',verbose=0); m=dft.RKS(mol).density_fit(); m.xc='pbe'; m.grids.level=1 if big else 2; m.kernel()
+                                                                           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 119, in M
+    mol.build(*args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 2608, in build
+    self._basis = self.format_basis(_basis)
+                  ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 458, in format_basis
+    _basis = basis_converter(symb, atom_basis)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 493, in converter
+    _basis = load(raw_basis, _std_symbol_without_ghost(symb))
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 486, in load
+    _basis = basis.load(basis_name, symb)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/__init__.py", line 736, in load
+    raise BasisNotFoundError(
+        f'Basis set not found for {symb} in {filename_or_basisname}')
+pyscf.lib.exceptions.BasisNotFoundError: Basis set not found for Ca in aug-cc-pvtz
+poly3  ref     0.0 | VV10   2142.40 LT   2250.58 LTtens   1774.35 | a0: VV 71.76 LT 95.61 tens eig [101.26 105.92 121.67] | C6/N^2 1.107 1.162 0.917
+C6H6   ref  1723.0 | VV10   1760.61 LT   1621.37 LTtens   1351.75 | a0: VV 62.26 LT 76.48 tens eig [89.1  89.21 91.59] | C6/N^2 0.998 0.919 0.766
+poly2  ref     0.0 | VV10   1014.68 LT   1027.95 LTtens    824.03 | a0: VV 48.46 LT 64.05 tens eig [71.05 76.46 82.22] | C6/N^2 1.127 1.142 0.916
+CO2    ref   158.7 | VV10    159.23 LT    146.12 LTtens    120.64 | a0: VV 15.71 LT 19.28 tens eig [24.74 24.74 26.03] | C6/N^2 0.329 0.302 0.249
+N2     ref    73.3 | VV10     88.06 LT     77.40 LTtens     66.97 | a0: VV 12.16 LT 14.27 tens eig [18.46 18.46 19.91] | C6/N^2 0.449 0.395 0.342
+CH4    ref   129.7 | VV10    130.00 LT    125.16 LTtens    104.95 | a0: VV 16.50 LT 21.29 tens eig [28.71 28.71 28.71] | C6/N^2 1.300 1.252 1.050
+CO     ref    81.4 | VV10     93.90 LT     81.84 LTtens     72.41 | a0: VV 13.19 LT 15.49 tens eig [20.34 20.95 20.95] | C6/N^2 0.479 0.418 0.369
+NH3    ref    89.0 | VV10     84.89 LT     89.00 LTtens     74.80 | a0: VV 12.96 LT 18.86 tens eig [25.26 25.26 31.03] | C6/N^2 0.849 0.890 0.748
+H2O    ref    45.3 | VV10     46.11 LT     46.63 LTtens     40.88 | a0: VV 8.85 LT 12.72 tens eig [18.65 19.67 19.84] | C6/N^2 0.461 0.466 0.409
+C2H2   ref   204.1 | VV10    211.38 LT    215.75 LTtens    175.91 | a0: VV 21.78 LT 29.38 tens eig [37.56 37.56 39.91] | C6/N^2 1.078 1.101 0.898
+H2S    ref   216.8 | VV10    204.58 LT    249.17 LTtens    186.88 | a0: VV 22.23 LT 34.81 tens eig [41.72 42.89 46.96] | C6/N^2 0.631 0.769 0.577
+Cl2    ref   389.2 | VV10    373.03 LT    415.92 LTtens    306.16 | a0: VV 27.52 LT 39.94 tens eig [47.63 47.63 48.64] | C6/N^2 0.323 0.360 0.265
+HCl    ref   130.4 | VV10    126.99 LT    146.06 LTtens    112.45 | a0: VV 16.23 LT 24.64 tens eig [32.22 32.22 32.25] | C6/N^2 0.392 0.451 0.347
+HF     ref    19.0 | VV10     21.49 LT     19.52 LTtens     18.54 | a0: VV 5.42 LT 7.33 tens eig [11.63 11.63 12.58] | C6/N^2 0.215 0.195 0.185
+H2     ref    12.1 | VV10     10.16 LT     12.66 LTtens     12.18 | a0: VV 4.73 LT 6.97 tens eig [ 9.74  9.74 12.13] | C6/N^2 2.540 3.165 3.044
+/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/__init__.py:732: UserWarning: Basis may be available in basis-set-exchange. It is recommended to install basis-set-exchange: pip install basis-set-exchange
+  warnings.warn(
+He     ref     1.5 | VV10      1.40 LT      1.61 LTtens      1.80 | a0: VV 1.31 LT 1.85 tens eig [3.17 3.17 3.17] | C6/N^2 0.349 0.401 0.450
+Ne     ref     6.4 | VV10      8.46 LT      6.35 LTtens      6.70 | a0: VV 2.91 LT 3.48 tens eig [6.08 6.08 6.08] | C6/N^2 0.085 0.064 0.067
+Ar     ref    64.3 | VV10     70.99 LT     73.28 LTtens     60.05 | a0: VV 11.00 LT 15.64 tens eig [21.54 21.54 21.54] | C6/N^2 0.219 0.226 0.185
+C2H4   ref   300.2 | VV10    300.74 LT    294.63 LTtens    242.76 | a0: VV 25.69 LT 33.64 tens eig [40.93 44.06 44.55] | C6/N^2 1.175 1.151 0.948
+Kr     ref   129.6 | VV10    133.81 LT    158.43 LTtens    119.22 | a0: VV 16.26 LT 25.71 tens eig [32.88 32.88 32.88] | C6/N^2 0.103 0.122 0.092
+poly5  ref     0.0 | VV10   5645.36 LT   6363.25 LTtens   4879.29 | a0: VV 118.39 LT 163.07 tens eig [161.75 164.01 207.25] | C6/N^2 1.089 1.227 0.941
+poly1  ref     0.0 | VV10    302.31 LT    303.13 LTtens    249.40 | a0: VV 25.98 LT 34.49 tens eig [41.31 45.41 46.13] | C6/N^2 1.181 1.184 0.974

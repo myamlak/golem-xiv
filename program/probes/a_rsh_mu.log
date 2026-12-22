@@ -1,0 +1,4 @@
+Water_dimer            mu 0.4 ref  -5.02 | EXX  -3.038 | sr-shift  -2.224 (srLDAc -1.293) | lr field  -0.615 | RSH+field  -5.877
+Water_dimer            mu 0.6 ref  -5.02 | EXX  -3.038 | sr-shift  -1.511 (srLDAc -1.093) | lr field  -1.176 | RSH+field  -5.725
+Methane_dimer          mu 0.4 ref  -0.53 | EXX   0.529 | sr-shift  -0.228 (srLDAc -0.163) | lr field  -0.696 | RSH+field  -0.395
+Methane_dimer          mu 0.6 ref  -0.53 | EXX   0.529 | sr-shift  -0.116 (srLDAc -0.104) | lr field  -0.923 | RSH+field  -0.509

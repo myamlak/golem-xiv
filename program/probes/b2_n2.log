@@ -1,0 +1,5 @@
+ 1.1 | HF+static   -7.76 | +LYP  -10.42 | +PBEc  -10.31 | +LYP(on-top)   -9.99 | +PBEc(on-top)   -9.91 | dPi/Pi0 -0.003 | Ec PBE mol -0.4554 on-top -0.4408 atoms -0.3616
+ 1.4 | HF+static   -5.52 | +LYP   -7.82 | +PBEc   -7.65 | +LYP(on-top)   -7.02 | +PBEc(on-top)   -6.96 | dPi/Pi0 -0.004 | Ec PBE mol -0.4397 on-top -0.4144 atoms -0.3616
+ 1.8 | HF+static   -2.77 | +LYP   -4.75 | +PBEc   -4.44 | +LYP(on-top)   -3.48 | +PBEc(on-top)   -3.40 | dPi/Pi0 -0.006 | Ec PBE mol -0.4231 on-top -0.3849 atoms -0.3616
+ 2.4 | HF+static   -1.50 | +LYP   -3.24 | +PBEc   -2.78 | +LYP(on-top)   -1.82 | +PBEc(on-top)   -1.60 | dPi/Pi0 -0.006 | Ec PBE mol -0.4086 on-top -0.3654 atoms -0.3616
+ 4.0 | HF+static    0.05 | +LYP   -1.55 | +PBEc   -1.04 | +LYP(on-top)   -0.22 | +PBEc(on-top)    0.12 | dPi/Pi0 -0.006 | Ec PBE mol -0.4015 on-top -0.3592 atoms -0.3616

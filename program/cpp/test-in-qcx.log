@@ -1,0 +1,81 @@
+Running main() from /tmp/qcx/src/third_party/googletest/googletest/src/gtest_main.cc
+[==========] Running 21 tests from 11 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from TwoSiteFunction
+[ RUN      ] TwoSiteFunction.MatchesTheHypergeometricForm
+[       OK ] TwoSiteFunction.MatchesTheHypergeometricForm (0 ms)
+[ RUN      ] TwoSiteFunction.IsOddAndVanishesAtZero
+[       OK ] TwoSiteFunction.IsOddAndVanishesAtZero (0 ms)
+[ RUN      ] TwoSiteFunction.DerivativeMatchesCentralDifference
+[       OK ] TwoSiteFunction.DerivativeMatchesCentralDifference (0 ms)
+[ RUN      ] TwoSiteFunction.ReproducesTheExactTwoSiteEnergy
+[       OK ] TwoSiteFunction.ReproducesTheExactTwoSiteEnergy (1 ms)
+[ RUN      ] TwoSiteFunction.UnpairedResponseReproducesTheExactUnpairedElectrons
+[       OK ] TwoSiteFunction.UnpairedResponseReproducesTheExactUnpairedElectrons (1 ms)
+[----------] 5 tests from TwoSiteFunction (2 ms total)
+
+[----------] 2 tests from StaticCorrelation
+[ RUN      ] StaticCorrelation.IsExactForTwoElectronsOnTwoSites
+[       OK ] StaticCorrelation.IsExactForTwoElectronsOnTwoSites (2 ms)
+[ RUN      ] StaticCorrelation.RefusesInconsistentShapes
+[       OK ] StaticCorrelation.RefusesInconsistentShapes (0 ms)
+[----------] 2 tests from StaticCorrelation (2 ms total)
+
+[----------] 2 tests from StretchedWater
+[ RUN      ] StretchedWater.ReducedSpaceReproducesTheFullPairSpace
+[       OK ] StretchedWater.ReducedSpaceReproducesTheFullPairSpace (2 ms)
+[ RUN      ] StretchedWater.PairAmplitudesAreTheInteractionDerivative
+[       OK ] StretchedWater.PairAmplitudesAreTheInteractionDerivative (5 ms)
+[----------] 2 tests from StretchedWater (8 ms total)
+
+[----------] 1 test from HoleMoment
+[ RUN      ] HoleMoment.OneGaussianOrbital
+[       OK ] HoleMoment.OneGaussianOrbital (5 ms)
+[----------] 1 test from HoleMoment (5 ms total)
+
+[----------] 1 test from OscillatorFieldEnergy
+[ RUN      ] OscillatorFieldEnergy.OneCoupledMode
+[       OK ] OscillatorFieldEnergy.OneCoupledMode (0 ms)
+[----------] 1 test from OscillatorFieldEnergy (0 ms total)
+
+[----------] 1 test from DeterminantRow
+[ RUN      ] DeterminantRow.IsTheEnergyAsALinearForm
+[       OK ] DeterminantRow.IsTheEnergyAsALinearForm (0 ms)
+[----------] 1 test from DeterminantRow (0 ms total)
+
+[----------] 1 test from SelectDeterminants
+[ RUN      ] SelectDeterminants.RefusesOutsideTheRange
+[       OK ] SelectDeterminants.RefusesOutsideTheRange (0 ms)
+[----------] 1 test from SelectDeterminants (0 ms total)
+
+[----------] 1 test from EffectiveSpinPolarisation
+[ RUN      ] EffectiveSpinPolarisation.CoversTheClosedAndTheOpenShell
+[       OK ] EffectiveSpinPolarisation.CoversTheClosedAndTheOpenShell (0 ms)
+[----------] 1 test from EffectiveSpinPolarisation (0 ms total)
+
+[----------] 2 tests from OscillatorField
+[ RUN      ] OscillatorField.PointCloudGradientsMatchTheEvaluator
+[       OK ] OscillatorField.PointCloudGradientsMatchTheEvaluator (1254 ms)
+[ RUN      ] OscillatorField.WaterMatchesTheReference
+[       OK ] OscillatorField.WaterMatchesTheReference (1535 ms)
+[----------] 2 tests from OscillatorField (2790 ms total)
+
+[----------] 3 tests from Spaces/DeterminantFit
+[ RUN      ] Spaces/DeterminantFit.PredictsUnseenDeterminants/0
+[       OK ] Spaces/DeterminantFit.PredictsUnseenDeterminants/0 (0 ms)
+[ RUN      ] Spaces/DeterminantFit.PredictsUnseenDeterminants/1
+[       OK ] Spaces/DeterminantFit.PredictsUnseenDeterminants/1 (0 ms)
+[ RUN      ] Spaces/DeterminantFit.PredictsUnseenDeterminants/2
+[       OK ] Spaces/DeterminantFit.PredictsUnseenDeterminants/2 (3 ms)
+[----------] 3 tests from Spaces/DeterminantFit (4 ms total)
+
+[----------] 2 tests from Geometries/WaterStaticCorrelation
+[ RUN      ] Geometries/WaterStaticCorrelation.MatchesTheFullPairSpace/0
+[       OK ] Geometries/WaterStaticCorrelation.MatchesTheFullPairSpace/0 (1268 ms)
+[ RUN      ] Geometries/WaterStaticCorrelation.MatchesTheFullPairSpace/1
+[       OK ] Geometries/WaterStaticCorrelation.MatchesTheFullPairSpace/1 (2964 ms)
+[----------] 2 tests from Geometries/WaterStaticCorrelation (4233 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 11 test suites ran. (7047 ms total)
+[  PASSED  ] 21 tests.

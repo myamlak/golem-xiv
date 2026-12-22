@@ -1,0 +1,20 @@
+NN sto-3g 1.10 kcal/mol vs FCI | RHF   98.7 UHF   98.7 | at RHF orbitals   22.0 | scf   22.0 (start uno, |g| 4e-01)
+NN sto-3g 1.70 kcal/mol vs FCI | RHF  257.0 UHF   46.0 | at RHF orbitals  -22.7 | scf  -22.7 (start rhf, |g| 1e+00)
+NN sto-3g 2.00 kcal/mol vs FCI | RHF  366.2 UHF   14.5 | at RHF orbitals  -26.7 | scf  -26.7 (start rhf, |g| 1e+00)
+NN sto-3g 3.50 kcal/mol vs FCI | RHF  645.1 UHF    0.0 | at RHF orbitals   -2.7 | scf   -2.8 (start uno, |g| 1e+00)
+CO sto-3g 1.13 kcal/mol vs FCI | RHF   87.1 UHF   87.1 | at RHF orbitals   77.0 | scf   76.1 (start uno, |g| 3e-05)
+CO sto-3g 1.50 kcal/mol vs FCI | RHF  144.1 UHF  117.5 | at RHF orbitals  120.6 | scf  118.3 (start rhf, |g| 6e-02)
+CO sto-3g 2.00 kcal/mol vs FCI | RHF  174.7 UHF  130.1 | at RHF orbitals  174.5 | scf  151.6 (start uno, |g| 8e-01)
+CO sto-3g 3.00 kcal/mol vs FCI | RHF  169.1 UHF  177.8 | at RHF orbitals  169.1 | scf  169.1 (start rhf, |g| 1e-07)
+FF sto-3g 1.42 kcal/mol vs FCI | RHF   52.7 UHF   47.0 | at RHF orbitals    1.6 | scf    1.3 (start uno, |g| 6e-01)
+FF sto-3g 2.00 kcal/mol vs FCI | RHF  158.8 UHF    6.6 | at RHF orbitals   -4.9 | scf   -5.3 (start uno, |g| 1e+00)
+FF sto-3g 3.00 kcal/mol vs FCI | RHF  252.9 UHF    0.1 | at RHF orbitals   -0.9 | scf   -0.9 (start uno, |g| 2e+00)
+LiH 6-31g 1.60 kcal/mol vs FCI | RHF   11.8 UHF   11.8 | at RHF orbitals   11.5 | scf   11.5 (start rhf, |g| 8e-05)
+LiH 6-31g 2.40 kcal/mol vs FCI | RHF   17.6 UHF   15.9 | at RHF orbitals   16.1 | scf    4.5 (start rhf, |g| 2e-01)
+LiH 6-31g 3.20 kcal/mol vs FCI | RHF   29.4 UHF    6.7 | at RHF orbitals   21.4 | scf   -4.7 (start rhf, |g| 3e-01)
+LiH 6-31g 5.00 kcal/mol vs FCI | RHF   67.5 UHF    0.2 | at RHF orbitals   50.6 | scf   -3.0 (start uno, |g| 6e-01)
+NN cc-pvdz 2.40 eV rel. atoms | RHF   17.11 | HF+static scf   -1.23 | +dyn at static orbitals   -1.33 | full scf   -1.33 (start rhf, |g| 8e-01) dyn -0.3656 atoms -0.3616
+NN cc-pvdz 4.00 eV rel. atoms | RHF   24.86 | HF+static scf   -0.04 | +dyn at static orbitals    0.03 | full scf    0.03 (start rhf, |g| 1e+00) dyn -0.3589 atoms -0.3616
+NN cc-pvdz 1.10 eV rel. atoms | RHF   -4.67 | HF+static scf   -7.74 | +dyn at static orbitals   -9.89 | full scf   -9.89 (start rhf, |g| 3e-01) dyn -0.4409 atoms -0.3616
+NN cc-pvdz 1.40 eV rel. atoms | RHF    0.56 | HF+static scf   -5.52 | +dyn at static orbitals   -6.96 | full scf   -6.96 (start uno, |g| 6e-01) dyn -0.4146 atoms -0.3616
+NN cc-pvdz 1.80 eV rel. atoms | RHF    9.01 | HF+static scf   -2.53 | +dyn at static orbitals   -3.18 | full scf   -3.18 (start rhf, |g| 6e-01) dyn -0.3853 atoms -0.3616

@@ -1,0 +1,26 @@
+--- CO sto-3g: R | FCI | errors kcal/mol: RHF | functional at RHF orbitals | functional, orbitals relaxed (best field)
+--- HF sto-3g: R | FCI | errors kcal/mol: RHF | functional at RHF orbitals | functional, orbitals relaxed (best field)
+--- LiH 6-31g: R | FCI | errors kcal/mol: RHF | functional at RHF orbitals | functional, orbitals relaxed (best field)
+H2    ref  109.5 | HF   83.7 | HF+LYP  107.7 | HF+static   96.5 | HF+static+LYP  120.6 | HF+static+PBEc  116.4 | static 12.8 trWo 1.00 gap 0.41
+LiH   ref   58.0 | HF   34.0 | HF+LYP   56.2 | HF+static   34.2 | HF+static+LYP   56.4 | HF+static+PBEc   51.5 | static 0.2 trWo 0.40 gap 0.07
+ 0.92   -98.59715 |    16.3 |     8.6 |     7.4 (+0.06)
+ 1.13  -111.36364 |    87.1 |    77.1 |    76.4 (-0.03)
+HF    ref  141.2 | HF   95.8 | HF+LYP  121.9 | HF+static   96.5 | HF+static+LYP  122.7 | HF+static+PBEc  122.4 | static 0.7 trWo 0.52 gap 0.30
+ 1.60    -7.99836 |    11.9 |    11.7 |    11.7 (+0.00)
+ 1.40   -98.53799 |    54.0 |     9.7 |    -2.1 (+0.06)
+H2O   ref  232.6 | HF  154.2 | HF+LYP  206.9 | HF+static  158.3 | HF+static+LYP  211.0 | HF+static+PBEc  209.8 | static 4.1 trWo 1.26 gap 0.22
+ 1.50  -111.27378 |   144.1 |   120.7 |   120.1 (-0.06)
+ 2.40    -7.97389 |    17.7 |    16.4 |    16.4 (+0.00)
+ 2.00   -98.46591 |   132.3 |     9.6 |    -3.8 (+0.03)
+ 2.00  -111.08941 |   174.7 |   174.6 |   174.6 (+0.00)
+ 3.20    -7.94414 |    29.6 |    21.0 |    16.9 (-0.18)
+N2    ref  228.5 | HF  114.3 | HF+LYP  176.2 | HF+static  184.9 | HF+static+LYP  246.8 | HF+static+PBEc  243.8 | static 70.6 trWo 3.00 gap 0.31
+ 5.00    -7.93025 |    67.7 |    50.3 |     5.6 (-0.14)
+ 3.00  -111.02470 |   169.1 |   169.1 |   169.1 (+0.00)
+F2    ref   38.5 | HF  -37.0 | HF+LYP  -16.5 | HF+static    9.7 | HF+static+LYP   30.2 | HF+static+PBEc   29.9 | static 46.7 trWo 1.00 gap 0.13
+CO    ref  259.3 | HF  173.9 | HF+LYP  217.1 | HF+static  178.9 | HF+static+LYP  222.1 | HF+static+PBEc  223.4 | static 5.0 trWo 1.72 gap 0.27
+ 3.00   -98.45304 |   476.1 |   476.1 |   215.1 (-0.32)
+CH4   ref  419.3 | HF  327.9 | HF+LYP  413.2 | HF+static  357.5 | HF+static+LYP  442.8 | HF+static+PBEc  441.0 | static 29.6 trWo 3.46 gap 0.35
+C2H2  ref  405.4 | HF  292.8 | HF+LYP  372.5 | HF+static  364.2 | HF+static+LYP  443.9 | HF+static+PBEc  446.2 | static 71.4 trWo 4.50 gap 0.25
+O3    ref  148.0 | HF  -61.0 | HF+LYP    4.5 | HF+static  -14.7 | HF+static+LYP   50.9 | HF+static+PBEc   55.1 | static 46.3 trWo 2.67 gap 0.05
+ 5.00   -98.45309 |   519.0 |   519.0 |   360.4 (-0.55)

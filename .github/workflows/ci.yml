@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile every Python script
+        run: python -m compileall -q program work
+      - name: Harness smoke test
+        working-directory: program/harness
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          python laws.py --list
+          python check_limits.py
+          python laws.py --candidate flow_spin --seed 1 --scale 0.1

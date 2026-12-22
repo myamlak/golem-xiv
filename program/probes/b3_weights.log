@@ -1,0 +1,52 @@
+F2   1.30 RHF   37.5 | min     3.5 fluct     3.4 root     3.3
+F2   1.42 RHF   52.7 | min     1.0 fluct     1.0 root     0.8
+F2   1.70 RHF  100.9 | min    -5.3 fluct    -5.3 root    -5.4
+F2   2.00 RHF  158.8 | min    -5.8 fluct    -5.8 root    -5.9
+H2O  0.96 RHF   31.2 | min    14.5 fluct     4.6 root     3.8
+H2O  1.40 RHF   87.1 | min     9.6 fluct    -3.8 root    -4.2
+H2O  1.80 RHF  175.0 | min    -0.9 fluct   -15.6 root   -15.7
+H2O  2.40 RHF  316.4 | min    -8.3 fluct   -10.5 root   -10.5
+H8   0.80 RHF   58.8 | min     7.2 fluct    -0.4 root    -0.5
+H8   1.20 RHF  119.8 | min    -2.6 fluct    -5.1 root    -5.1
+H8   1.60 RHF  238.3 | min    -1.6 fluct    -3.1 root    -3.1
+H8   2.00 RHF  398.6 | min     6.2 fluct     3.4 root     3.4
+N2   1.10 RHF   98.7 | min    21.7 fluct    21.7 root    21.8
+N2   1.40 RHF  166.4 | min     2.2 fluct     2.2 root     2.3
+N2   1.70 RHF  257.0 | min   -25.5 fluct   -25.5 root   -25.4
+N2   2.00 RHF  366.2 | min   -29.5 fluct   -29.5 root   -29.5
+N2   2.50 RHF  516.7 | min   -13.1 fluct   -13.1 root   -13.2
+N2   3.50 RHF  645.1 | min    -0.8 fluct    -0.8 root    -0.8
+CO   1.13 RHF   87.1 | min    77.1 fluct    53.0 root    40.4
+CO   1.50 RHF  144.1 | min   120.7 fluct    84.6 root    49.6
+HF   0.92 RHF   16.3 | min     8.6 fluct     2.8 root     2.1
+HF   1.40 RHF   54.0 | min     9.7 fluct    -2.2 root    -2.7
+HF   2.00 RHF  132.3 | min     9.6 fluct    -6.4 root    -6.9
+LiH  1.60 RHF   11.8 | min    11.5 fluct    10.1 root     7.8
+LiH  2.40 RHF   17.6 | min    16.2 fluct    10.9 root     5.8
+CH4   ref  419.3 HF  327.9 HF+PBEc  411.3 | on-top PBEc: min  435.3 (st  29.6) fluct  450.7 (st  48.7) root  452.3 (st  50.7)
+C2H2  ref  405.4 HF  292.8 HF+PBEc  374.8 | on-top PBEc: min  433.7 (st  71.4) fluct  444.4 (st  84.9) root  446.6 (st  87.7)
+CO    ref  259.3 HF  173.9 HF+PBEc  218.4 | on-top PBEc: min  222.7 (st   5.0) fluct  236.1 (st  20.4) root  246.3 (st  32.1)
+N2    ref  228.5 HF  114.3 HF+PBEc  173.2 | on-top PBEc: min  234.7 (st  70.6) fluct  234.7 (st  70.6) root  234.7 (st  70.6)
+H2    ref  109.5 HF   83.7 HF+PBEc  103.6 | on-top PBEc: min  113.5 (st  12.8) fluct  113.5 (st  12.8) root  113.5 (st  12.8)
+LiH   ref   58.0 HF   34.0 HF+PBEc   51.3 | on-top PBEc: min   51.4 (st   0.2) fluct   52.4 (st   1.5) root   54.1 (st   3.6)
+HF    ref  141.2 HF   95.8 HF+PBEc  121.7 | on-top PBEc: min  122.3 (st   0.7) fluct  124.8 (st   3.5) root  126.9 (st   6.0)
+H2O   ref  232.6 HF  154.2 HF+PBEc  205.8 | on-top PBEc: min  209.3 (st   4.1) fluct  218.0 (st  14.2) root  222.2 (st  18.9)
+F2    ref   38.5 HF  -37.0 HF+PBEc  -16.8 | on-top PBEc: min   27.0 (st  46.7) fluct   27.0 (st  46.7) root   27.1 (st  46.9)
+8-ch N=8   U 2 err/site RHF +0.0885 | none +0.0042 min +0.0042 fluct +0.0042 root +0.0042
+8-ch N=8   U 4 err/site RHF +0.3398 | none +0.0366 min +0.0366 fluct +0.0366 root +0.0366
+8-ch N=8   U 8 err/site RHF +1.1129 | none +0.1512 min +0.1512 fluct +0.1512 root +0.1512
+8-ch N=6   U 2 err/site RHF +0.0592 | none -0.0070 min +0.0350 fluct +0.0028 root -0.0017
+8-ch N=6   U 4 err/site RHF +0.2100 | none -0.0412 min +0.1147 fluct -0.0087 root -0.0242
+8-ch N=6   U 8 err/site RHF +0.6472 | none -0.1965 min +0.2958 fluct -0.1064 root -0.1501
+6-ch N=4   U 2 err/site RHF +0.0524 | none -0.0099 min +0.0363 fluct +0.0055 root -0.0013
+6-ch N=4   U 4 err/site RHF +0.1802 | none -0.0593 min +0.1165 fluct -0.0059 root -0.0305
+6-ch N=4   U 8 err/site RHF +0.5364 | none -0.2698 min +0.2941 fluct -0.1195 root -0.1908
+asym d=2   U 2 err/site RHF +0.0597 | none -0.0056 min +0.0544 fluct +0.0351 root +0.0196
+asym d=2   U 4 err/site RHF +0.3161 | none -0.0104 min +0.2414 fluct +0.0987 root +0.0492
+asym d=2   U 8 err/site RHF +1.1493 | none -0.0051 min +0.5703 fluct +0.1256 root +0.0619
+asym d=5   U 2 err/site RHF +0.0035 | none -0.0012 min +0.0035 fluct +0.0035 root +0.0032
+asym d=5   U 4 err/site RHF +0.0557 | none -0.0201 min +0.0553 fluct +0.0518 root +0.0383
+asym d=5   U 8 err/site RHF +0.7276 | none -0.0368 min +0.6585 fluct +0.4215 root +0.2376
+ionic6 d=3 U 2 err/site RHF +0.0187 | none -0.0028 min +0.0182 fluct +0.0152 root +0.0103
+ionic6 d=3 U 4 err/site RHF +0.1610 | none -0.0006 min +0.1479 fluct +0.1009 root +0.0632
+ionic6 d=3 U 8 err/site RHF +0.9405 | none +0.1117 min +0.6984 fluct +0.3372 root +0.2327

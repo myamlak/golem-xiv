@@ -1,0 +1,8 @@
+variance s, e_c (mhartree): 0.008:-48.8 0.027:-47.9 0.086:-46.3 0.282:-43.8 0.943:-39.7 3.280:-33.7 12.053:-26.1 47.409:-18.0
+H-       variance [3.072 3.072 3.072]: model  -34.1 (geometric mean  -34.1) exact  -39.9 mhartree
+He       variance [0.395 0.395 0.395]: model  -42.8 (geometric mean  -42.8) exact  -42.2 mhartree
+Li+      variance [0.148 0.148 0.148]: model  -45.3 (geometric mean  -45.3) exact  -43.5 mhartree
+Be2+     variance [0.077 0.077 0.077]: model  -46.5 (geometric mean  -46.5) exact  -44.3 mhartree
+Ne8+     variance [0.011 0.011 0.011]: model  -48.6 (geometric mean  -48.6) exact  -46.3 mhartree
+H2       variance [0.778 0.778 1.021]: model  -40.0 (geometric mean  -40.1) exact  -41.0 mhartree
+H2 1.2A  variance [1.038 1.038 1.776]: model  -38.3 (geometric mean  -38.5) 

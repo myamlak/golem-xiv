@@ -1,0 +1,28 @@
+He    C6     1.15 ref     1.46  -21%  Ec field -0.0139
+Be    C6   299.15 ref   214.00  +40%  Ec field -0.0337
+H2    C6    10.87 ref    12.10  -10%  Ec field -0.0133
+Ne    C6     3.83 ref     6.38  -40%  Ec field -0.1956
+Mg    C6   805.99 ref   627.00  +29%  Ec field -0.2538
+Ar    C6    56.99 ref    64.30  -11%  Ec field -0.4442
+HF    C6    11.87 ref    19.00  -38%  Ec field -0.1914
+N2    C6    70.73 ref    73.30   -4%  Ec field -0.2647
+C2H2  C6   199.41 ref   204.10   -2%  Ec field -0.2449
+CO    C6    66.66 ref    81.40  -18%  Ec field -0.2578
+H2O   C6    30.51 ref    45.30  -33%  Ec field -0.1793
+CO2   C6   121.40 ref   158.70  -24%  Ec field -0.4696
+CH4   C6   104.14 ref   129.70  -20%  Ec field -0.1436
+HCl   C6   117.45 ref   130.40  -10%  Ec field -0.4360
+Cl2   C6   361.39 ref   389.20   -7%  Ec field -0.9025
+NH3   C6    64.35 ref    89.00  -28%  Ec field -0.1633
+CS2   C6  1030.10 ref   871.10  +18%  Ec field -1.0499
+H2S   C6   206.48 ref   216.80   -5%  Ec field -0.4162
+Ar2                    ref   -0.28 | PBE    0.26 | EXX    0.26 field   -0.59 total   -0.33 | ng 6218 naux 116
+C2H4  C6   264.42 ref   300.20  -12%  Ec field -0.2636
+Kr    C6   119.84 ref   129.60   -8%  Ec field -1.4929
+C2H6  C6   307.87 ref   381.80  -19%  Ec field -0.2843
+Water_dimer            ref   -5.02 | PBE   -3.65 | EXX   -3.65 field   -2.05 total   -5.70 | ng 17896 naux 256
+Ammonia_dimer          ref   -3.17 | PBE   -1.52 | EXX   -1.52 field   -2.25 total   -3.76 | ng 23918 naux 326
+Hmet16 C6  5223.30 ref  6904.58  -24%  Ec field -0.3038
+Methane_dimer          ref   -0.53 | PBE    0.37 | EXX    0.37 field   -0.99 total   -0.62 | ng 29712 naux 392
+H2x8  C6   831.25 ref   896.77   -7%  Ec field -0.1481
+Ethene_dimer           ref   -1.50 | PBE    0.84 | EXX    0.84 field   -2.94 total   -2.11 | ng 35624 naux 499

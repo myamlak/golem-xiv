@@ -1,0 +1,14 @@
+H2    ref  109.5 | RSHLDA  105.7 | +static lr, on-top sr  106.6 (static   0.8)
+LiH   ref   58.0 | RSHLDA   55.3 | +static lr, on-top sr   55.5 (static   0.2)
+HF    ref  141.2 | RSHLDA  145.1 | +static lr, on-top sr  145.2 (static   0.1)
+H2O   ref  232.6 | RSHLDA  235.5 | +static lr, on-top sr  235.9 (static   0.4)
+CO    ref  259.3 | RSHLDA  266.2 | +static lr, on-top sr  266.9 (static   0.7)
+N2    ref  228.5 | RSHLDA  229.8 | +static lr, on-top sr  233.4 (static   3.2)
+F2    ref   38.5 | RSHLDA   40.1 | +static lr, on-top sr   42.1 (static   1.9)
+N2 1.1 cc-pvtz: RSHLDA   -9.96 | +static, on-top sr  -10.11 eV
+N2 1.4 cc-pvtz: RSHLDA   -5.13 | +static, on-top sr   -5.71 eV
+N2 1.8 cc-pvtz: RSHLDA    2.53 | +static, on-top sr    0.00 eV
+N2 2.4 cc-pvtz: RSHLDA    9.87 | +static, on-top sr    2.63 eV
+N2 4.0 cc-pvtz: RSHLDA   16.88 | +static, on-top sr    4.11 eV
+CH4   ref  419.3 | RSHLDA  421.4 | +static lr, on-top sr  424.3 (static   2.6)
+C2H2  ref  405.4 | RSHLDA  407.2 | +static lr, on-top sr  413.8 (static   5.6)

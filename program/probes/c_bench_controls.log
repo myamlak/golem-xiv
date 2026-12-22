@@ -1,0 +1,132 @@
+TDA TDA T [3.53] TDA TDA S [8.38] occ weights [0.97 0.01 0.01 0.01] virt [0.96 0.01 0.01 0.01] -> (2e,2o)
+Traceback (most recent call last):
+  File "/tmp/w/c_bench.py", line 11, in <module>
+    E,o=run(at,bas,xc,'auto',nst,nsamp=int(sys.argv[3]) if len(sys.argv)>3 else 800,seed=5,save=f'/tmp/w/cb_{n}_{xc}.npz')
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/bc_requant2.py", line 52, in run
+    r=np.array([rc+np.tensordot(d[iu],PP,1) for d in D]); x+=float((ni.eval_xc_eff(xc,r,deriv=0,xctype='GGA')[0]*(r[0,0]+r[1,0])*wt).sum()); e.append(x)
+                                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2805, in eval_xc_eff
+    out = self.eval_xc1(xc_code, rho, spin, deriv, omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2761, in eval_xc1
+    return self.libxc.eval_xc1(xc_code, rho, spin, deriv, omega)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1042, in eval_xc1
+    out = _eval_xc(xc_code, rho, spin, deriv=deriv, omega=omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1083, in _eval_xc
+    rho = rho.reshape(spin+1,nvar,ngrids)
+ValueError: cannot reshape array of size 161984 into shape (2,1,20248)
+TDA T [0.4  7.32] T [3.77 8.94] T [0.52 3.74] T [2.77 4.18] S [2.83 7.58] occ weights [0.96 0.03 0.   0.  ] virt [0.49 0.48 0.01 0.01] -> (2e,3o)
+S [3.58 5.04] occ weights [0.58 0.41 0.   0.  ] virt [0.81 0.19 0.   0.  ] -> (4e,4o)
+S [ 4.59 10.02] occ weights [0.96 0.03 0.01 0.  ] virt [0.5  0.47 0.02 0.01] -> (2e,3o)
+S [1.87 7.72] occ weights [0.5  0.25 0.25 0.  ] virt [0.99 0.   0.   0.  ] -> (6e,4o)
+Traceback (most recent call last):
+  File "/tmp/w/c_bench.py", line 11, in <module>
+    E,o=run(at,bas,xc,'auto',nst,nsamp=int(sys.argv[3]) if len(sys.argv)>3 else 800,seed=5,save=f'/tmp/w/cb_{n}_{xc}.npz')
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/bc_requant2.py", line 52, in run
+    r=np.array([rc+np.tensordot(d[iu],PP,1) for d in D]); x+=float((ni.eval_xc_eff(xc,r,deriv=0,xctype='GGA')[0]*(r[0,0]+r[1,0])*wt).sum()); e.append(x)
+                                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2805, in eval_xc_eff
+    out = self.eval_xc1(xc_code, rho, spin, deriv, omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2761, in eval_xc1
+    return self.libxc.eval_xc1(xc_code, rho, spin, deriv, omega)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1042, in eval_xc1
+    out = _eval_xc(xc_code, rho, spin, deriv=deriv, omega=omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1083, in _eval_xc
+    rho = rho.reshape(spin+1,nvar,ngrids)
+ValueError: cannot reshape array of size 205312 into shape (2,1,25664)
+Traceback (most recent call last):
+  File "/tmp/w/c_bench.py", line 11, in <module>
+    E,o=run(at,bas,xc,'auto',nst,nsamp=int(sys.argv[3]) if len(sys.argv)>3 else 800,seed=5,save=f'/tmp/w/cb_{n}_{xc}.npz')
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/bc_requant2.py", line 52, in run
+    r=np.array([rc+np.tensordot(d[iu],PP,1) for d in D]); x+=float((ni.eval_xc_eff(xc,r,deriv=0,xctype='GGA')[0]*(r[0,0]+r[1,0])*wt).sum()); e.append(x)
+                                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2805, in eval_xc_eff
+    out = self.eval_xc1(xc_code, rho, spin, deriv, omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2761, in eval_xc1
+    return self.libxc.eval_xc1(xc_code, rho, spin, deriv, omega)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1042, in eval_xc1
+    out = _eval_xc(xc_code, rho, spin, deriv=deriv, omega=omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1083, in _eval_xc
+    rho = rho.reshape(spin+1,nvar,ngrids)
+ValueError: cannot reshape array of size 102208 into shape (2,1,12776)
+Traceback (most recent call last):
+  File "/tmp/w/c_bench.py", line 11, in <module>
+    E,o=run(at,bas,xc,'auto',nst,nsamp=int(sys.argv[3]) if len(sys.argv)>3 else 800,seed=5,save=f'/tmp/w/cb_{n}_{xc}.npz')
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/bc_requant2.py", line 52, in run
+    r=np.array([rc+np.tensordot(d[iu],PP,1) for d in D]); x+=float((ni.eval_xc_eff(xc,r,deriv=0,xctype='GGA')[0]*(r[0,0]+r[1,0])*wt).sum()); e.append(x)
+                                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2805, in eval_xc_eff
+    out = self.eval_xc1(xc_code, rho, spin, deriv, omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2761, in eval_xc1
+    return self.libxc.eval_xc1(xc_code, rho, spin, deriv, omega)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1042, in eval_xc1
+    out = _eval_xc(xc_code, rho, spin, deriv=deriv, omega=omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1083, in _eval_xc
+    rho = rho.reshape(spin+1,nvar,ngrids)
+ValueError: cannot reshape array of size 122432 into shape (2,1,15304)
+Traceback (most recent call last):
+  File "/tmp/w/c_bench.py", line 11, in <module>
+    E,o=run(at,bas,xc,'auto',nst,nsamp=int(sys.argv[3]) if len(sys.argv)>3 else 800,seed=5,save=f'/tmp/w/cb_{n}_{xc}.npz')
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/bc_requant2.py", line 52, in run
+    r=np.array([rc+np.tensordot(d[iu],PP,1) for d in D]); x+=float((ni.eval_xc_eff(xc,r,deriv=0,xctype='GGA')[0]*(r[0,0]+r[1,0])*wt).sum()); e.append(x)
+                                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2805, in eval_xc_eff
+    out = self.eval_xc1(xc_code, rho, spin, deriv, omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2761, in eval_xc1
+    return self.libxc.eval_xc1(xc_code, rho, spin, deriv, omega)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1042, in eval_xc1
+    out = _eval_xc(xc_code, rho, spin, deriv=deriv, omega=omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1083, in _eval_xc
+    rho = rho.reshape(spin+1,nvar,ngrids)
+ValueError: cannot reshape array of size 244864 into shape (2,1,30608)
+TDA TDA T [4.51] TDA TDA S [8.98] occ weights [0.96 0.02 0.01 0.01] virt [0.95 0.02 0.01 0.01] -> (2e,2o)
+T [0.48 5.3 ] T [3.16 6.76] S [1.64 6.19] occ weights [1. 0. 0. 0.] virt [0.5 0.5 0.  0. ] -> (2e,3o)
+S [3.88 7.32] occ weights [1. 0. 0. 0.] virt [0.5 0.5 0.  0. ] -> (2e,3o)
+T [1.07 4.7 ] ethylene pbe frozen   TBE(2x) 12.899 | rms 0.39 E0-ESCF +0.05 | T4.56[0.00] S9.85[0.00] S13.40[0.96] 13s
+ethylene pbe screened TBE(2x) 12.899 | rms 0.19 E0-ESCF -0.02 | T4.56[0.00] S8.44[0.00] S12.66[0.98] 13s
+TDA HNO pbe frozen   TBE(2x) 4.333 | rms 0.27 E0-ESCF -0.69 | T1.00[0.00] S2.10[0.00] S4.94[0.99] S7.95[0.04] T8.05[0.00] S10.53[1.00] T10.62[1.00] S23.11[0.96] 18s
+HNO pbe screened TBE(2x) 4.333 | rms 0.17 E0-ESCF -0.46 | T0.75[0.00] S1.83[0.00] S4.42[0.98] T6.97[0.00] S7.10[0.03] T9.14[1.00] S9.19[1.00] S19.49[0.97] 18s
+TDA T [2.42 2.42 2.42] T [1.56 3.07] S [5.4 5.4 5.4] occ weights [1. 0.] virt [0.33 0.33 0.33 0.  ] -> (2e,4o)
+S [2.84 5.3 ] occ weights [0.5  0.49 0.01 0.  ] virt [0.98 0.01 0.01 0.  ] -> (4e,3o)
+S [2.16 3.66] occ weights [0.5 0.5 0.  0. ] virt [1. 0. 0. 0.] -> (4e,3o)
+CH2O pbe frozen   TBE(2x) 10.426 | rms 0.22 E0-ESCF -0.98 | T4.52[0.00] S4.96[0.00] S10.32[0.00] T10.48[0.00] S13.19[1.00] T18.54[1.00] S18.86[1.00] S28.36[1.00] 21s
+CH2O pbe screened TBE(2x) 10.426 | rms 0.13 E0-ESCF -0.55 | T3.76[0.00] S4.31[0.00] T8.87[0.00] S8.98[0.00] S11.11[1.00] T15.34[1.00] S15.71[1.00] S23.39[1.00] 21s
+Be lc_blyp frozen   TBE(2x) 7.151 | rms 0.08 E0-ESCF -0.37 | T3.10[0.00] T3.11[0.00] T3.14[0.00] S5.67[0.00] S5.78[0.00] S5.82[0.00] T7.47[1.00] T7.50[1.00] T7.51[1.00] 4s
+Be lc_blyp screened TBE(2x) 7.151 | rms 0.08 E0-ESCF -0.37 | T3.09[0.00] T3.11[0.00] T3.14[0.00] S5.66[0.00] S5.76[0.00] S5.80[0.00] T7.47[1.00] T7.49[1.00] T7.50[1.00] 4s
+TDA T [1.71 1.71 1.71] S [5.28 5.28 5.28] occ weights [1. 0.] virt [0.33 0.33 0.33 0.  ] -> (2e,4o)
+Traceback (most recent call last):
+  File "/tmp/w/c_bench.py", line 11, in <module>
+    E,o=run(at,bas,xc,'auto',nst,nsamp=int(sys.argv[3]) if len(sys.argv)>3 else 800,seed=5,save=f'/tmp/w/cb_{n}_{xc}.npz')
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/bc_requant2.py", line 52, in run
+    r=np.array([rc+np.tensordot(d[iu],PP,1) for d in D]); x+=float((ni.eval_xc_eff(xc,r,deriv=0,xctype='GGA')[0]*(r[0,0]+r[1,0])*wt).sum()); e.append(x)
+                                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2805, in eval_xc_eff
+    out = self.eval_xc1(xc_code, rho, spin, deriv, omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/numint.py", line 2761, in eval_xc1
+    return self.libxc.eval_xc1(xc_code, rho, spin, deriv, omega)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1042, in eval_xc1
+    out = _eval_xc(xc_code, rho, spin, deriv=deriv, omega=omega)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/dft/libxc.py", line 1083, in _eval_xc
+    rho = rho.reshape(spin+1,nvar,ngrids)
+ValueError: cannot reshape array of size 40704 into shape (2,1,5088)
+TDA TDA glyoxal pbe frozen   TBE(2x) 5.502 | rms 0.61 E0-ESCF -1.05 | S3.38[0.01] T3.85[0.00] S5.01[0.98] S5.45[0.01] T5.59[0.00] T6.97[1.00] S14.88[1.00] S15.89[1.00] 26s
+glyoxal pbe screened TBE(2x) 5.502 | rms 0.38 E0-ESCF -0.63 | S2.81[0.00] T2.93[0.00] T4.54[0.00] S4.65[0.28] S4.70[0.71] T6.09[1.00] S12.07[1.00] S12.50[1.00] 26s
+cyclobutadiene pbe frozen   TBE(2x) 4.036 | rms 0.10 E0-ESCF -0.03 | T1.13[0.00] S3.22[0.00] S4.42[0.94] T5.02[0.00] S5.56[0.00] T6.95[1.00] S7.07[1.00] S11.14[1.00] 43s
+cyclobutadiene pbe screened TBE(2x) 4.036 | rms 0.04 E0-ESCF -0.16 | T1.26[0.00] S2.73[0.00] S4.11[0.97] T4.95[0.00] S5.49[0.00] T6.85[1.00] S7.02[1.00] S11.19[1.00] 43s
+T [3.03 5.13 5.26] T [3.03 5.13 5.26 7.61] S [5.59 6.48 8.2 ] occ weights [0.52 0.33 0.13 0.01] virt [0.77 0.15 0.06 0.01] -> (6e,5o)
+S [5.59 6.48 7.84 8.2 ] occ weights [0.62 0.25 0.12 0.01] virt [0.58 0.24 0.12 0.05] -> (4e,5o)
+butadiene lc_blyp frozen   TBE(2x) 6.515 | rms 0.26 E0-ESCF -0.54 | T3.50[0.04] S6.15[0.03] T6.17[0.02] T6.99[0.00] S7.11[0.39] S7.39[0.18] S8.76[0.04] T9.01[0.04] T9.73[0.04] 127s
+butadiene lc_blyp screened TBE(2x) 6.515 | rms 0.10 E0-ESCF -0.37 | T3.47[0.02] T5.82[0.01] S5.96[0.02] S6.33[0.03] T6.47[0.00] S7.14[0.42] S8.57[0.03] T8.62[0.03] T9.61[0.02] 127s
+butadiene lc_blyp frozen   TBE(2x) 6.515 | rms 0.15 E0-ESCF -0.60 | T3.26[0.00] T6.22[0.00] S6.42[0.00] S7.27[0.00] T8.88[0.01] S8.94[0.01] S9.16[0.01] T9.17[0.01] T10.29[0.00] 161s
+butadiene lc_blyp screened TBE(2x) 6.515 | rms 0.06 E0-ESCF -0.54 | T3.53[0.00] T5.95[0.00] S6.16[0.00] S6.68[0.00] T8.53[0.00] S8.64[0.01] T8.88[0.01] S8.95[0.01] T9.71[0.00] 161s

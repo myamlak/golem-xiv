@@ -1,0 +1,2 @@
+import os,sys; mu,bas=sys.argv[1:3]; os.environ.update(MU=mu,BASE='mgga',BAS=bas); sys.argv=['x','0','0','9']; exec(open('/mnt/project-files/dft-tddft/probes/r3_g2.py').read().split("if __name__=='__main__'")[0])
+R.MU=MU; print(mu,' '.join(f'{z} {(eatom_gga(z)-e)*627.5:7.2f}' for z,e in(('H',-.5),('He',-2.903724),('Be',-14.66736),('N',-54.5892),('Ne',-128.9376)) if not R.AT.__setitem__(z,{'H':1,'N':3}.get(z,0))))

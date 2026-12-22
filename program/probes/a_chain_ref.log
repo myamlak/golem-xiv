@@ -1,0 +1,20 @@
+xargs: python3: terminated by signal 9
+xargs: python3: terminated by signal 9
+poly2  TD-pbe0 C6    926.88 C6/N^2 1.030 a0 54.16 eig [32.03 40.79 89.67] w1 5.53 eV
+poly1  TD-pbe0 C6    224.88 C6/N^2 0.878 a0 24.48 eig [17.73 21.02 34.71] w1 7.34 eV
+H2x1   TD-hf C6      4.40 C6/N^2 1.100 a0 2.93 eig [1.09 1.09 6.61] w1 12.69 eV
+H2x2   TD-hf C6     21.30 C6/N^2 1.331 a0 6.87 eig [ 2.16  2.16 16.28] w1 11.29 eV
+H2x4   TD-hf C6    103.49 C6/N^2 1.617 a0 16.03 eig [ 4.29  4.29 39.5 ] w1 10.79 eV
+Hmet16 TD-hf C6   5588.28 C6/N^2 21.829 a0 213.83 eig [  8.84   8.84 623.79] w1 4.17 eV
+H2x8   TD-hf C6    472.29 C6/N^2 1.845 a0 35.55 eig [ 8.53  8.53 89.57] w1 10.52 eV
+Hmet4  TD-hf C6     49.03 C6/N^2 3.064 a0 12.97 eig [ 2.27  2.27 34.38] w1 8.22 eV
+poly1  TD-hf C6    231.66 C6/N^2 0.905 a0 25.07 eig [18.12 20.54 36.54] w1 7.24 eV
+Hmet8  TD-hf C6    463.04 C6/N^2 7.235 a0 48.89 eig [  4.46   4.46 137.74] w1 6.20 eV
+poly2  TD-hf C6    947.83 C6/N^2 1.053 a0 55.08 eig [32.83 38.75 93.66] w1 5.71 eV
+H2x1   TD-pbe0 C6      4.52 C6/N^2 1.131 a0 3.02 eig [1.11 1.11 6.84] w1 11.71 eV
+H2x2   TD-pbe0 C6     23.31 C6/N^2 1.457 a0 7.44 eig [ 2.19  2.19 17.94] w1 10.07 eV
+H2x4   TD-pbe0 C6    121.46 C6/N^2 1.898 a0 18.38 eig [ 4.35  4.35 46.46] w1 9.27 eV
+Hmet4  TD-pbe0 C6     50.36 C6/N^2 3.147 a0 13.29 eig [ 2.31  2.31 35.25] w1 7.81 eV
+Hmet8  TD-pbe0 C6    490.36 C6/N^2 7.662 a0 51.09 eig [  4.54   4.54 144.18] w1 5.94 eV
+poly3  TD-hf C6   2333.71 C6/N^2 1.205 a0 93.94 eig [ 45.77  56.62 179.42] w1 4.87 eV
+H2x16  TD-hf C6   2032.88 C6/N^2 1.985 a0 75.23 eig [ 17.02  17.02 191.64] w1 10.31 eV

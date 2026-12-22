@@ -1,0 +1,22 @@
+TDA TDA TDA TDA T [3.53] S [8.38] occ weights [0.97 0.01 0.01 0.01] virt [0.96 0.01 0.01 0.01] -> (2e,2o)
+ethylene hf+0*pbe, frozen   TBE(2x) 12.899 | rms 0.00 E0-ESCF -0.63 | T4.36[0.00] S10.51[0.00] S15.54[0.96] 8s
+ethylene hf+0*pbe, screened TBE(2x) 12.899 | rms 0.19 E0-ESCF -0.75 | T4.26[0.00] S9.36[0.00] S14.86[0.97] 8s
+T [3.77 8.94] T [0.52 3.74] TDA T [0.4  7.32] S [1.87 7.72] occ weights [0.5  0.25 0.25 0.  ] virt [0.99 0.   0.   0.  ] -> (6e,4o)
+S [ 4.59 10.02] occ weights [0.96 0.03 0.01 0.  ] virt [0.5  0.47 0.02 0.01] -> (2e,3o)
+HNO hf+0*pbe, frozen   TBE(2x) 4.333 | rms 0.00 E0-ESCF -1.21 | T1.57[0.03] S2.46[0.05] T5.13[0.00] S6.01[1.00] T6.54[0.20] S7.20[0.26] T8.77[1.00] T12.20[0.82] S13.49[0.36] 24s
+HNO hf+0*pbe, screened TBE(2x) 4.333 | rms 0.19 E0-ESCF -1.08 | T1.00[0.02] S1.73[0.03] T5.11[0.00] S5.45[0.99] T6.19[0.15] S7.40[0.25] T8.56[1.00] T10.83[0.85] S12.29[0.54] 24s
+TDA T [1.71 1.71 1.71] S [5.28 5.28 5.28] occ weights [1. 0.] virt [0.33 0.33 0.33 0.  ] -> (2e,4o)
+Be hf+0*pbe, frozen   TBE(2x) 7.151 | rms 0.00 E0-ESCF -0.97 | T2.77[0.00] T2.77[0.00] T2.77[0.00] S6.33[0.00] S6.33[0.00] S6.33[0.00] T7.57[1.00] T7.57[1.00] T7.57[1.00] 1s
+Be hf+0*pbe, screened TBE(2x) 7.151 | rms 0.00 E0-ESCF -0.97 | T2.76[0.00] T2.77[0.00] T2.77[0.00] S6.31[0.00] S6.31[0.00] S6.31[0.00] T7.57[1.00] T7.57[1.00] T7.57[1.00] 1s
+T [2.77 4.18] CH2O hf+0*pbe, frozen   TBE(2x) 10.426 | rms 0.00 E0-ESCF -0.02 | T4.16[0.00] S4.90[0.00] T9.59[0.00] S10.28[0.00] S12.43[1.00] T16.68[1.00] S17.23[1.00] S26.68[1.00] 26s
+CH2O hf+0*pbe, screened TBE(2x) 10.426 | rms 0.08 E0-ESCF +0.22 | T3.35[0.00] S4.24[0.00] T8.23[0.00] S9.19[0.00] S11.02[1.00] T14.39[1.00] S15.06[1.00] S23.18[1.00] 26s
+S [2.83 7.58] occ weights [0.96 0.03 0.   0.  ] virt [0.49 0.48 0.01 0.01] -> (2e,3o)
+S [3.58 5.04] occ weights [0.58 0.41 0.   0.  ] virt [0.81 0.19 0.   0.  ] -> (4e,4o)
+cyclobutadiene hf+0*pbe, frozen   TBE(2x) 4.036 | rms 0.00 E0-ESCF -0.27 | T1.33[0.00] S3.73[0.00] S5.68[0.95] T7.84[0.00] S8.06[0.00] T10.60[1.00] S10.82[1.00] S18.67[1.00] 44s
+cyclobutadiene hf+0*pbe, screened TBE(2x) 4.036 | rms 0.16 E0-ESCF -0.83 | T1.64[0.00] S4.16[0.00] S5.22[0.94] T7.69[0.00] S8.03[0.00] T10.31[1.00] S10.68[1.00] S17.94[1.00] 44s
+glyoxal hf+0*pbe, frozen   TBE(2x) 5.502 | rms 0.00 E0-ESCF -0.02 | T2.96[0.00] S3.69[0.00] T4.42[0.00] S5.19[0.00] S6.12[1.00] T6.75[1.00] Q9.23[1.00] T9.23[1.00] T10.20[1.00] 37s
+glyoxal hf+0*pbe, screened TBE(2x) 5.502 | rms 0.30 E0-ESCF +0.14 | T2.27[0.00] S3.21[0.03] T3.95[0.00] S4.99[0.13] S5.28[0.84] T5.52[1.00] Q7.74[1.00] T8.38[0.98] T9.23[0.97] 37s
+pbe R=0.8 RKS dimer-2mono +0.000 eV | beta 0: E -1.1636, size error -1.196 eV, rms 1.26 | beta 10: E -1.1670, size error -0.103 eV, rms 0.67 | beta 20: E -1.1688, size error +0.602 eV, rms 0.25
+pbe R=2.5 RKS dimer-2mono +0.000 eV | beta 0: E -1.0458, size error -3.300 eV, rms 1.29 | beta 10: E -1.0197, size error -0.983 eV, rms 0.92 | beta 20: E -1.0090, size error -0.084 eV, rms 0.61
+lc_blyp R=0.8 RKS dimer-2mono +0.000 eV | beta 0: E -1.1526, size error -0.778 eV, rms 0.47 | beta 10: E -1.1525, size error -0.488 eV, rms 0.33 | beta 20: E -1.1529, size error -0.732 eV, rms 0.15
+lc_blyp R=2.5 RKS dimer-2mono +0.000 eV | beta 0: E -1.0087, size error -0.446 eV, rms 0.46 | beta 10: E -0.9964, size error -0.220 eV, rms 0.37 | beta 20: E -0.9902, size error -0.177 eV, rms 0.24

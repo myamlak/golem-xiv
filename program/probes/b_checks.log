@@ -1,0 +1,30 @@
+H4 rectangle 1.2708 x d (cc-pVDZ), kcal/mol error vs FCI: RHF | +static
+N2 cc-pVTZ, eV rel. atoms: R | HF | HF+static | HF+static+LYP | NEVPT2 (earlier probe)
+N2 sto-3g UHF(antiferro) 1.1 err 98.7
+N2 sto-3g UHF(antiferro) 1.4 err 91.2
+N2 sto-3g UHF(antiferro) 1.7 err 46.0
+N2 sto-3g UHF(antiferro) 2.0 err 14.5
+N2 sto-3g UHF(antiferro) 2.5 err 1.8
+ 1.1 |   -4.94 |   -8.02 |  -10.70 | -8.7
+N2(1.7)+N2(1.7): HF nonadditivity 0.0000 static 0.0000 kcal/mol (static -282.5, -282.5)
+N2 sto-3g UHF(antiferro) 3.5 err 0.0
+N2(1.4)+H2(1.6): HF nonadditivity -0.0000 static 0.0002 kcal/mol (static -164.2, -71.2)
+H2(3)+H2(3): HF nonadditivity 0.0000 static -0.0000 kcal/mol (static -176.4, -176.4)
+ 1.4 |    0.41 |   -5.62 |   -7.94 | -5.9
+ethylene twist cc-pVDZ, eV relative to planar: RHF | HF+static | HF+static+LYP | ref ~3.3 (earlier probe)
+ 1.8 |    8.81 |   -2.82 |   -4.83 | -1.6
+0.9 55.0 17.7
+0 [0. 0. 0.]
+ 2.4 |   16.86 |   -1.50 |   -3.24 | -0.1
+ 4.0 |   24.44 |    0.12 |   -1.47 | 0.0
+30 [0.55 0.48 0.48]
+60 [2.17 1.79 1.79]
+1.1 66.3 10.7
+75 [3.36 2.6  2.6 ]
+85 [4.29 3.08 3.08]
+90 [5.62 7.33 7.36]
+1.2 77.7 8.8
+1.2708 93.0 19.7
+1.35 80.9 6.8
+1.6 70.1 4.5
+2.2 63.3 3.6

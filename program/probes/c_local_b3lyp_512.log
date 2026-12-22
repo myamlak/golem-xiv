@@ -1,0 +1,4 @@
+b3lyp haar  seed 1 N=512: E(AB)-2E(A) = -2.399 eV | lowest local excitation: alone 2.938, in pair 2.264 | fit rms 0.331 0.995 eV
+b3lyp haar  seed 2 N=512: E(AB)-2E(A) = -2.734 eV | lowest local excitation: alone 2.902, in pair 3.035 | fit rms 0.341 0.988 eV
+b3lyp local seed 1 N=512: E(AB)-2E(A) = +0.186 eV | lowest local excitation: alone 2.633, in pair 1.710 | fit rms 0.333 0.399 eV
+b3lyp local seed 2 N=512: E(AB)-2E(A) = -0.342 eV | lowest local excitation: alone 2.577, in pair 2.102 | fit rms 0.331 0.411 eV

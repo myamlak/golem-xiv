@@ -1,0 +1,22 @@
+Be TBE 7.151 conv True | CAS 6.40 NEVPT2 5.80 [2x 0.00] CAS 6.42 NEVPT2 5.80 [2x 0.00] CAS 6.42 NEVPT2 5.80 [2x 0.00] CAS 8.44 NEVPT2 7.97 [2x 1.00] CAS 8.44 NEVPT2 7.97 [2x 1.00] CAS 8.45 NEVPT2 7.97 [2x 1.00] CAS 8.45 NEVPT2 7.97 [2x 1.00] 1s
+ethylene TBE 12.899 conv True | CAS 10.32 NEVPT2 8.44 [2x 0.00] 6s
+HNO TBE 4.333 conv True | CAS 2.87 NEVPT2 1.02 [2x 0.00] CAS 5.78 NEVPT2 4.27 [2x 1.00] CAS 11.42 NEVPT2 7.23 [2x 1.00] 20s
+CH2O TBE 10.426 conv True | CAS 3.56 NEVPT2 4.33 [2x 0.00] CAS 9.65 NEVPT2 10.96 [2x 1.00] CAS 11.82 NEVPT2 9.62 [2x 0.00] CAS 19.01 NEVPT2 18.55 [2x 1.00] 26s
+glyoxal TBE 5.502 conv True | CAS 3.72 NEVPT2 2.39 [2x 0.00] CAS 5.47 NEVPT2 5.59 [2x 1.00] CAS 5.79 NEVPT2 3.88 [2x 0.00] 23s
+FH hf,lyp relative to first point (eV): x RKS BS lattice NEVPT2 | lattice S-T 
+  0.92: 0.00 0.00 0.00 0.00 | 12.66  uno 0.00 
+  1.4: 3.39 3.34 2.27 2.85 | 5.29  uno 0.09 
+  2.0: 7.35 4.82 4.43 5.77 | 0.90  uno 0.70 
+  3.0: 10.69 5.04 5.03 6.43 | 0.03  uno 0.95
+cyclobutadiene TBE 4.036 conv True | CAS 3.80 NEVPT2 3.21 [2x 0.00] CAS 4.99 NEVPT2 4.19 [2x 0.98] CAS 6.90 NEVPT2 6.10 [2x 0.00] CAS 11.06 NEVPT2 7.24 [2x 0.00] 35s
+F2 hf,lyp relative to first point (eV): x RKS BS lattice NEVPT2 | lattice S-T 
+  1.41: 0.00 0.00 0.00 0.00 | 4.09  uno 0.00 
+  1.8: 2.52 -0.85 -1.45 1.36 | 1.62  uno 0.67 
+  2.4: 6.22 -0.95 -0.90 3.67 | 0.14  uno 0.91 
+  4.0: 9.41 -0.90 -0.78 4.43 | 0.00  uno 1.00
+C2H4 hf,lyp relative to first point (eV): x RKS BS lattice NEVPT2 | lattice S-T 
+  0: 0.00 0.00 0.00 0.00 | 4.79  uno 0.00 
+  45: 1.23 1.17 0.94 1.10 | 2.84  uno 0.15 
+  70: 2.94 2.17 2.35 2.51 | 0.83  uno 0.56 
+  90: 5.65 4.60 3.42 3.33 | 0.00  uno 1.00
+butadiene TBE 6.515 conv True | CAS 6.47 NEVPT2 6.74 [2x 0.58] CAS 8.15 NEVPT2 6.11 [2x 0.04] CAS 11.52 NEVPT2 9.19 [2x 0.07] 53s

@@ -1,0 +1,388 @@
+[
+[
+"A DFT based ligand field theory Atanasov Daul Rauzy",
+"ERR"
+],
+[
+"Atanasov Daul Rauzy New insights into the effects of covalen",
+"ERR"
+],
+[
+"Borel Daul Multiplets of free d- and f-metal ions: A sy",
+"10.1016/j.theochem.2005.09.023",
+"Multiplets of free d- and f-metal ions: A systematic DFT study",
+[
+"Borel",
+"Daul"
+],
+2006,
+"Journal of Molecular Structure: THEOCHEM",
+"762",
+"93-107"
+],
+[
+"Ziegler Rauk Baerends On the calculation of multiplet e",
+"10.1007/bf00551551",
+"On the calculation of multiplet energies by the hartree-fock-slater method",
+[
+"Ziegler",
+"Rauk",
+"Baerends"
+],
+1977,
+"Theoretica Chimica Acta",
+"43",
+"261-271"
+],
+[
+"Seidl G\u00f6rling Vogl Majewski Levy Generalized Kohn-Sham schem",
+"ERR"
+],
+[
+"Campbell Krotscheck Pang Electron correlations in atomi",
+"10.1016/0370-1573(92)90119-k",
+"Electron correlations in atomic systems",
+[
+"Campbell",
+"Krotscheck",
+"Pang"
+],
+1992,
+"Physics Reports",
+"223",
+"1-42"
+],
+[
+"Pang Campbell Krotscheck Local structure of electron co",
+"10.1016/0009-2614(89)85182-6",
+"Local structure of electron correlations in atomic systems",
+[
+"Pang",
+"Campbell",
+"Krotscheck"
+],
+1989,
+"Chemical Physics Letters",
+"163",
+"537-541"
+],
+[
+"Kooi Gori-Giorgi A Variational Approach to London Dispersion",
+"ERR"
+],
+[
+"Kooi Weckman Gori-Giorgi Dispersion without Many-Body D",
+"10.1021/acs.jctc.1c00102",
+"Dispersion without Many-Body Density Distortion: Assessment on Atoms and Small Molecules",
+[
+"Kooi",
+"Weckman",
+"Gori-Giorgi"
+],
+2021,
+"Journal of Chemical Theory and Computation",
+"17",
+"2283-2293"
+],
+[
+"Derevianko Porsev Babb Electric dipole polarizabilities",
+"10.1016/j.adt.2009.12.002",
+"Electric dipole polarizabilities at imaginary frequencies for hydrogen, the alkali\u2013metal, alkal",
+[
+"Derevianko",
+"Porsev",
+"Babb"
+],
+2010,
+"Atomic Data and Nuclear Data Tables",
+"96",
+"323-331"
+],
+[
+"Mussard Angyan Local random phase approximation with pr",
+"10.1007/s00214-015-1751-2",
+"Local random phase approximation with projected oscillator orbitals",
+[
+"Mussard",
+"\u00c1ngy\u00e1n"
+],
+2015,
+"Theoretical Chemistry Accounts",
+"134",
+null
+],
+[
+"Hermann Tkatchenko Density Functional Model for van der Waal",
+"ERR"
+],
+[
+"Tkatchenko DiStasio Car Scheffler Accurate and Efficien",
+"10.1103/physrevlett.108.236402",
+"Accurate and Efficient Method for Many-Body van der Waals Interactions",
+[
+"Tkatchenko",
+"DiStasio",
+"Car",
+"Scheffler"
+],
+2012,
+"Physical Review Letters",
+"108",
+null
+],
+[
+"Dion Rydberg Schr\u00f6der Langreth Lundqvist Van der Waals ",
+"10.1103/physrevlett.92.246401",
+"Van der Waals Density Functional for General Geometries",
+[
+"Dion",
+"Rydberg",
+"Schr\u00f6der",
+"Langreth",
+"Lundqvist"
+],
+2004,
+"Physical Review Letters",
+"92",
+null
+],
+[
+"Vydrov Van Voorhis Nonlocal van der Waals density funct",
+"10.1063/1.3521275",
+"Nonlocal van der Waals density functional: The simpler the better",
+[
+"Vydrov",
+"Van Voorhis"
+],
+2010,
+"The Journal of Chemical Physics",
+"133",
+null
+],
+[
+"Dharma-wardana Perrot Simple Classical Mapping of the S",
+"10.1103/physrevlett.84.959",
+"Simple Classical Mapping of the Spin-Polarized Quantum Electron Gas: Distribution Functions and",
+[
+"Dharma-wardana",
+"Perrot"
+],
+2000,
+"Physical Review Letters",
+"84",
+"959-962"
+],
+[
+"Loos Boggio-Pasqua Scemama Caffarel Jacquemin Reference Ener",
+"ERR"
+],
+[
+"Kossoski Boggio-Pasqua Loos Jacquemin Reference Energie",
+"10.1021/acs.jctc.4c00410",
+"Reference Energies for Double Excitations: Improvement and Extension",
+[
+"Kossoski",
+"Boggio-Pasqua",
+"Loos",
+"Jacquemin"
+],
+2024,
+"Journal of Chemical Theory and Computation",
+"20",
+"5655-5678"
+],
+[
+"Maitra Zhang Cave Burke Double excitations within time-",
+"10.1063/1.1651060",
+"Double excitations within time-dependent density functional theory linear response",
+[
+"Maitra",
+"Zhang",
+"Cave",
+"Burke"
+],
+2004,
+"The Journal of Chemical Physics",
+"120",
+"5932-5937"
+],
+[
+"Accurate and efficient prediction of double excitation ",
+"10.1063/5.0251418",
+"Accurate and efficient prediction of double excitation energies using the particle\u2013particle ran",
+[
+"Yu",
+"Li",
+"Zhu",
+"Yang"
+],
+2025,
+"The Journal of Chemical Physics",
+"162",
+null
+],
+[
+"Alhassid Bertsch Fang Sabbey Effective shell model Hamiltoni",
+"ERR"
+],
+[
+"Li Manni Carlson Luo Ma Olsen Truhlar Gagliardi Multico",
+"10.1021/ct500483t",
+"Multiconfiguration Pair-Density Functional Theory",
+[
+"Li Manni",
+"Carlson",
+"Luo",
+"Ma",
+"Olsen",
+"Truhlar"
+],
+2014,
+"Journal of Chemical Theory and Computation",
+"10",
+"3669-3680"
+],
+[
+"Grimme Waletzke A combination of Kohn-Sham density func",
+"10.1063/1.479866",
+"A combination of Kohn\u2013Sham density functional theory and multi-reference configuration interact",
+[
+"Grimme",
+"Waletzke"
+],
+1999,
+"The Journal of Chemical Physics",
+"111",
+"5645-5655"
+],
+[
+"Lu Gao Multistate Density Functional Theory of Excited State",
+"ERR"
+],
+[
+"Athavale Teh Subotnik On the inclusion of one double within ",
+"ERR"
+],
+[
+"Changlani Zheng Wagner Density-matrix based determinati",
+"10.1063/1.4927664",
+"Density-matrix based determination of low-energy model Hamiltonians from <i>ab initio</i> wavef",
+[
+"Changlani",
+"Zheng",
+"Wagner"
+],
+2015,
+"The Journal of Chemical Physics",
+"143",
+null
+],
+[
+"Zheng Changlani Williams Busemeyer Wagner From real mat",
+"10.3389/fphy.2018.00043",
+"From Real Materials to Model Hamiltonians With Density Matrix Downfolding",
+[
+"Zheng",
+"Changlani",
+"Williams",
+"Busemeyer",
+"Wagner"
+],
+2018,
+"Frontiers in Physics",
+"6",
+null
+],
+[
+"Filatov Shaik A spin-restricted ensemble-referenced Koh",
+"10.1016/s0009-2614(99)00336-x",
+"A spin-restricted ensemble-referenced Kohn\u2013Sham method and its application to diradicaloid situ",
+[
+"Filatov",
+"Shaik"
+],
+1999,
+"Chemical Physics Letters",
+"304",
+"429-437"
+],
+[
+"Simon The classical limit of quantum partition functions",
+"ERR"
+],
+[
+"Berezin Covariant and contravariant symbols of operators",
+"ERR"
+],
+[
+"Gr\u00e4fenstein Cremer Development of a CAS-DFT method cove",
+"10.1080/00268970512331318858",
+"Development of a CAS-DFT method covering non-dynamical and dynamical electron correlation in a ",
+[
+"Gr\u00e4fenstein",
+"Cremer *"
+],
+2005,
+"Molecular Physics",
+"103",
+"279-308"
+],
+[
+"Tretiak Chernyak Mukamel Excited electronic states of carote",
+"ERR"
+],
+[
+"Tsuchimochi Scuseria Strong correlations via constraine",
+"10.1063/1.3237029",
+"Strong correlations via constrained-pairing mean-field theory",
+[
+"Tsuchimochi",
+"Scuseria"
+],
+2009,
+"The Journal of Chemical Physics",
+"131",
+null
+],
+[
+"Savin Combining multiconfigurational wave functions wit",
+"10.1103/physreva.75.012503",
+"Combining multiconfigurational wave functions with correlation density functionals: A size-cons",
+[
+"P\u00e9rez-Jim\u00e9nez",
+"P\u00e9rez-Jord\u00e1"
+],
+2007,
+"Physical Review A",
+"75",
+null
+],
+[
+"Dobaczewski Stoitsov Nazarewicz Reinhard Particle-numbe",
+"10.1103/physrevc.76.054315",
+"Particle-number projection and the density functional theory",
+[
+"Dobaczewski",
+"Stoitsov",
+"Nazarewicz",
+"Reinhard"
+],
+2007,
+"Physical Review C",
+"76",
+null
+],
+[
+"Seo Hait Head-Gordon Orbital Optimized Density Function",
+"10.1021/acs.jpclett.1c00744",
+"Orbital Optimized Density Functional Theory for Electronic Excited States",
+[
+"Hait",
+"Head-Gordon"
+],
+2021,
+"The Journal of Physical Chemistry Letters",
+"12",
+"4517-4529"
+]
+]

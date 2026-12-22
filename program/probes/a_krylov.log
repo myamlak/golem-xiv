@@ -1,0 +1,12 @@
+Ne 9/atom ov 205 L0 -9.85% rank 12 | backflow -5.18% rank 39 | Krylov1 -1.54% rank 24 | Krylov2 -0.50% rank 36 | Krylov3 -0.25% rank 48
+Ne 18/atom ov 205 L0 -7.93% rank 21 | backflow -3.80% rank 75 | Krylov1 -1.12% rank 42 | Krylov2 -0.30% rank 63 | Krylov3 -0.00% rank 84
+Ne 27/atom ov 205 L0 -6.82% rank 30 | backflow -1.38% rank 111 | Krylov1 -0.52% rank 60 | Krylov2 -0.11% rank 87 | Krylov3 +0.00% rank 100
+N2 9/atom ov 595 L0 -21.03% rank 21 | backflow -9.28% rank 75 | Krylov1 -10.04% rank 42 | Krylov2 -4.27% rank 63 | Krylov3 -1.62% rank 84
+H2O 9/atom ov 435 L0 -9.48% rank 30 | backflow -3.96% rank 111 | Krylov1 -3.30% rank 60 | Krylov2 -1.08% rank 89 | Krylov3 -0.45% rank 117
+N2 18/atom ov 595 L0 -19.39% rank 39 | backflow -5.78% rank 147 | Krylov1 -8.94% rank 78 | Krylov2 -1.94% rank 117 | Krylov3 -0.77% rank 153
+H2O 18/atom ov 435 L0 -8.40% rank 57 | backflow -1.74% rank 209 | Krylov1 -2.65% rank 111 | Krylov2 -0.64% rank 162 | Krylov3 -0.24% rank 205
+N2 27/atom ov 595 L0 -18.43% rank 57 | backflow -1.74% rank 215 | Krylov1 -7.45% rank 114 | Krylov2 -1.57% rank 167 | Krylov3 -0.49% rank 219
+H2O 27/atom ov 435 L0 -7.95% rank 82 | backflow -0.57% rank 303 | Krylov1 -1.89% rank 163 | Krylov2 -0.38% rank 234 | Krylov3 -0.09% rank 290
+C2H4 9/atom ov 1408 L0 -14.79% rank 57 | backflow -4.86% rank 215 | Krylov1 -6.15% rank 114 | Krylov2 -2.59% rank 170 | Krylov3 -0.94% rank 218
+C2H4 18/atom ov 1408 L0 -13.39% rank 108 | backflow -2.28% rank 398 | Krylov1 -5.19% rank 210 | Krylov2 -1.09% rank 305 | Krylov3 -0.43% rank 392
+C2H4 27/atom ov 1408 L0 -12.12% rank 157 | backflow -1.08% rank 584 | Krylov1 -4.25% rank 310 | Krylov2 -0.74% rank 450 | Krylov3 -0.24% rank 571

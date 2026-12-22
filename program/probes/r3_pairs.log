@@ -1,0 +1,13 @@
+He   exact   42.0 | one partner   42.8 ratio 0.98 | N partners   42.8 error +2% | mean N 1.00 charge 2.000
+Be   exact   94.3 | one partner   79.6 ratio 1.18 | N partners  303.5 error +222% | mean N 4.22 charge 4.000
+Ne   exact  390.5 | one partner  223.8 ratio 1.75 | N partners  707.9 error +81% | mean N 3.19 charge 10.000
+Mg   exact  438.3 | one partner  258.8 ratio 1.69 | N partners 1977.5 error +351% | mean N 9.10 charge 12.000
+Ar   exact  722.2 | one partner  400.2 ratio 1.80 | N partners 2794.5 error +287% | mean N 7.29 charge 18.000
+H2   exact   40.8 | one partner   40.0 ratio 1.02 | N partners   40.0 error -2% | mean N 1.00 charge 2.000
+LiH  exact   83.0 | one partner   81.6 ratio 1.02 | N partners  100.1 error +21% | mean N 1.25 charge 4.000
+CH4  exact  299.0 | one partner  207.7 ratio 1.44 | N partners  544.3 error +82% | mean N 2.66 charge 10.000
+H2O  exact  371.0 | one partner  214.5 ratio 1.73 | N partners  703.4 error +90% | mean N 3.32 charge 10.000
+N2   exact  549.0 | one partner  300.1 ratio 1.83 | N partners 1121.5 error +104% | mean N 3.82 charge 14.000
+F2   exact  757.0 | one partner  395.4 ratio 1.91 | N partners 1345.5 error +78% | mean N 3.44 charge 18.000
+CO   exact  535.0 | one partner  300.9 ratio 1.78 | N partners 1089.3 error +104% | mean N 3.70 charge 14.000
+HF   exact  389.0 | one partner  219.1 ratio 1.78 | N partners  712.0 error +83% | mean N 3.28 charge 10.000

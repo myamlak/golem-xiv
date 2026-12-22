@@ -1,0 +1,72 @@
+Ar2                    ref   -0.28 | PBE   -0.09 | EXX    0.38 field   66.71 total   67.09 | ng 14486 naux 116
+
+Some elements are not found in the specified auxiliary basis set aug-cc-pvtz-jkfit.
+To proceed, you can generate even-tempered Gaussian (ETB) functions for the missing elements.
+Three routines are available for this system:
+1. PySCF's built-in basis generation function
+    mf.with_df.auxbasis = pyscf.df.make_auxbasis(mol)
+2. ORCA recommended AutoAux ETB
+    mf.with_df.auxbasis = pyscf.df.autoaux(mol)
+3. Gaussian package recommended ETB
+    mf.with_df.auxbasis = pyscf.df.autoabs(mol)
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/__init__.py", line 720, in load
+    b = fload(join(basis_dir, basmod), symb, optimize)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/parse_nwchem.py", line 102, in load
+    raise BasisNotFoundError('Basis set not found for %s' % symb)
+pyscf.lib.exceptions.BasisNotFoundError: Basis set not found for He
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/project-files/dft-tddft/probes/a_field_dimer.py", line 34, in <module>
+    at={'He':[('He',(0,0,0),0)],'Ne':[('Ne',(0,0,0),0)],'Ar':[('Ar',(0,0,0),0)],'H2':[('H',(0,0,0),0),('H',(0,0,.7414),0)]}[s]; print(s,'Ec field',round(energy(at,basis)[2],4),flush=True); sys.exit()
+                                                                                                                                                         ~~~~~~^^^^^^^^^^
+  File "/mnt/project-files/dft-tddft/probes/a_field_dimer.py", line 9, in energy
+    hf=scf.RHF(mol).density_fit(); exx=hf.energy_tot(dm=m.make_rdm1())
+                                       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/scf/hf.py", line 311, in energy_tot
+    e_tot = mf.energy_elec(dm, h1e, vhf)[0] + nuc
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/scf/hf.py", line 285, in energy_elec
+    vhf = mf.get_veff(mf.mol, dm)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/scf/hf.py", line 2204, in get_veff
+    vj, vk = self.get_jk(mol, dm, hermi)
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/df/df_jk.py", line 175, in get_jk
+    vj, vk = self.with_df.get_jk(dm, hermi, with_j, with_dfk,
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                self.direct_scf_tol, omega)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/df/df.py", line 263, in get_jk
+    return df_jk.get_jk(self, dm, hermi, with_j, with_k, direct_scf_tol)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/df/df_jk.py", line 362, in get_jk
+    for eri1 in dfobj.loop(blksize):
+                ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/df/df.py", line 216, in loop
+    self.build()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/df/df.py", line 158, in build
+    auxmol = self.auxmol = addons.make_auxmol(self.mol, self.auxbasis)
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/df/addons.py", line 289, in make_auxmol
+    pmol._basis = pmol.format_basis(_basis)
+                  ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 458, in format_basis
+    _basis = basis_converter(symb, atom_basis)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 493, in converter
+    _basis = load(raw_basis, _std_symbol_without_ghost(symb))
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/mole.py", line 486, in load
+    _basis = basis.load(basis_name, symb)
+  File "/usr/local/lib/python3.13/site-packages/pyscf/gto/basis/__init__.py", line 736, in load
+    raise BasisNotFoundError(
+        f'Basis set not found for {symb} in {filename_or_basisname}')
+pyscf.lib.exceptions.BasisNotFoundError: Basis set not found for He in aug-cc-pvtz-jkfit
+Ne Ec field -71.6909
+Ar Ec field -87.25
+H2 Ec field -4.1783
+Water_dimer            ref   -5.02 | PBE   -4.99 | EXX   -2.72 field -1270.43 total -1273.16 | ng 41950 naux 256
+Ammonia_dimer          ref   -3.17 | PBE   -3.00 | EXX   -0.81 field -1247.97 total -1248.77 | ng 56146 naux 326
+Methane_dimer          ref   -0.53 | PBE   -0.09 | EXX    0.52 field -162.94 total -162.42 | ng 69874 naux 392

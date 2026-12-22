@@ -1,0 +1,696 @@
+PLAIN TEXT VERSION OF THE RESEARCH ASSESSMENT
+
+Date of assessment: 20 December 2026.
+
+Search basis: primary literature, recent reviews, and adjacent-field searches in quantum chemistry, condensed-matter response, nuclear many-body theory, RDM theory, and Green's-function theory. This is a research-agent assessment, not an exhaustive priority search. Priority uncertainty is stated explicitly.
+
+Bottom line: I found two candidates that are worth a serious novelty check and prototype, one for Problem A and one for Problem B, and no Problem C candidate that clears the 7/10 originality bar after testing the operator-Krylov idea against SRPA/ERPA/ADC and related response hierarchies. The strongest Problem C candidate is presented as a near-miss and given a no-go under the stated originality firewall, unless a new theorem or a sharp rank-scaling advantage is proved.
+
+PROBLEM A: A DISPERSION-INCLUSIVE EXCHANGE-CORRELATION FUNCTIONAL
+
+A.1 Working title
+
+Local-gap Riccati functional, LGRF: a nonlinear scalar-field resummation of long-range density fluctuations for dispersion-inclusive DFT.
+
+A.2 One-paragraph thesis
+
+The proposal replaces atom-pair dispersion corrections and explicit frequency-dependent response matrices with a single real-space scalar auxiliary field representing long-wavelength density fluctuations. The field's Gaussian stiffness is fixed by semilocal DFT quantities: local compressibility, local exchange-correlation gap, and density-gradient stiffness. Its nonlinear self-interaction is fixed by the on-top pair density. A local Riccati/Dyson resummation of the field self-energy sums ring-like and ladder-like screening contributions, giving asymptotic C6, many-body C9-type terms, and nonadditive screening without atom-pair enumeration, a full response function, or an unbounded oscillator basis. The claim to test is that a local nonlinear field theory can reproduce the physics usually delegated to vdW-DF, MBD, and RPA at a cost close to a semilocal functional plus a few FFTs.
+
+A.3 The real scientific bottleneck
+
+Existing dispersion-inclusive functionals face a trilemma.
+
+First, nonlocal density functionals such as vdW-DF and descendants capture long-range correlation without atom pairs, but their kernels are often built from a plasmon-pole or density-density response approximation with a fixed frequency structure. Many-body screening and short-range matching remain approximate and sometimes over-correlated.
+
+Second, atom-centered many-body dispersion methods such as MBD and MBD-NL capture screening and nonadditivity accurately, but they reintroduce an atom-pair or atom-centered oscillator representation, require atomic polarizability partitioning, and are not naturally self-consistent functional derivatives of an XC energy.
+
+Third, RPA and ACFDT are formally clean but inherit the cost of the full response function and over-correlate at short range unless range-separated or empirically corrected.
+
+The irreducible information is the long-wavelength density-fluctuation spectrum and its screening. The representation artifact is the insistence on either atom-centered oscillators or a full two-point response matrix. A local nonlinear field representation is an attempt to keep the physics while removing the representation artifact.
+
+A.4 Nearest prior art and novelty firewall
+
+Entry 1. vdW-DF, vdW-DF2, vdW-DF3. What it does: nonlocal correlation functional from a density-density response kernel with plasmon-pole frequency dependence, no atom pairs. Shared object: ACFDT starting point, long-range nonlocal correlation, density response. Claimed change: a nonlinear scalar field with local gap and compressibility stiffness and a Riccati self-energy, rather than a fixed nonlocal kernel. Why not trivial: the field action contains a cubic and quartic self-interaction fixed by the on-top pair density, and screening is resummed locally, not inserted as a fixed kernel. Search terms: nonlocal correlation functional, plasmon-pole kernel, density response functional, Riccati RPA.
+
+Entry 2. MBD, MBD-NL, lMBD. What it does: coupled quantum Drude oscillators or atom-wise linear-scaling MBD with screened atomic polarizabilities. Shared object: many-body screening, C6 and C9, ACFDT reinterpretation. Claimed change: no atom-pair enumeration or atom-centered oscillator basis; the field lives on the real-space grid. Why not trivial: the screening object is a local propagator, not an atom-atom coupling matrix; the nonlinear vertex is density-functional, not oscillator-based. Search terms: many-body dispersion, linear-scaling MBD, atom-wise polarizability, coupled fluctuating dipoles.
+
+Entry 3. RPA and ACFDT with local kernels. What it does: full or approximate response function; ring-diagram correlation energy. Shared object: ACFDT and ring resummation. Claimed change: a local nonlinear field whose self-energy is resummed by a Riccati equation rather than a full Dyson equation in the particle-hole channel. Why not trivial: the approximation is in the field action, not in the response matrix; no full response calculation is performed. Search terms: ACFDT RPA, local kernel RPA, Riccati equation correlation energy.
+
+Entry 4. Plasmon-pole and dielectric-dependent vdW functionals. What it does: local or q-dependent plasmon-pole dielectric function inserted into a nonlocal kernel. Shared object: frequency-dependent local dielectric response. Claimed change: a nonlinear local field with a cubic vertex; the frequency dependence emerges from the field propagator and self-energy. Why not trivial: the pole structure is not fixed by a plasmon-pole ansatz; it is generated by the local Riccati resummation and the on-top-pair closure. Search terms: plasmon-pole model, dielectric-dependent vdW, local dielectric functional.
+
+Entry 5. Machine-learned nonlocal functionals and ML C6 models. What it does: learn a mapping from density descriptors to nonlocal correlation or C6. Shared object: semilocal density inputs and a long-range target. Claimed change: no training; a physical field action with a definite functional derivative. Why not trivial: the method is not a fit; the same construction applies across regimes with only semilocal inputs. Search terms: machine-learned nonlocal functional, ML dispersion, neural C6.
+
+Entry 6. 2025 linear-scaling MBD, lMBD. What it does: locally parametrized MBD with linear scaling in atom number. Shared object: linear-scaling many-body dispersion. Claimed change: a grid field rather than atom-wise quantum Drude oscillators; nonlinear local screening. Why not trivial: the scaling mechanism is different, FFT and local field rather than atom-neighbor truncation; no atomic polarizability partitioning. Search terms: linear MBD, atom-wise dispersion, local many-body dispersion.
+
+Novelty risk: moderate-to-high. The closest danger is that a local nonlinear dielectric field has already appeared under a different name in the plasma and response literature. The exact combination of a local Riccati self-energy plus on-top-pair closure appears distinctive, but this must be verified by a specialist search in nonequilibrium field theory, classical DFT of liquids, and nuclear energy-density-functional theory.
+
+A.5 Core mathematical construction
+
+A.5.1 Starting point
+
+Start from the ACFDT correlation energy:
+
+E_c = -(1/(2 pi)) integral_0^infinity d omega Tr[ v ( chi_lambda(i omega) - chi_0(i omega) ) ].
+
+Do not approximate chi_lambda directly as a full two-point matrix. Instead, introduce a scalar auxiliary field phi(r,tau) that couples to the density fluctuation delta n(r,tau). The long-wavelength density fluctuation is represented by a Gaussian field with a local action:
+
+S[phi] = (1/2) integral d tau d^3r [ (1/kappa(r)) (partial_tau phi)^2 + gamma(r) |grad phi|^2 + m^2(r) kappa(r) phi^2 ] + (1/3!) integral d tau d^3r u3(r) phi^3 + (1/4!) integral d tau d^3r u4(r) phi^4.
+
+The density fluctuation is related to the field by a local relation. For a gapped density mode:
+
+delta n(r,omega) = -(1/Delta(r)) phi(r,omega),
+
+with Delta(r) the local XC gap scale. The Gaussian mass is m^2(r) = Delta(r)^2 kappa(r). The local coefficients are fixed from a semilocal XC energy density e_xc(n, grad n) and the on-top pair density Pi(r):
+
+kappa^{-1}(r) = second derivative of (e_H + e_xc) with respect to n, evaluated at r.
+
+gamma(r) = (1/4) second derivative of e_xc with respect to (grad n), evaluated at r.
+
+u3(r) = -(1/2) third derivative of e_xc with respect to n, evaluated at r, plus Lambda times (Pi(r) - n(r)^2/2) / n(r)^2.
+
+Lambda is a dimensionless matching function chosen to recover the exact two-electron long-range limit and to vanish in the uniform high-density limit. No atom-pair parameters appear.
+
+A.5.2 Propagator and Riccati resummation
+
+The Gaussian propagator is:
+
+G_phi^{-1}(r,r';omega) = [ -kappa(r) omega^2 + Delta(r)^2 kappa(r) - div gamma(r) grad ] delta(r-r') - Sigma(r,r';omega).
+
+The self-energy is generated by the cubic vertex. In the local tadpole-plus-bubble closure:
+
+Sigma(r,r';omega) is approximately -(1/2) u3(r) G_phi(r,r';omega) u3(r') + (1/2) u3(r) G_phi(r,r;omega) u3(r') delta(r-r').
+
+The first term is a nonlocal bubble. The second is a local tadpole. Keeping the local part and resumming it gives a Riccati equation for the local self-energy Sigma(r;omega):
+
+Sigma(r;omega) = ( (1/2) u3(r)^2 ) / [ -kappa(r) omega^2 + Delta(r)^2 kappa(r) - div gamma(r) grad - Sigma(r;omega) ] + bubble source.
+
+This is solved iteratively on the grid for each imaginary frequency. The correlation energy is:
+
+E_c^LGRF = (1/2) integral (d omega / 2 pi) Tr[ ln G_phi^{-1}(i omega) - ln G_0^{-1}(i omega) + G_0(i omega) Sigma(i omega) ],
+
+with G_0 the local Gaussian propagator. The trace is evaluated with FFTs and a frequency quadrature.
+
+A.5.3 Asymptotic dispersion and many-body terms
+
+For two separated fragments, G_phi decays exponentially. The leading long-range energy is second order in u3 and produces an effective C6/R^6 term. The local polarizability density is:
+
+alpha(r,i omega) = (1/kappa(r)) / [ omega^2 + Delta(r)^2 / kappa(r) ].
+
+So C6 is an integral of alpha(r,i omega) alpha(r',i omega) with a Coulomb coupling. The cubic vertex generates a three-body ring term at third order, producing a C9-type contribution. Because the field is local and nonlinear, the same construction yields nonadditive screening without enumerating triples.
+
+A.6 Algorithm
+
+Step 1. Perform a semilocal SCF calculation to obtain n(r), e_xc, Pi(r), and the local gap scale Delta(r).
+
+Step 2. Compute kappa(r), gamma(r), u3(r), and u4(r) on the real-space grid.
+
+Step 3. Initialize Sigma^(0) = 0.
+
+Step 4. For each imaginary frequency omega_k, build G_0^{-1}(i omega_k) on the grid, solve the local Riccati equation for Sigma(i omega_k) by fixed-point iteration or Newton-Krylov, and evaluate the trace Tr[ ln G_phi^{-1} - ln G_0^{-1} + G_0 Sigma ] using FFT-based stochastic or deterministic trace estimation.
+
+Step 5. Sum over frequencies with a Gauss-Legendre quadrature and add the short-range semilocal XC energy with a range-separation function Theta(r_s, Delta).
+
+Step 6. Compute the functional derivative delta E_c^LGRF / delta n(r) by the implicit-function theorem, including the dependence of kappa, gamma, Delta, and u3 on n and Pi.
+
+Step 7. Iterate the SCF until convergence. Compute forces and stress by Hellmann-Feynman plus Pulay and strain derivatives of the local coefficients.
+
+A.7 Computational complexity
+
+Let M be the basis dimension, N_g the real-space grid size, N_omega the number of imaginary frequencies, and K_Sigma the rank of the local self-energy kernel after screening.
+
+Dominant cost: O(N_omega N_g log N_g) for FFT-based derivatives and traces, plus O(N_omega N_g N_iter) for the local Riccati iterations.
+
+Memory: O(N_omega N_g) if all frequency components are stored. This can be reduced to O(N_g) by on-the-fly frequency processing.
+
+Rank dependence: the self-energy is local in the Riccati approximation, so its rank is O(N_g). Nonlocal bubble corrections can be truncated by a correlation length xi, giving rank O(N_g xi^3) in three dimensions. The method does not require O(M^2) response matrices.
+
+Scaling with system size: for gapped systems, xi is finite and the cost is linear in N_g. For metals, Delta goes to zero, xi diverges, and the local Riccati closure must include a damping kernel. The method may revert to a nonlocal problem. This is a stated failure regime.
+
+Screening and locality: FFTs, real-space truncation of Sigma, and frequency quadrature are the main numerical levers. Tensor hypercontraction or interpolative decomposition can reduce the frequency-grid cost.
+
+Gradients and self-consistency: tractable because the energy depends on local coefficients and the field propagator. The implicit derivative requires solving a linearized Riccati equation per perturbation, not a full response calculation.
+
+A.8 Formal properties
+
+Exact limits: for two well-separated one-electron fragments, the Gaussian field reproduces the second-order London formula. For a uniform electron gas, grad n = 0, u3 goes to zero, and the construction reduces to a local plasmon-pole RPA-like correlation energy. For a single electron, the on-top pair density vanishes and the nonlinear vertex vanishes.
+
+Size consistency: the field action is local and extensive. The one-loop determinant is size-consistent for separated fragments if the local kernel is size-consistent. The nonlinear local equation preserves separability because Sigma(r) depends only on local coefficients.
+
+Positivity and causality: the Gaussian action is positive for kappa > 0, gamma > 0, and m^2 > 0. The Riccati resummation can produce spurious poles if u3 is too large. A damping kernel must be included in the particle-hole continuum. The imaginary-frequency formulation avoids causal ambiguity.
+
+Self-interaction: the on-top-pair term vanishes for one electron, so the nonlinear vertex does not introduce one-electron self-interaction. The semilocal short-range part must use a self-interaction-free or hybrid ingredient if exact one-electron behavior is required.
+
+Derivatives: the functional derivative exists by the implicit-function theorem as long as the Riccati equation has a unique stable solution. Forces require the derivative of Sigma with respect to nuclear coordinates. This is a linearized Riccati solve.
+
+Double counting: a range-separation function Theta must partition short-range and long-range correlation. The proposal does not claim a unique Theta. It is part of the construction and must be fixed by exact limits, not fitted to a single benchmark.
+
+Representability: the auxiliary field is not a physical density. Representability constraints apply only to the underlying density n. The construction is a functional of n and Pi, so it inherits the representability domain of the semilocal pair density.
+
+A.9 First prototype and exact benchmarks
+
+Decisive small systems:
+
+He2, Ar2, Ne2. Check the asymptotic C6 coefficient and the repulsive wall. Reference: CCSD(T)/CBS and high-level C6 values.
+
+Benzene dimer and water hexamer. Check nonadditive three-body and screening effects. Reference: CCSD(T)/CBS and S66x8.
+
+Graphite bilayer and h-BN interlayer binding. Check layered-material interlayer spacing and binding energy. Reference: diffusion Monte Carlo and RPA.
+
+Small metal cluster or metallic slab. Stress-test the Delta-to-zero limit and damping kernel.
+
+Observables and tolerances:
+
+S66 mean absolute error target: less than 0.15 kcal/mol against CCSD(T)/CBS.
+
+Interlayer binding energy target: within 10 percent of diffusion Monte Carlo for graphite.
+
+C6 for noble-gas dimers: within 5 percent.
+
+Forces: compare against finite differences of the energy to 10^-4 hartree/bohr.
+
+Computational measurements:
+
+Wall time relative to a semilocal functional on the same grid. Target: less than 50 times semilocal for medium systems.
+
+Scaling of K_Sigma with system size for gapped and metallic test sets.
+
+Number of Riccati iterations and failure rate in the metallic limit.
+
+A.10 Strongest competing methods at equal cost and accuracy
+
+MBD-NL: strongest for molecular and molecular-crystal dispersion. Atom-centered and many-body, but not a self-consistent XC functional. At equal accuracy, LGRF must show a cost advantage and no atom-pair partitioning.
+
+vdW-DF3 and rev-vdW-DF2: strongest nonlocal density functionals. Mature and self-consistent. LGRF must beat them on many-body screening and layered materials without losing S66 accuracy.
+
+RPA with local kernel and range-separated RPA: strongest formal competitor. LGRF must show that the local Riccati closure is not simply a low-rank RPA approximation with worse accuracy.
+
+lMBD 2025: strongest linear-scaling many-body dispersion. LGRF must show grid locality and functional-derivative advantages.
+
+A.11 Failure modes and kill criteria
+
+Kill criterion 1: if the local Riccati closure cannot reproduce C6 for noble-gas dimers without fitting u3 to those dimers, kill.
+
+Kill criterion 2: if the method fails qualitatively for graphite or h-BN interlayer binding, or produces spurious metallicity in gapped systems, kill.
+
+Kill criterion 3: if the cost exceeds 100 times semilocal DFT for S66-size systems, or the rank K_Sigma grows superlinearly for gapped systems, kill.
+
+Kill criterion 4: if the functional derivative or forces are unstable or require a full response calculation, kill.
+
+Failure mode: in metals, Delta goes to zero and makes the Gaussian field massless. A local damping kernel may be insufficient to screen the infrared divergence. This must be tested early.
+
+A.12 Go/no-go judgement and first paper claim
+
+Recommendation: pursue only after a novelty check. The concept is physically motivated, computationally plausible, and avoids the known atom-pair and full-response representations. However, the priority risk is significant. Local nonlinear dielectric and field-theoretic dispersion functionals may exist in the plasma-response or classical-DFT literature under different names.
+
+First paper claim: a local nonlinear scalar-field functional with Riccati-resummed screening reproduces asymptotic C6, many-body C9, and layered-material binding at a cost linear in grid size for gapped systems, without atom-pair dispersion corrections or a full response calculation.
+
+Scores: originality 7.0; theoretical soundness 6.5; computational viability 7.5; universality 7.0; validation clarity 7.0; total 7.0/10.
+
+PROBLEM B: DFT BEYOND A SINGLE KOHN-SHAM DETERMINANT
+
+B.1 Working title
+
+Number-projected Bogoliubov DFT, NP-BDFT: a polynomial correlated reference with a local on-top-pair kernel.
+
+B.2 One-paragraph thesis
+
+The proposal uses a number-projected Bogoliubov quasiparticle vacuum as the basic correlated reference. A Bogoliubov vacuum is a single determinant in Nambu space, not a single Kohn-Sham determinant, and it captures pairing-like static correlation at polynomial cost. The energy is a functional of the normal density n(r), the anomalous pairing density kappa(r,r'), and a local pairing kernel fixed by the on-top pair density from a semilocal pair-density functional. Number projection restores fixed particle number. The method is designed to treat static correlation without an active-space selection, without double counting dynamic correlation, and without a full CI or exponentially deep circuit.
+
+B.3 The real scientific bottleneck
+
+Multiconfigurational DFT methods such as MC-PDFT, CAS-srDFT, and related frameworks require an active space. The active-space choice is the main source of arbitrariness and the main barrier to black-box use in large systems. RDMFT and v2RDM methods avoid active spaces but require N-representability constraints and can be costly or unstable for dynamic correlation. AGP and Pfaffian wavefunctions capture pairing but are not naturally combined with a universal density functional for the remaining correlation.
+
+The missing structural information is a local, size-consistent description of static pair correlation that can be optimized without choosing an active space. The representation artifact is the belief that a correlated reference must be a multiconfigurational expansion in a chosen orbital set. A Bogoliubov vacuum is a different mathematical object: it is a Gaussian state in Nambu space, and its correlations are encoded in a pairing field.
+
+B.4 Nearest prior art and novelty firewall
+
+Entry 1. SCDFT, Oliveira-Gross-Kohn. What it does: DFT with normal and anomalous densities for superconductors. Shared object: Nambu structure, anomalous density, single-particle equations. Claimed change: molecular static correlation, not superconductivity; local pairing kernel from on-top pair density; number projection. Why not trivial: the pairing field is not an order parameter of a phase transition; it vanishes in weakly correlated closed-shell molecules and is fixed by a pair-density functional, not a phonon-mediated interaction. Search terms: superconducting DFT, anomalous density functional, Nambu DFT.
+
+Entry 2. HFB and Bogoliubov theory. What it does: single Nambu determinant; pairing mean field. Shared object: Bogoliubov quasiparticle vacuum and pairing field. Claimed change: DFT functional for the pairing kernel and dynamic correlation; no fitted pairing interaction. Why not trivial: the pairing interaction is replaced by a density functional; the reference is projected to fixed N. Search terms: Hartree-Fock-Bogoliubov, Bogoliubov vacuum, pairing mean field.
+
+Entry 3. Number-projected HFB. What it does: restores particle number by projection. Shared object: number projection and Nambu determinant. Claimed change: projection combined with a local pair-density functional, not an effective Hamiltonian. Why not trivial: the energy functional is a functional of n and kappa, not a two-body interaction expectation value. Search terms: number projection HFB, projected Bogoliubov.
+
+Entry 4. PNOF and RDMFT. What it does: natural-orbital occupation functional; static correlation. Shared object: fractional occupations and pair correlation. Claimed change: a Nambu reference and local pairing kernel; no 2-RDM optimization. Why not trivial: the variational object is a Bogoliubov vacuum and a local field, not the 1-RDM and 2-RDM. Search terms: PNOF, RDMFT, natural orbital functional.
+
+Entry 5. AGP and Pfaffian. What it does: geminal power wavefunction; pairing correlations. Shared object: pairing and number projection. Claimed change: a single Nambu determinant, not an AGP; DFT closure for residual correlation. Why not trivial: the correlation is encoded in a mean-field pairing field, not a geminal power expansion; cost is HFB-like, not AGP-like. Search terms: antisymmetrized geminal power, Pfaffian wavefunction.
+
+Entry 6. MC-PDFT. What it does: CASSCF or CASCI reference plus on-top pair-density functional. Shared object: static correlation, on-top pair density, local functional. Claimed change: no active space; Nambu reference; polynomial cost. Why not trivial: the reference is not a CAS expansion; the pairing field is optimized self-consistently with a local kernel. Search terms: MC-PDFT, pair-density functional, multiconfigurational DFT.
+
+Entry 7. 2025 universal MC-DFT framework, Delcey. What it does: reformulates many MC-DFT methods as MC-PDFT variants. Shared object: pair-density functional and formal exactness. Claimed change: a different reference class, number-projected Bogoliubov vacuum. Why not trivial: the method does not require an active space or a CASCI reference; it is a Gaussian Nambu state. Search terms: universal multiconfigurational DFT, MC-PDFT formulation.
+
+Novelty risk: moderate. SCDFT and HFB are old, but their combination with a molecular local on-top-pair kernel and number projection is not a standard method. The danger is that anomalous-density DFT for finite systems has been explored in nuclear physics and in superconducting nanograins under different names. A specialist search in nuclear DFT and superconducting DFT is mandatory.
+
+B.5 Core mathematical construction
+
+B.5.1 Reference state
+
+Let c_{p,sigma}^dagger create an electron in a spin-orbital p,sigma. A Bogoliubov quasiparticle vacuum is:
+
+|Phi> = product_k ( u_k + v_k c_{k,up}^dagger c_{-k,down}^dagger ) |0>,
+
+with u_k^2 + v_k^2 = 1. It is the vacuum of quasiparticle operators:
+
+alpha_{k,up} = u_k c_{k,up} - v_k c_{-k,down}^dagger.
+
+alpha_{k,down} = u_k c_{-k,down} + v_k c_{k,up}^dagger.
+
+The state is not an eigenstate of particle number. The number-projected state is:
+
+|Phi_N> = (1/(2 pi)) integral_0^{2 pi} d phi exp(i phi (N - N_0)) |Phi(phi)>,
+
+where u_k goes to exp(i phi / 2) u_k and v_k goes to exp(-i phi / 2) v_k.
+
+B.5.2 Energy functional
+
+Define the normal density:
+
+n(r) = sum_sigma <Phi_N| c_sigma^dagger(r) c_sigma(r) |Phi_N>.
+
+Define the singlet anomalous density:
+
+kappa(r,r') = <Phi_N| c_up(r) c_down(r') |Phi_N>.
+
+For a local pairing field, use the on-site anomalous density kappa(r) = kappa(r,r). The energy is:
+
+E[n,kappa] = T_s[n,kappa] + E_H[n] + E_xc^semi[n,grad n] + E_pair^loc[n,kappa,Pi],
+
+where Pi(r) is the on-top pair density. The pairing functional is local:
+
+E_pair^loc = integral d^3r e_pair( n(r), kappa(r), |grad n|^2 / n^(8/3), Pi(r) / n(r)^2 ).
+
+A minimal physically motivated form is:
+
+e_pair = -(1/2) V_pair(r_s, Pi/n^2) kappa(r)^2 + (1/4) W_pair(r_s, Pi/n^2) kappa(r)^4,
+
+with V_pair fixed by the exact two-electron limit and W_pair > 0 ensuring stability. In the weak-correlation limit, kappa goes to zero and E_pair goes to zero.
+
+B.5.3 Bogoliubov-de Gennes equations
+
+Variation of E with respect to u_k and v_k gives:
+
+[ h[n] + Gamma[n] Delta(r) ] [u_k] = E_k [u_k].
+[ Delta^*(r) -h[n] - Gamma[n] ] [v_k] [v_k].
+
+Here h[n] = -(1/2) grad^2 + v_ext + v_H[n] + v_xc[n], and Delta(r) = - delta E_pair / delta kappa(r) is the local pairing field. The normal self-energy Gamma[n] comes from the dependence of E_pair on n and Pi.
+
+B.5.4 Number projection
+
+The projected energy is:
+
+E_N = [ integral_0^{2 pi} d phi exp(-i phi N) <Phi(phi)|H|Phi(phi)> ] / [ integral_0^{2 pi} d phi exp(-i phi N) <Phi(phi)|Phi(phi)> ].
+
+The overlap is a determinant of the Bogoliubov transformation. The Hamiltonian matrix element is computed by Wick's theorem. For N_phi quadrature points, the cost is N_phi times the HFB energy evaluation. A Fourier quadrature with N_phi approximately 12 to 24 is sufficient for small systems. For large systems, use a perturbative projection or a saddle-point approximation for the particle-number gap.
+
+B.6 Algorithm
+
+Step 1. Initialize a Bogoliubov vacuum from a semilocal DFT density and a small pairing field Delta(r).
+
+Step 2. For each projection angle phi_k, construct the Bogoliubov-de Gennes matrix with u_k going to exp(i phi_k / 2) u_k and v_k going to exp(-i phi_k / 2) v_k. Diagonalize to obtain the quasiparticle energies and the projected density and anomalous density.
+
+Step 3. Compute E_N by quadrature and the functional derivatives delta E_N / delta n and delta E_N / delta kappa.
+
+Step 4. Update n and kappa by a quasi-Newton or DIIS algorithm. Update Delta self-consistently.
+
+Step 5. Iterate until the projected energy and densities converge.
+
+Step 6. Compute forces by the Hellmann-Feynman theorem plus the projection contribution. Use finite differences of the projection angle derivative if analytic gradients are not yet derived.
+
+B.7 Computational complexity
+
+Let M be the basis size, N the electron number, and N_phi the number of projection quadrature points.
+
+HFB diagonalization: O(M^3) per projection angle.
+
+Projection: O(N_phi M^3) if diagonalizing at each angle. With a perturbative projection or a small N_phi, the effective cost is O(M^3 + N_phi M^2).
+
+Memory: O(M^2) for the Bogoliubov matrix and densities.
+
+Rank dependence: no active-space rank. The pairing field is local, so the number of pairing channels is O(N_g) at most. In a Gaussian basis, the anomalous density matrix is M by M, but only its local part enters the functional.
+
+Scaling with system size: cubic in basis size for gapped systems. For large systems, use localized orbitals or a real-space grid to reduce to O(N) or O(N log N) for the local functional. The projection step is the main overhead. It can be reduced by a saddle-point treatment for large N.
+
+Screening and locality: the pairing kernel is local. The HFB Hamiltonian is sparse in a localized basis. Density fitting reduces the two-electron integral cost.
+
+Gradients and self-consistency: self-consistency is tractable. Analytic gradients require the derivative of the projected energy with respect to nuclear coordinates, which is more involved but polynomial.
+
+B.8 Formal properties
+
+Antisymmetry: the Bogoliubov vacuum is a fermionic Gaussian state. The Nambu determinant enforces antisymmetry. Number projection preserves antisymmetry.
+
+Particle number: the projected state has fixed N. The unprojected state breaks U(1). The projection restores it. The energy functional is defined on the projected state.
+
+Spin: singlet pairing is used for closed-shell strong correlation. Triplet pairing requires noncollinear Nambu spinors. Spin symmetry can be broken spontaneously, as in unrestricted DFT, but the functional must be spin-consistent.
+
+Size consistency: the local pairing functional is extensive. The projected energy is size-consistent for separated fragments if the projection phase factorizes. For separated fragments, the particle-number projection of a product state factorizes into the product of projections, so the energy is additive.
+
+Representability: the normal density and anomalous density must satisfy the Bogoliubov-de Gennes representability conditions. n is positive and kappa is bounded by n. The functional domain is the set of Nambu density matrices that are idempotent in the Nambu sense.
+
+Exact limits: for a single electron, kappa = 0 and the method reduces to KS-DFT. For a two-electron singlet, the Bogoliubov vacuum with one paired orbital is exact for the pairing channel. The remaining dynamic correlation is handled by the semilocal functional. For a weakly correlated closed-shell molecule, Delta goes to zero and the method reduces to semilocal DFT.
+
+Double counting: the pairing functional is designed to capture static pair correlation. The semilocal functional captures short-range dynamic correlation. The separation is controlled by the pairing kernel's range. A double-counting correction may be needed and must be fixed by exact limits.
+
+Stability: the quartic term W_pair > 0 ensures boundedness. The projection can produce negative weights in the quadrature if N_phi is too small. This is a numerical stability issue.
+
+B.9 First prototype and exact benchmarks
+
+Decisive small systems:
+
+H2 dissociation. Check the static correlation energy and the disappearance of the pairing field at equilibrium.
+
+N2 triple bond. Check the bond-breaking curve and the avoidance of restricted-DFT dissociation errors.
+
+C2 and Be2. Challenging static correlation. Compare to FCI and CCSD(T).
+
+Cr2 and a small transition-metal dimer. Check spin gaps and multiple bonding.
+
+Square H4. Strong correlation benchmark. Compare to FCI.
+
+A closed-shell water molecule. Verify that the pairing field vanishes and the method reduces to semilocal DFT.
+
+Observables and tolerances:
+
+Potential energy curves: error less than 2 kcal/mol near equilibrium and less than 5 kcal/mol at dissociation against FCI or CCSD(T).
+
+Spin gaps: within 0.1 eV of reference.
+
+Natural-orbital occupations: compare to CASSCF and DMRG.
+
+Computational overhead relative to HFB: target less than 20 times for N_phi = 12.
+
+B.10 Strongest competing methods at equal cost and accuracy
+
+MC-PDFT: strongest multiconfigurational DFT competitor. Requires an active space. NP-BDFT must match MC-PDFT accuracy without active-space selection.
+
+CASPT2 and NEVPT2: accurate dynamic correlation but costly and active-space dependent. NP-BDFT must be cheaper and reasonably accurate.
+
+DMRG-SCF: accurate for strong correlation but expensive for large systems. NP-BDFT must show polynomial scaling and black-box behavior.
+
+PNOF and RDMFT: strong static-correlation competitor without active spaces. NP-BDFT must be more stable and size-consistent.
+
+AGP and Pfaffian: pairing-based wavefunctions. NP-BDFT must be cheaper and naturally combined with DFT.
+
+B.11 Failure modes and kill criteria
+
+Kill criterion 1: if the pairing field spontaneously appears in closed-shell, weakly correlated molecules and degrades equilibrium properties, kill.
+
+Kill criterion 2: if the number projection requires N_phi greater than 100 or the projected energy is numerically unstable for N greater than 10, kill.
+
+Kill criterion 3: if NP-BDFT does not improve on MC-PDFT or PNOF for H2, N2, C2, and Cr2 at comparable cost, kill.
+
+Kill criterion 4: if the pairing functional requires fitting many parameters to strong-correlation benchmarks, kill.
+
+Failure mode: the Bogoliubov vacuum is a mean-field state. It may miss non-pairing static correlation, for example frustrated spin systems. The method is not a universal replacement for multireference methods, and its domain of validity must be stated.
+
+B.12 Go/no-go judgement and first paper claim
+
+Recommendation: pursue only after a novelty check. The concept has a rigorous formal starting point, polynomial cost, and a clear physical role for the pairing field. The priority risk is that anomalous-density DFT for finite systems has been explored in nuclear physics and superconductivity. A specialist search must confirm that the molecular on-top-pair closure and number projection are new.
+
+First paper claim: a number-projected Bogoliubov DFT with a local on-top-pair kernel captures static correlation in H2, N2, C2, and Cr2 without active-space selection and at HFB-like polynomial cost.
+
+Scores: originality 7.0; theoretical soundness 6.5; computational viability 7.5; universality 7.0; validation clarity 7.0; total 7.0/10.
+
+PROBLEM C: DFT-BASED EXCITED STATES BEYOND SINGLE EXCITATIONS
+
+C.1 Working title
+
+Pair-self-energy DFT, PSE-DFT: a local two-particle self-energy functional for double and mixed excitations.
+
+C.2 One-paragraph thesis
+
+The proposal is a response theory, not an ensemble method and not a variational excited-state DFT. It uses the two-particle Green's function as the basic object and approximates its kernel by a local pair self-energy functional of the ground-state density and on-top pair density. Double and higher excitations appear as poles of the pair propagator. Mixed single and double states appear through the coupling of the pair propagator to the density-density response. The local pair self-energy avoids explicit 2p2h construction and avoids manual selection of double excitations. However, after applying the novelty firewall, this candidate does not reach the required originality threshold and is presented as a near-miss with a no-go recommendation.
+
+C.3 The real scientific bottleneck
+
+The exact TDDFT kernel is frequency-dependent and can, in principle, describe multi-excitation poles. Practical adiabatic TDDFT, TDA, and RPA cannot, because the kernel is frequency-independent and the response space is single excitations. Dressed TDDFT introduces selected double excitations and hand-tuned pole frequencies. ADC and EOM-CC explicitly construct the doubles space and scale as M^4 or worse. Ensemble DFT can describe double excitations but requires state-specific ensembles and is not a response theory.
+
+The irreducible information is the two-particle transition density of the excited state. A pure double excitation has zero one-body oscillator strength, so it cannot be probed by the density-density response alone. A pair probe is required. The representation artifact is the explicit construction of the full 2p2h space.
+
+C.4 Nearest prior art and novelty firewall
+
+Entry 1. Dressed TDDFT, DSPA, DTDA, DSMA. What it does: adds a frequency-dependent kernel term representing selected double excitations. Shared object: frequency-dependent kernel and pair poles. Claimed change: a local pair self-energy functional, no selected doubles, no manually chosen pole frequencies. Why not trivial: the pair self-energy is a functional of the ground-state density and on-top pair density, not a sum over chosen 2p2h configurations. Search terms: dressed TDDFT, frequency-dependent kernel, double excitations TDDFT.
+
+Entry 2. BSE and two-particle Green's function. What it does: solves a Bethe-Salpeter equation for the two-particle propagator with a screened kernel. Shared object: two-particle Green's function and pair propagator. Claimed change: a local DFT self-energy functional instead of a full BSE kernel. Why not trivial: the kernel is local and density-functional, not a screened Coulomb interaction matrix. Search terms: Bethe-Salpeter equation, two-particle Green's function, screened kernel.
+
+Entry 3. ADC and EOM-CC. What it does: explicitly constructs 1p1h and 2p2h spaces and diagonalizes. Shared object: target double excitations. Claimed change: no explicit doubles space; local pair self-energy. Why not trivial: the pair propagator is solved with a local kernel, not a full 2p2h matrix. Search terms: ADC, EOM-CCSD, double excitations.
+
+Entry 4. SRPA, ERPA, TDDM. What it does: extended RPA with 2p2h channels; BBGKY hierarchy. Shared object: pair channels and response hierarchy. Claimed change: a local closure of the pair self-energy. Why not trivial: the hierarchy is closed by a density functional, not by truncating at 2p2h or by a moment expansion. Search terms: second RPA, extended RPA, TDDM, BBGKY.
+
+Entry 5. Time-dependent pair-density functional theory. What it does: extends Runge-Gross to the pair density; auxiliary pair functions. Shared object: pair density as basic variable. Claimed change: a two-particle Green's function with a local pair self-energy, not a ground-state pair-density functional. Why not trivial: the method is a response theory for pair excitations; the kernel is a self-energy, not a static pair-density functional. Search terms: time-dependent pair density functional, pair DFT excited states.
+
+Entry 6. pp-RPA. What it does: particle-particle RPA; pair propagator; captures some double excitations. Shared object: pair propagator and pairing channel. Claimed change: a local DFT self-energy and coupling to density response. Why not trivial: the pair kernel is local and functional, not the pp-RPA Coulomb matrix; no full pair space. Search terms: pp-RPA, particle-particle RPA.
+
+Entry 7. 2026 ensemble DFT and ensemblization. What it does: GOK ensemble DFT; double excitations from fractional ensembles. Shared object: double-excitation energies. Claimed change: a response theory, not an ensemble; pair probe. Why not trivial: the method uses a two-particle Green's function, not an ensemble energy. It targets transition properties and mixed states. Search terms: ensemble DFT double excitations, ensemblization DFT.
+
+Entry 8. Operator-Krylov hierarchy, prior candidate. What it does: commutator-generated operator Krylov space; compressed pair channels. Shared object: response moments and pair channels. Claimed change: rejected. It is a moment truncation of the Liouville hierarchy, close to SRPA, ERPA, and ADC, and its metric needs high-order RDMs. No substantive theorem or scaling advantage was found. Not proposed here. Search terms: operator Krylov response, Liouville hierarchy, moment truncation.
+
+Novelty risk: high. Time-dependent pair-density functional theory exists, pair DFT for excited states exists, and dressed TDDFT already implements frequency-dependent pair poles. The only potentially new element is a local pair self-energy functional for the two-particle Green's function, but this is close to a local BSE kernel and may be describable as a low-rank approximation to existing methods.
+
+C.5 Core mathematical construction
+
+C.5.1 Two-particle Green's function
+
+Define the two-particle Green's function:
+
+G2(12;1'2';omega) = << psi(1) psi(2); psi^dagger(2') psi^dagger(1') >>_omega.
+
+Its spectral representation is:
+
+G2(12;1'2';omega) = sum_I [ <0| psi(1) psi(2) |I> <I| psi^dagger(2') psi^dagger(1') |0> / (omega - Omega_I + i0) - <0| psi^dagger(2') psi^dagger(1') |I> <I| psi(1) psi(2) |0> / (omega + Omega_I - i0) ].
+
+Poles at Omega_I include all states with nonzero pair transition density P_I(12) = <I| psi(1) psi(2) |0>, including pure double excitations.
+
+C.5.2 Dyson equation and local pair self-energy
+
+The exact Dyson equation is:
+
+G2 = G2^0 + G2^0 K G2,
+
+where K is the two-particle kernel. Approximate K by a local pair self-energy:
+
+K(12;1'2') approximately delta(r1 - r2) delta(r1' - r2') Sigma_pair(r1,r1';omega).
+
+A minimal frequency-dependent form is:
+
+Sigma_pair(r,r';omega) = Sigma_0(r) delta(r-r') + g(r) [ 1/(omega - Omega_pair(r) + i eta) - 1/(omega + Omega_pair(r) - i eta) ] g(r') delta(r-r').
+
+Here Omega_pair(r) is a local pair gap fixed by the on-top pair density and the local XC gap. g(r) is a local coupling fixed by the pair correlation energy. The local pair self-energy has one collective pair mode per grid point, not one per 2p2h configuration.
+
+C.5.3 Coupling to density response
+
+The physical density-density response is coupled to the pair propagator through a local vertex:
+
+chi(omega) = chi_0(omega) + chi_0(omega) [ v + f_xc^ad + v_pair G2(omega) v_pair ] chi(omega).
+
+Eliminating G2 gives a frequency-dependent kernel:
+
+f_xc(omega) = f_xc^ad + v_pair [ G2^{-1}(omega) - K ]^{-1} v_pair.
+
+This kernel has extra poles at Omega_pair, representing double-excitation character. Because the pair self-energy is local, the pair propagator can be solved in a local pair basis with rank K_pair, not the full 2p2h space.
+
+C.6 Algorithm
+
+Step 1. Perform a semilocal ground-state DFT calculation. Obtain n(r), Pi(r), and the local gap.
+
+Step 2. Fix Omega_pair(r) and g(r) from the on-top pair density and pair correlation energy.
+
+Step 3. Build a local pair basis from pair natural orbitals or a grid-local pair representation. Rank K_pair.
+
+Step 4. For each frequency omega, assemble the pair self-energy matrix K, solve G2^{-1} = G2^{0,-1} - K by a low-rank Dyson solve, and eliminate G2 to obtain f_xc(omega).
+
+Step 5. Solve the TDDFT Dyson equation for chi(omega) with the frequency-dependent kernel.
+
+Step 6. Extract poles and oscillator strengths. For dark states, extract poles from the pair propagator G2 directly.
+
+Step 7. Compute pair transition densities for state characterization.
+
+C.7 Computational complexity
+
+Let M be the basis size, N_g the grid size, N_omega the number of frequency points, and K_pair the rank of the local pair self-energy.
+
+Pair Dyson solve: O(K_pair^3 N_omega).
+
+Density response: O(M^3 N_omega) if the full response matrix is formed. With matrix-free iterative solvers, O(N_omega M^2) per iteration.
+
+Memory: O(K_pair^2 + M^2).
+
+Rank dependence: if the pair self-energy is local with one mode per grid point, K_pair = O(N_g). For a gapped system with a finite correlation length, K_pair = O(N_g xi^3). The method is only competitive if K_pair is much smaller than M^2.
+
+Failure regime: if the local pair self-energy requires K_pair of order M^2 to describe multiple double excitations, the method loses its advantage. This is the central scaling risk.
+
+Gradients: not yet defined. This is a response theory for vertical excitations and transition properties. Forces would require derivatives of the pair self-energy and are not part of the first prototype.
+
+C.8 Formal properties
+
+Exact limits: if K is the exact two-particle kernel, G2 is exact and all double excitations appear. The local approximation is not exact. In the limit of a single isolated pair, the local pair self-energy reduces to a single pole and is exact for one double excitation. For multiple independent pairs, the local approximation is size-consistent only if the pair self-energy is additive.
+
+Sum rules: the pair self-energy must satisfy the f-sum rule for the pair propagator and the equal-time commutation relations. A local frequency-dependent form can violate these. The first prototype must check the pair sum rule.
+
+Causality: the retarded pair self-energy must be analytic in the upper half-plane. The two-pole form above is causal if eta > 0 and Omega_pair > 0.
+
+Positivity: the spectral function of G2 must be positive. A local two-pole self-energy can produce negative spectral weight if g is too large. A positivity-preserving closure is required.
+
+Size consistency: for separated fragments, the pair self-energy must be additive and the pair propagator must factorize. A local kernel can preserve this, but the coupling to the density response must not introduce nonlocal size-consistency errors.
+
+Representability: the pair transition density must be antisymmetric and N-representable. The local pair self-energy does not guarantee representability. This is a formal weakness.
+
+Double counting: the method is a response theory. It does not double-count ground-state correlation if the ground-state functional is fixed. The frequency-dependent kernel includes pair correlation beyond the adiabatic kernel. The separation between adiabatic and pair contributions must be defined.
+
+C.9 First prototype and exact benchmarks
+
+Decisive small systems:
+
+Be atom. The classic double-excitation test. Compare the 2^1S and 2^1P energies to FCI and EOM-CCSD.
+
+BH and CH2. Mixed single and double states. Compare to ADC(3) and EOM-CCSD.
+
+Butadiene and hexatriene. Dark 2^1A_g states with double-excitation character. Compare to EOM-CCSD and experimental energies.
+
+Push-pull polyene and a retinal model. Charge-transfer and mixed states. Compare to EOM-CCSD.
+
+A small transition-metal complex. Near-degeneracies and multireference excited states. Compare to CASPT2 and NEVPT2.
+
+Observables and tolerances:
+
+Excitation energies: target less than 0.2 eV against EOM-CCSD or ADC(3) for double-dominated states.
+
+Oscillator strengths: qualitative agreement for mixed states. Pure doubles should have zero one-body oscillator strength and nonzero pair transition density.
+
+Pair transition densities: compare to EOM-CCSD.
+
+Rank K_pair: measure growth with system size. If K_pair is greater than 10 N_g, the method fails the scaling test.
+
+C.10 Strongest competing methods at equal cost and accuracy
+
+Dressed TDDFT: strongest low-cost competitor for selected double excitations. PSE-DFT must match its accuracy without manual selection.
+
+EOM-CCSD and ADC(3): strongest accurate competitors. PSE-DFT must be cheaper at comparable accuracy.
+
+SRPA and ERPA: strongest response-theory competitors with explicit 2p2h. PSE-DFT must show a rank advantage.
+
+Ensemble DFT and ensemblization: strongest DFT-based competitor for double-excitation energies. PSE-DFT must provide transition properties and mixed-state information that ensemble DFT does not naturally provide.
+
+TD-PDFT: strongest pair-density competitor. PSE-DFT must show a response-theory advantage.
+
+C.11 Failure modes and kill criteria
+
+Kill criterion 1: if the local pair self-energy cannot reproduce the Be 2^1S double excitation within 0.2 eV without fitting Omega_pair to Be, kill.
+
+Kill criterion 2: if K_pair grows as M^2 for butadiene or hexatriene, or if the method is not cheaper than ADC(2), kill.
+
+Kill criterion 3: if the pair sum rule or positivity is violated for any benchmark, kill.
+
+Kill criterion 4: if the method reduces to dressed TDDFT with a single local pole and cannot describe two or more nearby double excitations, kill.
+
+Failure mode: a local pair self-energy has one collective pair mode per grid point. Molecules with multiple distinct double excitations may require several local modes, which may grow with system size. This is the central risk.
+
+C.12 Go/no-go judgement and first paper claim
+
+Recommendation: do not pursue under the stated originality standard. No Problem C candidate reached 7/10 originality. The operator-Krylov hierarchy was rejected because it is a moment truncation of the Liouville hierarchy, close to SRPA, ERPA, and ADC, and its metric requires high-order RDMs. PSE-DFT is the strongest near-miss but is too close to time-dependent pair-density functional theory and local BSE kernels.
+
+First paper if pursued after a novelty check: a local pair-self-energy closure for the two-particle Green's function captures double excitations in Be and butadiene without explicit 2p2h construction. However, rank-growth tests show that the local approximation fails for multiple nearby double excitations.
+
+Scores: originality 6.5; theoretical soundness 6.0; computational viability 7.0; universality 6.5; validation clarity 6.5; total 6.5/10.
+
+CROSS-PROBLEM SYNTHESIS
+
+The three proposals are not unified into a single construction. They share a mathematical strategy: replace an expensive nonlocal object by a local auxiliary field with a Dyson or Riccati closure fixed by semilocal DFT ingredients.
+
+Problem A uses a scalar density-fluctuation field with a nonlinear self-interaction and a Riccati self-energy.
+
+Problem B uses a Nambu pairing field with a local on-top-pair kernel and number projection.
+
+Problem C uses a local pair self-energy for the two-particle Green's function.
+
+The shared risk is the same: locality may be too strong to capture the nonlocal physics that makes each problem hard. Problem A risks losing long-range screening. Problem B risks missing non-pairing static correlation. Problem C risks missing multiple distinct double excitations. The decision table should therefore be read as a portfolio: A and B are worth a novelty check; C is a no-go unless a new theorem or rank-scaling argument is found.
+
+DECISION TABLE AS PLAIN TEXT
+
+Candidate A, LGRF. Originality 7.0. Theoretical soundness 6.5. Computational viability 7.5. Universality 7.0. Validation clarity 7.0. Total 7.0. Recommendation: pursue only after novelty check.
+
+Candidate B, NP-BDFT. Originality 7.0. Theoretical soundness 6.5. Computational viability 7.5. Universality 7.0. Validation clarity 7.0. Total 7.0. Recommendation: pursue only after novelty check.
+
+Candidate C, PSE-DFT. Originality 6.5. Theoretical soundness 6.0. Computational viability 7.0. Universality 6.5. Validation clarity 6.5. Total 6.5. Recommendation: do not pursue under rubric.
+
+Candidate C, operator-Krylov. Originality 5.0. Theoretical soundness 6.0. Computational viability 6.5. Universality 6.0. Validation clarity 5.5. Total 5.8. Recommendation: do not pursue.
+
+No candidate is recommended for pursuit if originality is below 7 or computational viability is below 7. A and B meet the viability threshold and sit exactly at the originality threshold. C fails originality.
+
+BIBLIOGRAPHY
+
+Problem A
+
+M. Dion, H. Rydberg, E. Schroder, D. C. Langreth, B. I. Lundqvist, Van der Waals density functional for general geometries, Physical Review Letters 92, 246401 (2004). https://doi.org/10.1103/PhysRevLett.92.246401
+
+K. Lee, E. D. Murray, L. Kong, B. I. Lundqvist, D. C. Langreth, Higher-accuracy van der Waals density functional, Physical Review B 82, 081101(R) (2010). https://doi.org/10.1103/PhysRevB.82.081101
+
+A. Tkatchenko, M. Scheffler, Accurate molecular van der Waals interactions from ground-state electron density and free-atom reference data, Physical Review Letters 102, 073005 (2009). https://doi.org/10.1103/PhysRevLett.102.073005
+
+S. Grimme, J. Antony, S. Ehrlich, H. Krieg, A consistent and accurate ab initio parametrization of density functional dispersion correction DFT-D for the 94 elements H-Pu, Journal of Chemical Physics 132, 154104 (2010). https://doi.org/10.1063/1.3382344
+
+A. Ambrosetti, A. M. Reilly, R. A. DiStasio Jr., A. Tkatchenko, Long-range correlation energy calculated from coupled atomic response functions, Journal of Chemical Physics 140, 18A508 (2014). https://doi.org/10.1063/1.4865107
+
+J. Hermann, A. Tkatchenko, Density functional model for van der Waals interactions: unifying many-body atomic approaches with nonlocal functionals, Physical Review Letters 124, 146401 (2020). https://doi.org/10.1103/PhysRevLett.124.146401
+
+H. Muhli et al., Atom-wise formulation of the many-body dispersion problem for linear-scaling van der Waals corrections, Physical Review B 111, 054103 (2025). https://doi.org/10.1103/PhysRevB.111.054103
+
+M. Stohr, T. Van Voorhis, A. Tkatchenko, Theory and practice of modeling van der Waals interactions in electronic-structure calculations, Chemical Society Reviews 48, 4118 (2019). https://doi.org/10.1039/C9CS00060G
+
+A. Tkatchenko, A. Ambrosetti, R. A. DiStasio Jr., Interatomic methods for the dispersion energy derived from the adiabatic connection fluctuation-dissipation theorem, Journal of Chemical Physics 138, 074106 (2013). https://doi.org/10.1063/1.4789814
+
+Problem B
+
+L. N. Oliveira, E. K. U. Gross, W. Kohn, Density-functional theory for superconductors, Physical Review Letters 60, 2430 (1988). https://doi.org/10.1103/PhysRevLett.60.2430
+
+P. Ring, P. Schuck, The Nuclear Many-Body Problem, Springer, 1980. https://doi.org/10.1007/978-3-662-02049-5
+
+J. A. Sheikh, P. Ring, Number-projected Hartree-Fock-Bogoliubov theory, Nuclear Physics A 665, 71 (2000). https://doi.org/10.1016/S0375-9474(99)00385-3
+
+A. J. Coleman, Structure of fermion density matrices, Reviews of Modern Physics 37, 259 (1965). https://doi.org/10.1103/RevModPhys.37.259
+
+M. Piris, Natural orbital functional theory, International Journal of Quantum Chemistry 107, 1795 (2007). https://doi.org/10.1002/qua.21379
+
+L. Gagliardi, D. G. Truhlar, G. Li Manni, R. K. Carlson, C. E. Hoyer, J. L. Bao, Multiconfiguration pair-density functional theory: a new way to treat strongly correlated systems, Accounts of Chemical Research 50, 66 (2017). https://doi.org/10.1021/acs.accounts.6b00453
+
+M. G. Delcey, Universal framework for multiconfigurational DFT, Journal of Chemical Theory and Computation 21, 2952 (2025). https://pubs.acs.org/jctcce/article-split/21/6/2952/3775817/Universal-Framework-for-Multiconfigurational-DFT
+
+Ensemblization of density functional theory, Journal of Chemical Physics 164, 040901 (2026). https://pubs.aip.org/aip/jcp/article-split/164/4/040901/3378328/
+
+A. Nagy, Time-dependent pair density functional theory, European Physical Journal B 91, 234 (2018). https://doi.org/10.1140/epjb/e2018-90082-0
+
+A. Nagy, Pair density functional theory for excited states of Coulomb systems, Theoretical Chemistry Accounts 142, 75 (2023). https://rd.springer.com/article/10.1007/s00214-023-03022-8
+
+Problem C
+
+N. T. Maitra, F. Zhang, R. J. Cave, K. Burke, Double excitations within time-dependent density functional theory linear response theory, Journal of Chemical Physics 120, 5932 (2004). https://doi.org/10.1063/1.1646371
+
+G. Strinati, Application of the Green's functions method to the study of the optical properties of semiconductors, Rivista del Nuovo Cimento 11, 1 (1988). https://doi.org/10.1007/BF02725962
+
+J. Schirmer, Beyond the random-phase approximation: a new approximation scheme for the polarization propagator, Physical Review A 26, 2395 (1982). https://doi.org/10.1103/PhysRevA.26.2395
+
+E. van Aggelen, Y. Yang, W. Yang, The particle-particle random phase approximation for molecular systems, Physical Chemistry Chemical Physics 12, 1077 (2010). https://doi.org/10.1039/B918832J
+
+P. Elliott, S. Goldson, C. Canahui, N. T. Maitra, Perspectives on double-excitations in TDDFT, Chemical Physics 391, 110 (2011); updated arXiv version 2026. https://ar5iv.labs.arxiv.org/html/1101.3379
+
+State-specific density functionals for excited states via a density-driven correlation model, Physical Review Letters (2025). https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.216401
+
+Ensemblization of density functional theory, Journal of Chemical Physics 164, 040901 (2026). https://pubs.aip.org/aip/jcp/article-split/164/4/040901/3378328/
+
+D. Dar, S. Roy, N. T. Maitra, Memory effects in TDDFT quadratic response theory, Journal of Chemical Physics (2025). https://arxiv.org/abs/2510.17605
+
+UNRESOLVED NOVELTY QUESTIONS REQUIRING EXPERT VERIFICATION
+
+Problem A: Has a local nonlinear scalar-field dispersion functional with a Riccati-resummed self-energy already been published in the plasma-response, classical-DFT-of-liquids, or nuclear energy-density-functional literature? Search terms: local nonlinear dielectric functional, Riccati RPA correlation, Gaussian density field dispersion.
+
+Problem A: Is there an existing capillary-wave or surface-tension model of electron correlation that maps onto LGRF? Search terms: capillary wave electron density, surface tension DFT correlation.
+
+Problem B: Has anomalous-density DFT been applied to finite molecules with a local on-top-pair kernel and number projection? Search terms: number-projected Bogoliubov DFT molecules, anomalous density functional finite systems, pairing functional strong correlation.
+
+Problem B: Is the proposed pairing functional equivalent to a known PNOF or AGP functional in a different representation? Search terms: PNOF Bogoliubov, pairing functional on-top pair density.
+
+Problem C: Has a local pair self-energy for the two-particle Green's function been derived from DFT? Search terms: local pair self-energy, two-particle Green's function Kohn-Sham, local Bethe-Salpeter kernel.
+
+Problem C: Is the proposed frequency-dependent kernel exactly equivalent to dressed TDDFT with a single local pole? If so, the method is not original.
+
+Problem C: Can the local pair self-energy describe two or more nearby double excitations without rank growth to M^2? A numerical rank-scaling experiment is needed before any further investment.
+
+
