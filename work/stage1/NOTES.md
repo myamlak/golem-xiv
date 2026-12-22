@@ -50,12 +50,14 @@ used at once (approved for the four-electron continuation). Design seeds only (n
   1S (0,0). Basis check: (1s1s|1s1s)=0.79788456=sqrt(2/pi).
 - Sizes/timings (host trompek, 1 thread each): Nmax=2 191 dets; Nmax=3 602 dets; Nmax=4 2631
   dets, build 7.7 s; Nmax=5 4931 dets, build 36 s, 10 widths+eigen solves+HF refs 298 s;
-  Nmax=6 12654 dets, build 130 s; Nmax=7 19485 dets, build 243 s. Nmax=6 and Nmax=7 are still
-  running at the time of this commit (Nmax=5 table complete; `task2_N5.json`).
-- Widths: geomspace(0.1, 10, 10). Results in `task2_table_N2_N5.json` and
-  `task2_four_electrons_table.txt`. Extrapolation in Nmax currently from Nmax=3,4,5 in
-  `task2_extrapolated.json/.log` (power-law and 1/N^2 fits differ by 0.0008-0.004 Ha; to be
-  tightened with Nmax=6,7).
+  Nmax=6 12654 dets, build 130 s; Nmax=7 19485 dets, build 243 s. Nmax=6 complete: 858 s single core for 10 widths + HF refs
+  (`task2_N6.json`); Nmax=7 running at this commit (`task2_N7.json`/`task2_N7_w*.json` when done).
+- Widths: geomspace(0.1, 10, 10). Results in `task2_table_N2_N5.json`,
+  `task2_table_N2_N6.json` and `task2_four_electrons_table.txt`. Extrapolation in Nmax uses
+  the last three available shells with a power-law fit E_inf + a N^-p and a two-term 1/N
+  fit (`task2_extrapolated.json/.log`); the N=4..6 fits are unstable because RHF converges
+  faster and small oscillations remain in the difference, so the extrapolation will be
+  re-fitted with four shells once Nmax=7 is complete.
 - Four-electron reference ambiguity recorded: the true ground state is 1s^2 1p^2 3P (threefold,
   S2=2); the lowest spin singlet is 1D (S2=0,L2=6), the lowest L=0 singlet 1S is higher. The
   lowest closed-shell RHF determinant is symmetry-broken 1s^2 p_dir^2; s-only RHF is the

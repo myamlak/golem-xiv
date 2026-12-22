@@ -62,11 +62,16 @@ for iw, w in enumerate(W):
         ys = [data[N][iw][sk] - data[N][iw]['E_RHF'] for N in Ns]
         e3, p = extrap_power(Ns[-3:], ys[-3:])
         e2 = extrap_two(Ns[-3:], ys[-3:])
+        # more stable: extrapolate state and RHF separately, then subtract
+        se3, ps = extrap_power(Ns[-3:], [data[N][iw][sk] for N in Ns[-3:]])
+        re3, pr = extrap_power(Ns[-3:], [data[N][iw]['E_RHF'] for N in Ns[-3:]])
         row['Ec_%s_vs_RHF' % lab] = dict(values={N: float(v) for N, v in zip(Ns, ys)},
                                           extrap_e3=float(e3) if e3 is not None else None,
-                                          extrap_e2=float(e2) if e2 is not None else None)
+                                          extrap_e2=float(e2) if e2 is not None else None,
+                                          extrap_sep=float(se3 - re3),
+                                          p_state=float(ps), p_rhf=float(pr))
     rows.append(row)
     print(f"w {w:6.3f}: 1D E3 {row['E_1D']['extrap_e3']:.6f} E2 {row['E_1D']['extrap_e2']:.6f} "
-          f"| Ec1D/E3 {row['Ec_1D_vs_RHF']['extrap_e3']:.6f} "
+          f"| Ec1D/E3 {row['Ec_1D_vs_RHF']['extrap_e3']:.6f} sep {row['Ec_1D_vs_RHF']['extrap_sep']:.6f} p {row['Ec_1D_vs_RHF']['p_state']:.2f}" 
           f"| 3P {row['E_3P']['extrap_e3']:.6f} | 1S {row['E_1S']['extrap_e3']:.6f}")
 json.dump(dict(Ns=Ns, rows=rows), open('task2_extrapolated.json', 'w'), indent=1)

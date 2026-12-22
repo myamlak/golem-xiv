@@ -1,0 +1,27 @@
+L9 one pair (mu=0), millihartree:
+H-    exact   -39.94  N=1/cand1   -33.79 (+15.4%)  cand2   -47.10 (+17.9%)
+He    exact   -42.20  N=1/cand1   -42.52 (+0.8%)  cand2   -52.80 (+25.1%)
+Li+   exact   -43.53  N=1/cand1   -45.05 (+3.5%)  cand2   -54.43 (+25.0%)
+Be2+  exact   -44.31  N=1/cand1   -46.26 (+4.4%)  cand2   -55.46 (+25.1%)
+H2    exact   -41.01  N=1/cand1   -39.79 (+3.0%)  cand2   -43.19 (+5.3%)
+
+L8 one-electron short-range PBE exchange error vs exact short-range exchange (kcal/mol):
+H -0.0086; He+ +4.6928
+H2+ R=1.0 A: -1.611
+H2+ R=1.4 A: -5.143
+H2+ R=2.0 A: -9.332
+H2+ R=3.0 A: -13.547
+H2+ R=4.0 A: -15.047
+H2+ R=6.0 A: -15.488
+
+L11 uniform gas (mu=0 full interaction): exact PW92 vs Gaussian-peak closure for cand2 (N=1 at y=1):
+rs  0.5: exact   -76.62 model   -22.42 err -70.7%
+rs  1.0: exact   -59.77 model   -20.41 err -65.9%
+rs  2.0: exact   -44.76 model   -17.31 err -61.3%
+rs  3.0: exact   -36.94 model   -15.05 err -59.3%
+rs  5.0: exact   -28.22 model   -11.98 err -57.5%
+rs 10.0: exact   -18.57 model    -8.05 err -56.6%
+rs 20.0: exact   -11.53 model    -6.77 err -41.3%
+
+Reserve srPBE+GWS one-electron-free G2/97 (from supplied programme data):
+{'base': {'n': 116, 'mean': -23.16243322222205, 'mae': 23.16243322222205, 'max': 49.16143017860486, 'after': 1.918530716753861}, 'with_lr': {'n': 116, 'mean': -14.57938447714258, 'mae': 14.57938447714258, 'max': 32.9821870370108, 'after': 1.9787562914455659}}
