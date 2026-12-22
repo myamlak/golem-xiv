@@ -94,4 +94,101 @@ Running record of runs, failed runs, deviations and surprises.  Updated as work 
 - `requant.py` extended: the full AO ERI tensor is no longer formed (orbital-block ao2mo
   kernels with compact=False and scf.hf.get_jk), and the XC kernel screening is
   accumulated over grid chunks, so molecules with more than 90 basis functions can be
-  treated.  Verified against the previous path on CH2O (identical to 1e-6 hartree).
+  treated.  Verified against the previous path on CH2O (identical to 1e-6 hartree; also
+  pbe and pbe0 identical to the supplied bc_requant2 screening).
+
+## Task 3: sampling convergence
+
+- Script `task3.py`, outputs `results/task3/convergence_lc_blyp.json`, report
+  `task3_report.py` -> `results/task3/convergence_table.md`.
+- Setups as in the supplied `c2_run.py`: butadiene 6-31G full pi space (4e,4o), CH2O and
+  glyoxal def2-SVP with automatic space (nst=2); LC-BLYP; level 1; screening;
+  current-weighted rotations; unweighted fit (eps = infinity of task 2); two independent
+  scrambled-Sobol samples (seeds 1,2) at N = 1024, 4096, 16384.
+- Active spaces: butadiene act [12,14,15,18], kappa_std [0.03,0.15,0.19,1.43,1.61,1.72];
+  CH2O act [7,8,9] (2e,3o), kappa_std [2.82,4.94,13.29]; glyoxal act [13,14,15] (4e,3o),
+  kappa_std [3.2,10.65,11.32].  Note three current directions in butadiene have small
+  rotation variance; the occupation-pattern cycling still provides full rank.
+- Running; results appended when complete.
+
+## Task 4: double-excitation benchmark
+
+- Reference set: Kossoski, Boggio-Pasqua, Loos, Jacquemin, JCTC 20, 5655 (2024), Table 1,
+  47 states (28 genuine, 19 partial) across 26 molecules; TBE in 6-31+G* ("Pople"),
+  aug-cc-pVDZ and aug-cc-pVTZ.  `refdata/benchmark.json` (values), `refdata/geometries.json`
+  (SI coordinates, bohr; converted to angstrom in `task4.geometry`).  Raw SI downloads in
+  `refdata/kossoski2024/` (ignored by git).
+- pp-RPA comparison values: Yu, Li, Zhu, Yang, J. Chem. Phys. 162, 094101 (2025), Table I
+  (arXiv:2411.16599), 26 states of the same set in aug-cc-pVTZ, ppRPA@B3LYP / @PBE /
+  @CAM-B3LYP; `refdata/pprpa_yu2025.json`.  Computed MAEs against TBE/AVTZ from that table:
+  B3LYP 0.393 eV (25 states), PBE 0.378 (17), CAM-B3LYP 0.508 (25).
+- Protocol fixed before the broad run: basis 6-31+G*, LC-BLYP, automatic active space from
+  `bc_requant2.auto_space` with nst = 2 (threshold 0.12, kmax 5), static screening,
+  current-weighted rotations, unweighted fit (eps = infinity), seed 1, N = 4096 per
+  molecule.  Molecules with <= 124 basis functions in 6-31+G* cover 39 of the 47 states
+  (truncated: benzoquinone 6 states, naphthalene 1, octatetraene 1; 152-196 functions are
+  beyond the dense inactive Hessian of the supplied screening in Python).
+- Pilot observations (design seed, N=1024, LC-BLYP, 6-31+G*, nst=2; TBE/Pop):
+  Be 7.86 vs 8.038 S(d=1.00); Nitroxyl 4.17 vs 4.511 S(d=0.99); Formaldehyde 11.07 vs
+  10.859 S(d=1.00); Ethylene 13.28 vs 13.387 S(d=0.99); Nitrous acid 8.28 vs 8.170 S(d=0.97);
+  Criegee 2.41 and 3.69 vs 2.474 and 3.807 (mixed, d=0.11/0.19); Nitrosomethane 4.74 vs
+  4.861 S(d=0.99).  Failures of the automatic orbital choice: Carbon_dimer TDA nst=2 raises
+  "Not enough eigenvalues" (TDA works with nst=4 but the active space [4,5,6,7] misses the
+  pi_g pair, no double state near 1.3-2.5 eV); Carbon_trimer nst=2 active space (2e,3o)
+  [8,9,10] misses the occupied orbitals of the published doubles (computed double singlets
+  at 7.5-7.9 eV instead of 5.26/5.92).  Larger nst changes the active space (C3 nst=3 gives
+  (6e,5o) [6..10]) but the protocol keeps the supplied nst=2 rule fixed.
+
+## PAUSED (owner instruction via qcx, 2026-12-22 ~22:15)
+
+All local jobs were stopped on the instruction to pause.  No stage6 python process is
+running (the remaining python processes belong to the other lane).  State of the branch
+`stage6/hypothesis-2`: two commits pushed (`fbe7983` task 1, `eb8db28` task 2); the
+following work is uncommitted in the worktree:
+
+- modified: `work/stage6/NOTES.md`, `work/stage6/refdata/geometries.json` (Beryllium key
+  renamed to match the reference table), `work/stage6/task2_report.py` (includes N=4096 H3
+  rows, typo fix);
+- new scripts: `task3.py`, `task3_report.py`, `task4.py`, `task4_bench.py`,
+  `task4_report.py`, `refdata/pprpa_yu2025.json` (Yu et al. 2025 pp-RPA table),
+  logs `task3_run.log`, `task4_pilot1.log`, `task4_pilot2.log`, `task4_bench_A/B/D/E.log`,
+  `task2_h3_4096.log`, `auto_nst_test.log`, and `results/task4/` (pilot records
+  `task4_pilot.json`, `task4_pilot_pilot2.json`, plus a provisional
+  `benchmark_table.md`/`benchmark_rows.json` from the 8 pilot molecules only; regenerate
+  after the benchmark completes).
+
+State of the tasks at the pause:
+
+- Task 1: complete and committed (results in `results/task1/`).
+- Task 2: complete and committed; H3 N=1024 results in `results/task2/`; the N=4096 H3 run
+  (`task2_h3.py --ns 4096 --xcs lc_blyp,pbe --seeds 1 --modes local --out results/task2
+  --tag _4096`) was started but produced no output before the pause.
+- Task 3: `task3.py --xc lc_blyp --Ns 1024,4096,16384 --seeds 1,2 --out results/task3`
+  ran to butadiene N=1024 (both seeds) and N=4096 (both seeds); the log is
+  `task3_run.log`:
+  butadiene N=1024 seed1: T3.28 T5.35 S6.38(d0.48) S6.82 T8.43 T9.17, rms 0.159 eV;
+  seed2: T3.39 T5.42 S6.55(d0.49) S6.84 T8.60 T9.28, rms 0.152 eV;
+  N=4096 seed1: T3.23 T5.32 S6.35(d0.48) S6.64 T8.42 T9.15, rms 0.163 eV;
+  seed2: T3.28 T5.36 S6.42(d0.48) S6.70 T8.48 T9.19, rms 0.161 eV.
+  Max seed-to-seed excitation difference at N=1024 is 0.17 eV, at N=4096 0.07 eV, so the
+  0.03 eV gate at N=16384 is not yet decided.  The run was killed during butadiene
+  N=16384 seed1; `results/task3/` is empty because the json is written only at the end.
+  Resume command: `OMP_NUM_THREADS=1 python task3.py --xc lc_blyp --Ns 1024,4096,16384
+  --seeds 1,2 --out results/task3` (about 80 min; or split per molecule with `--mols`).
+- Task 4: task4.py pilot at N=1024 on 8 small molecules (results above and in
+  `results/task4/task4_pilot*.json`); the benchmark workers with the fixed protocol
+  (6-31+G*, LC-BLYP, nst=2 auto space, nsamp 4096, seed 1) were stopped before their first
+  molecule completed (logs empty).  Their commands were:
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python task4_bench.py --mols
+  Borole,Oxalyl_fluoride,Cyclopentadiene,Tetrazine,Pyrazine --nsamp 4096 --outfile
+  results/task4/bench_large_A.json` (and B:
+  Cyclopentadienone,Benzene,Cyclopentadienethione,Hexatriene; D:
+  Beryllium,Nitroxyl,Formaldehyde,Ethylene,Carbon_dimer,Carbon_trimer,Nitrous_acid; E:
+  Criegees_Intermediate,Nitrosomethane,Diazete,Glyoxal,Acrolein,Cyclobutadiene,Butadiene).
+  After the runs: `python task4_report.py` writes `results/task4/benchmark_table.md`.
+- Checkpoint 6 package not yet assembled (`work/checkpoint-6/`).
+
+Next steps on resume: rerun task 3 to completion; run the four benchmark workers to
+completion (then `task4_report.py`); optional H3 N=4096 fragment test; regenerate
+`task2_table.md` and `task3_report.py` tables; assemble checkpoint 6 with
+`program/harness/return_package.py`; commit, push branch, open PR and tell qcx.
