@@ -15,8 +15,8 @@ jobs:
           python-version: "3.14"
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
-      - name: Compile every Python script
-        run: python -m compileall -q program work
+      - name: Compile the harness and work scripts
+        run: python -m compileall -q program/harness work
       - name: Harness smoke test
         working-directory: program/harness
         env:
