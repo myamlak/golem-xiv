@@ -1,0 +1,27 @@
+PAIR calibration: true exact vs L-series models
+w=0.1: E2 28.9361 E3 29.0106 E4 29.0329 ref 29.0492 true 29.0415
+w=1.0: E2 40.2642 E3 40.8775 E4 41.0657 ref 41.2030 true 41.3436
+w=10.0: E2 44.8173 E3 45.9279 E4 46.2815 ref 46.5395 true 46.8428
+  ref p=3 (L3,L4)        errors mHa: +0.008 -0.141 -0.303  maxabs 0.303
+  two-point p=4          errors mHa: +0.002 -0.191 -0.398  maxabs 0.398
+  two-point p=5          errors mHa: -0.002 -0.219 -0.451  maxabs 0.451
+  three-point (3,5)      errors mHa: +0.009 -0.126 -0.272  maxabs 0.272
+  three-point (3,4)      errors mHa: +0.010 -0.117 -0.254  maxabs 0.254
+  three-point (2,3)      errors mHa: +0.015 -0.070 -0.151  maxabs 0.151
+  three-point (4,6)      errors mHa: +0.004 -0.172 -0.361  maxabs 0.361
+  geometric              errors mHa: +0.001 -0.195 -0.396  maxabs 0.396
+
+ISO8 comparison of E_inf models (mHa)
+w=0.1: E2 91.806 E3 131.727 E4 149.974 ref 163.289
+w=0.3: E2 133.229 E3 180.083 E4 200.612 ref 215.593
+w=1: E2 176.360 E3 225.550 E4 247.118 ref 262.857
+w=3: E2 206.706 E3 256.039 E4 277.888 ref 293.832
+w=10: E2 228.940 E3 278.326 E4 300.304 ref 316.341
+  ref p=3 (L3,L4)        diff from ref: +0.00 -0.00 +0.00 +0.00 +0.00  maxabs 0.00
+  two-point p=4          diff from ref: -4.87 -5.48 -5.76 -5.83 -5.87  maxabs 5.87
+  two-point p=5          diff from ref: -7.64 -8.59 -9.03 -9.15 -9.20  maxabs 9.20
+  three-point (3,5)      diff from ref: +3.23 +3.46 +3.64 +3.73 +3.77  maxabs 3.77
+  three-point (3,4)      diff from ref: +5.10 +5.45 +5.73 +5.88 +5.95  maxabs 5.95
+  three-point (2,3)      diff from ref: +15.57 +16.66 +17.52 +17.97 +18.18  maxabs 18.18
+  three-point (4,6)      diff from ref: -2.35 -2.71 -2.85 -2.87 -2.88  maxabs 2.88
+  geometric              diff from ref: +2.05 +1.03 +1.10 +1.43 +1.58  maxabs 2.05

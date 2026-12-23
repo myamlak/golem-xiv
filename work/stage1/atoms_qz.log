@@ -1,0 +1,19 @@
+H   ref    0.0 k2(mu0)    0.00 ( +0.0%) k2(mu.4)    0.00 pair    0.00 gas   -24.74 t 0.7s conv True
+He  ref   42.0 k2(mu0)   43.32 ( +3.2%) k2(mu.4)   43.21 pair  -43.32 gas  -124.79 t 1.3s conv True
+Li  ref   45.3 k2(mu0)   50.25 (+10.9%) k2(mu.4)   47.65 pair  -46.54 gas  -165.88 t 7.1s conv True
+Be  ref   94.3 k2(mu0)   92.04 ( -2.4%) k2(mu.4)   82.53 pair  -82.81 gas  -248.89 t 4.4s conv True
+B   ref  124.9 k2(mu0)  113.02 ( -9.5%) k2(mu.4)  104.78 pair  -96.45 gas  -317.18 t 6.0s conv True
+C   ref  156.4 k2(mu0)  142.77 ( -8.7%) k2(mu.4)  131.42 pair -108.67 gas  -389.29 t 5.5s conv True
+N   ref  188.3 k2(mu0)  179.02 ( -4.9%) k2(mu.4)  163.62 pair -118.65 gas  -463.29 t 6.0s conv True
+O   ref  257.9 k2(mu0)  231.99 (-10.0%) k2(mu.4)  217.09 pair -160.36 gas  -575.77 t 6.5s conv True
+F   ref  324.5 k2(mu0)  290.72 (-10.4%) k2(mu.4)  274.08 pair -197.62 gas  -688.80 t 7.5s conv True
+Ne  ref  390.5 k2(mu0)  354.55 ( -9.2%) k2(mu.4)  335.20 pair -230.11 gas  -801.00 t 2.3s conv True
+Na  ref  395.7 k2(mu0)  379.20 ( -4.2%) k2(mu.4)  358.63 pair -234.88 gas  -861.46 t 9.3s conv True
+Mg  ref  438.3 k2(mu0)  435.69 ( -0.6%) k2(mu.4)  409.31 pair -271.07 gas  -960.29 t 4.7s conv True
+Al  ref  469.6 k2(mu0)  468.08 ( -0.3%) k2(mu.4)  441.46 pair -282.42 gas -1034.22 t 7.7s conv True
+Si  ref  505.0 k2(mu0)  507.57 ( +0.5%) k2(mu.4)  476.78 pair -294.17 gas -1111.48 t 8.4s conv True
+P   ref  540.4 k2(mu0)  552.48 ( +2.2%) k2(mu.4)  515.94 pair -305.19 gas -1190.62 t 8.2s conv True
+S   ref  604.8 k2(mu0)  614.17 ( +1.5%) k2(mu.4)  577.73 pair -344.57 gas -1301.81 t 9.8s conv True
+Cl  ref  666.0 k2(mu0)  679.48 ( +2.0%) k2(mu.4)  640.84 pair -380.74 gas -1412.61 t 9.6s conv True
+Ar  ref  722.2 k2(mu0)  748.06 ( +3.6%) k2(mu.4)  705.77 pair -413.39 gas -1522.35 t 3.8s conv True
+MAE% 17 atoms (He..Ar, mu=0 k2): 4.96 max 10.93
