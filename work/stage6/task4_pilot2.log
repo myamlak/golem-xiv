@@ -1,0 +1,18 @@
+== Carbon_trimer lc_blyp/6-31+g* k 3 nel 2 act [8, 9, 10] rms 0.044 prep 27s samp 34s
+   T2.68[d 0.00] | T2.68[d 0.00] | S3.79[d 0.00] | S3.85[d 0.00] | T6.72[d 1.00] | S7.53[d 1.00] | S7.56[d 1.00] | S8.46[d 0.99]
+   ref 1Pi_g P 77.0% : pople 4.042 avdz 4.009 avtz 4.008
+   ref 1Delta_g G 1.0% : pople 5.263 avdz 5.222 avtz 5.230
+   ref 1Sigma_g+ G 1.0% : pople 5.924 avdz 5.897 avtz 5.908
+== Nitrous_acid lc_blyp/6-31+g* k 3 nel 4 act [10, 11, 12] rms 0.124 prep 51s samp 31s
+   T2.67[d 0.00] | S3.58[d 0.00] | T5.61[d 0.00] | S7.15[d 0.10] | S8.28[d 0.97] | T10.88[d 1.00] | S11.26[d 1.00] | S19.10[d 0.93]
+   ref 1A' G 50.0% : pople 8.170 avdz 8.057 avtz 7.969
+== Criegees_Intermediate lc_blyp/6-31+g* k 3 nel 4 act [10, 11, 12] rms 0.124 prep 54s samp 36s
+   T2.33[d 0.00] | S2.41[d 0.11] | T2.63[d 0.10] | S3.69[d 0.19] | T11.05[d 0.90] | S12.33[d 0.86] | S12.44[d 0.89] | S13.87[d 0.94]
+   ref 1A'' P 80.0% : pople 2.474 avdz 2.443 avtz 2.403
+   ref 1A' P 80.0% : pople 3.807 avdz 3.747 avtz 3.715
+== Nitrosomethane lc_blyp/6-31+g* k 4 nel 4 act [10, 11, 12, 13] rms 0.191 prep 66s samp 27s
+   T1.08[d 0.01] | S2.01[d 0.02] | S4.74[d 0.99] | T5.55[d 0.00] | T7.17[d 0.01] | S7.19[d 0.02] | T9.04[d 0.99] | S9.44[d 0.96]
+   ref 1A' G 3.0% : pople 4.861 avdz 4.816 avtz 4.732
+== Diazete lc_blyp/6-31+g* k 3 nel 4 act [12, 13, 14] rms 0.059 prep 77s samp 44s
+   T2.41[d 0.00] | T2.83[d 0.03] | S2.89[d 0.06] | S3.35[d 0.10] | T6.55[d 0.97] | S7.05[d 0.91] | S7.27[d 0.94] | S8.24[d 0.98]
+   ref 1A1 G 1.0% : pople 6.726 avdz 6.635 avtz 6.605

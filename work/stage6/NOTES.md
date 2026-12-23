@@ -192,3 +192,18 @@ Next steps on resume: rerun task 3 to completion; run the four benchmark workers
 completion (then `task4_report.py`); optional H3 N=4096 fragment test; regenerate
 `task2_table.md` and `task3_report.py` tables; assemble checkpoint 6 with
 `program/harness/return_package.py`; commit, push branch, open PR and tell qcx.
+
+## Handoff commit (2026-12-23, owner request via qcx)
+
+All Stage 6 scripts, pilot records and reference data needed by the T1 consults are now
+committed on this branch: `task3.py`, `task3_report.py`, `task4.py`, `task4_bench.py`,
+`task4_report.py`, `refdata/pprpa_yu2025.json`, `task2_report.py` (H3 N=4096 rows, typo
+fix), `refdata/geometries.json` (Beryllium key), logs `task3_run.log`,
+`task4_pilot1.log`, `task4_pilot2.log`, `auto_nst_test.log`, and the pilot records
+`results/task4/task4_pilot.json` and `task4_pilot_pilot2.json`.  Also committed:
+`results/task4/benchmark_table.md` and `benchmark_rows.json`, which are provisional
+outputs of `task4_report.py` on the 8-molecule pilot only (regenerate after the full
+benchmark).  Scratch, not committed: the empty logs `task2_h3_4096.log`,
+`task4_bench_A.log`, `task4_bench_B.log`, `task4_bench_D.log`, `task4_bench_E.log`
+(jobs killed before their first output) and the empty directory `results/task3/`.
+No new calculation was started for this commit.

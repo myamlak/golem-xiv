@@ -29,7 +29,10 @@ def main():
     scan = json.load(open(f'{d}/task2/task2_scan_local_1024.json'))
     c_rhf = calib_table(json.load(open(f'{d}/two_atom/two_atom_calib16.json')), 'full')
     c_rks = calib_table(json.load(open(f'{d}/two_atom/two_atom_calib16_rks.json')), 'full')
-    h3 = json.load(open(f'{d}/task2/task2_h3_1024_1024.json'))
+    import glob
+    h3 = []
+    for fn in sorted(glob.glob(f'{d}/task2/task2_h3_*.json')):
+        h3 += json.load(open(fn))
     L = []
     L += ['# Task 2: occupation weight exp(-(E - E_min)/eps)', '',
           '## Weighted fragment scan (N = 1024, local currents, two seeds)',
@@ -51,7 +54,7 @@ def main():
           '',
           '## Two-atom model calibration (H2, 6-31G, two active orbitals)',
           '',
-          'Neutral two-electron determinant manifold (M_S = 0), USK determinant energies at grid level 1,',
+          'Neutral two-electron determinant manifold (M_S = 0), UKS determinant energies at grid level 1,',
           'weighted spin-free 1+2-body fit; exact reference: full-basis FCI of H2 in 6-31G (ground state,',
           'lowest triplet, first excited singlet), averaged absolute errors over R = 0.74, 1.0, 1.6, 2.0,',
           '2.5 A and both functionals LC-BLYP and PBE (eV).  Column sum = |dE0| + |dT1| + |dS1|.',
@@ -71,12 +74,12 @@ def main():
           'monotonically as eps decreases.  eps is fixed to infinity: no occupation weighting.  A finite',
           'weight does not pass the fragment test either (table above).',
           '',
-          '## Hypothesis 3: fragment fit with Coulomb coupling (N = 1024, local currents)',
+          '## Hypothesis 3: fragment fit with Coulomb coupling (local currents)',
           '',
-          '| functional | seed | fragments | dE by construction (eV) | dexc by construction (eV) | dE independent samples (eV) | dexc independent samples (eV) |',
-          '|---|---|---|---|---|---|---|']
-    for r in h3:
-        L.append(f"| {r['xc']} | {r['seed']} | {r['frags']} | {r['dE_ground_same']:+.1e} | "
+          '| functional | N | seed | fragments | dE by construction (eV) | dexc by construction (eV) | dE independent samples (eV) | dexc independent samples (eV) |',
+          '|---|---|---|---|---|---|---|---|']
+    for r in sorted(h3, key=lambda r: (r['ns'], r['xc'], r['seed'])):
+        L.append(f"| {r['xc']} | {r['ns']} | {r['seed']} | {r['frags']} | {r['dE_ground_same']:+.1e} | "
                  f"{r['dexc_same']:+.1e} | {r['dE_ground']:+.4f} | {r['dexc']:+.4f} |")
     L += ['',
           'The by-construction columns use the same fragment operator in the pair and in the isolated',
