@@ -1,0 +1,27 @@
+{
+ "b_assembly": "b assembly equals harness for clip and shift",
+ "base_components_h2": {
+  "E_HF_full": -1.1167061372361045,
+  "delta_E_x_lr": 0.30495164957004184,
+  "E_x_sr_PBE": -0.30781318211300684,
+  "E_c_sr_pairgas": -0.03979007193828962,
+  "E_base": -1.159357741717359,
+  "raw_pairgas": {
+   "N": 1.9999985408841532,
+   "Ex": -0.6745657180523197,
+   "pair0.4": -0.03979007193828962,
+   "gas0.4": -0.07573422435257335,
+   "k2.0_0.4": -0.03979007193828962
+  }
+ },
+ "valence_bond_flow": "valence bond-flow shape/symmetry ok",
+ "relax": {
+  "start_names": [
+   "hf",
+   "broken_symmetry"
+  ],
+  "selected": "broken_symmetry",
+  "energy_total": -1.7160464700645663,
+  "gradient_inf": 8.214636331466821e-06
+ }
+}

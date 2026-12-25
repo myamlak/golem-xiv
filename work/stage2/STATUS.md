@@ -2,8 +2,8 @@
 
 Date: 2026-12-25
 Branch: `stage2/models` (parent `82431c1`, plan `work/stage2/PLAN.md`)
-`program/` is byte-unchanged. No Stage 2 molecular curve or production relaxation has been run
-yet.
+`program/` is byte-unchanged. No Stage 2 molecular curve or production relaxation campaign has
+been run yet; only the seed-1 relaxation sample and H2/STO-3G component smoke test below.
 
 ## Implemented
 
@@ -23,6 +23,16 @@ yet.
 - `work/stage2/test_gradient.py`: scalar-derivative, pair-integral VJP, bond-flow VJP, Frechet,
   HF and full-gradient finite-difference tests.
 - `work/stage2/run_stage2.py`: reproducible seed-1 law and Repair 1 runs.
+- `work/stage2/relax_stage2.py`: analytic-gradient orbital relaxation with explicit `hf` and
+  provisional restricted spatial/charge `broken_symmetry` starts, per-start records, gradient
+  convergence tolerance and lower-converged selection.
+- `work/stage2/curve_energy.py`: curve-assembly scaffolding only (no curves run): Stage 1 base
+  component construction (`E_HF_full`, `delta_E_x_lr`, `E_x_sr_PBE`, `E_c_sr_pairgas`),
+  long-range AO/pair matrix builders, `E_B^lr` assembly from K/J/gaps, valence bond-flow wrapper,
+  frozen-protocol dataclass and curve columns. Molecular local-potential/gap and valence-basis
+  conventions are not defaulted; they remain protocol inputs.
+- `work/stage2/test_relax_curve.py`: smoke tests for relaxation records, base components on one
+  H2/STO-3G point (not a curve), B assembly against the harness, and valence bond-flow shape.
 
 ## Results (all seed 1, design)
 
@@ -80,6 +90,21 @@ L5-shell, L2b; both candidates; shared on/off; clip and all-active shift, includ
 with `kappa > 0` and inactive shift with `kappa = 0`) match finite differences with max relative
 error 1.77e-9 and energy difference at machine precision.
 
+### Relaxation sample and curve-assembly smoke tests
+
+- `stage2_relax_seed1.json`/`.log`: 24 clip relaxations over L2b, L4-poor and L4-rich (first two
+  seed-1 models each, both candidates, shared 0/1), with explicit `hf` and provisional
+  `broken_symmetry` starts and per-start records. Both starts converge for most; the
+  broken-symmetry start is sometimes marked `duplicate_hf` (e.g. L2b model 1) and sometimes
+  selects a lower local minimum (e.g. L4-poor models 0/1; L4-rich model 0; L2b shared model 0).
+  A trial including L5-shell was stopped because line-search/floor cases were slow and did not
+  satisfy the gradient criterion; it is not saved or claimed.
+- `test_relax_curve_results.json`: base components on one H2/STO-3G point reproduce PySCF HF
+  energy (-1.1167061372361045), with `delta_E_x_lr = 0.3049516496`, `E_x_sr_PBE = -0.3078131821`,
+  `E_c_sr_pairgas = -0.0397900719`, `E_base = -1.1593577417`; B assembly equals the harness
+  trace for clip and shift; valence bond-flow shape/symmetry check passes. No molecular curve
+  point or reference was run.
+
 ## Open owner decisions / current blockers
 
 - L2b generator draw ranges/topology: 32/60 seed-1 models have no occupied lone pair and zero
@@ -89,7 +114,8 @@ error 1.77e-9 and energy difference at machine precision.
 - Repair 2: accepted frozen `delta = 2e-3` shift is implemented; cross-fragment transition rule
   and active-transition mask policy remain open. The analytic shift gradient currently raises for
   partial active masks (full-active and inactive `kappa = 0` cases are tested).
-- Broken-symmetry start (task 5): not implemented yet; requires choosing restricted
-  spatial/charge symmetry breaking (Option A) or a spin-resolved extension (Option B).
-- Molecular curve protocol (basis, core, active spaces, reference, distances, H2O paths) and
-  Stage 1 pair-gas baseline acceptance remain owner decisions; no curve code has been run.
+- Broken-symmetry start (task 5): the provisional Option A restricted spatial/charge start is
+  implemented and recorded; Option B (spin-broken UHF) still requires a spin-resolved extension.
+- Molecular curve protocol (basis, core, active spaces, reference, distances, H2O paths), the
+  molecular local-potential/gap convention and valence basis for B, and Stage 1 pair-gas baseline
+  acceptance remain owner decisions; no curves have been run.
