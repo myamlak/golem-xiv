@@ -1,0 +1,8 @@
+L2b       flow_spin        shared=0 policy=clip  models= 60 err=  59.41 bias= +58.93 worst=1088.40 median= 100.00 gate= 5.0 t=36.6s
+L2b       flow_spin        shared=0 policy=shift models= 60 err=  59.46 bias= +58.98 worst=1088.40 median= 100.00 gate= 5.0 t=7.5s
+L2b       flow_spin        shared=1 policy=clip  models= 60 err=  58.35 bias= +58.35 worst=1089.67 median= 100.00 gate= 5.0 t=4.6s
+L2b       flow_spin        shared=1 policy=shift models= 60 err=  59.84 bias= +59.84 worst=1089.67 median= 100.00 gate= 5.0 t=4.8s
+L2b       flow_two_channel shared=0 policy=clip  models= 60 err=  59.41 bias= +58.93 worst=1088.40 median= 100.00 gate= 5.0 t=25.0s
+L2b       flow_two_channel shared=0 policy=shift models= 60 err=  59.46 bias= +58.98 worst=1088.40 median= 100.00 gate= 5.0 t=18.4s
+L2b       flow_two_channel shared=1 policy=clip  models= 60 err=  58.35 bias= +58.35 worst=1089.67 median= 100.00 gate= 5.0 t=23.9s
+L2b       flow_two_channel shared=1 policy=shift models= 60 err=  59.84 bias= +59.84 worst=1089.67 median= 100.00 gate= 5.0 t=21.1s

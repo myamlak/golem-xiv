@@ -1,0 +1,95 @@
+# Stage 2 implementation status
+
+Date: 2026-12-25
+Branch: `stage2/models` (parent `82431c1`, plan `work/stage2/PLAN.md`)
+`program/` is byte-unchanged. No Stage 2 molecular curve or production relaxation has been run
+yet.
+
+## Implemented
+
+- `work/stage2/laws_stage2.py`: Stage 2 harness derived from the pinned reference harness.
+  Added explicit fragment metadata, the immutable law-ID map (preserves the L1-L5 random streams),
+  the L2b two-site/three-orbital/four-electron generator (60 models), Repair 2 clipping/shift
+  policies (`delta = 2e-3`, fragment-wide active-transition shift in numerator and denominator,
+  raw/shifted gap diagnostics), the `repair1_aufbau_scf` full-matrix Aufbau self-consistency
+  diagnostic, per-model detail records and the Repair 2 control in the CLI.
+- `work/stage2/gradient.py`: analytic orbital gradient for `E_HF + E_B` using the full transition
+  gap matrix `D_g = I_o otimes F_vv - F_oo otimes I_v`, symmetric Frechet divided differences,
+  pair-integral VJPs, bond-flow VJP on the fixed-rank branch, local-potential/site-exchange
+  reverse (plain and shared), full-matrix gap shift (all-active case), Cayley flat gradient.
+- `work/stage2/test_stage2_checks.py`: stream preservation against the reference harness,
+  L2b ERI permutation symmetry and electron count for all 60 seed-1 models, Repair 2 structural
+  assertions.
+- `work/stage2/test_gradient.py`: scalar-derivative, pair-integral VJP, bond-flow VJP, Frechet,
+  HF and full-gradient finite-difference tests.
+- `work/stage2/run_stage2.py`: reproducible seed-1 law and Repair 1 runs.
+
+## Results (all seed 1, design)
+
+### Stream preservation and L2b structure
+
+- L1-L5 generated `h`, `g`, `site`, `nel` and clip energies match the reference harness exactly
+  on the first three models of every law (`test_stage2_checks_results.json`).
+- All 60 L2b models have symmetric `h`, eightfold-symmetric `g`, `nel = 4`, `site = [0,0,1]`,
+  and finite RHF/FCI/candidate energies.
+
+### L2b law (`stage2_l2b_seed1.log`)
+
+All four candidate/exchange-average combinations and both gap policies fail the 5% gate:
+
+| candidate | shared | clip error % | shift error % | bias % | median % |
+|---|---:|---:|---:|---:|---:|
+| flow_spin | 0 | 59.41 | 59.46 | +58.9 | 100.0 |
+| flow_spin | 1 | 58.35 | 59.84 | +58.4 | 100.0 |
+| flow_two_channel | 0 | 59.41 | 59.46 | +58.9 | 100.0 |
+| flow_two_channel | 1 | 58.35 | 59.84 | +58.4 | 100.0 |
+
+Structural finding: in 32 of the 60 seed-1 L2b models the lone-pair orbital is empty
+(`P[lp_A,lp_A] < 1e-6`), the bond density `P[sigma_A,sigma_B]` is zero, `bond_flow` gives
+`L = 0`, and `E_B = 0` (the median 100% error comes from these models). 13 models have at least
+one negative raw local gap; 32 models have no structurally active transition (same 32 models),
+20 have one active transition and 8 have two. The proposed random draw ranges therefore produce
+many models without an occupied lone pair or a shared bond; this is a generator-design issue,
+not tuned here. Owner decision required (L2b coupling/draw ranges).
+
+### Repair 2 controls (`stage2_repair2_controls_seed1.log`, half model sets, 20 models each)
+
+- L4-poor: clip 12.03% and shift 12.03% (no negative gaps).
+- L4-rich: clip 7.64% and shift 7.56%; 2 negative-gap models, `kappa <= 0.229`.
+- L5-shell: clip 3.34% / 6.10% (flow_spin shared 0 / 1), shift 7.22% / 10.98%; 3 negative-gap
+  models, `kappa <= 7.39` (shared case). The frozen Repair 2 shift changes L5 materially and
+  worsens its law error; it is reported as a diagnostic, not tuned.
+- Raw gaps that are negative can belong to structurally inactive transitions (e.g. L2b models
+  10 and 12: active transition shifted, negative inactive transition not part of the minimum).
+  The cross-fragment transition rule remains an owner decision; current code records
+  `cross_fragment_active` and does not shift those directions.
+
+### Repair 1 diagnostic (`stage2_repair1_seed1.log`)
+
+On three models of each of L2b, L4-poor, L4-rich and L5-shell, both candidates and both exchange
+averages, both starts (`hf`, `h`) converged in every run; the self-consistent Aufbau solution
+removes negative raw gaps (for example L5-shell model 1: raw min -0.489 becomes +0.941). This is
+the `repair1_aufbau_scf` diagnostic of the density-derived local potential, not a variational
+minimisation of `E_HF + E_B` and not a strict-positive-gap guarantee at degeneracy.
+
+### Analytic gradient (`test_gradient_results.json`)
+
+Route tests pass: scalar derivatives max abs diff 9.9e-10; pair VJP 1.2e-9; bond-flow VJP
+2.3e-10; Frechet 6.5e-10; HF gradient 8.9e-10. Twelve full-gradient cases (L2-polar, L3, L4-rich,
+L5-shell, L2b; both candidates; shared on/off; clip and all-active shift, including active shift
+with `kappa > 0` and inactive shift with `kappa = 0`) match finite differences with max relative
+error 1.77e-9 and energy difference at machine precision.
+
+## Open owner decisions / current blockers
+
+- L2b generator draw ranges/topology: 32/60 seed-1 models have no occupied lone pair and zero
+  bond-flow weight; the L2b gate cannot be interpreted until this is resolved.
+- Repair 1 semantics: implemented `repair1_aufbau_scf`; an independently optimised potential is
+  not defined.
+- Repair 2: accepted frozen `delta = 2e-3` shift is implemented; cross-fragment transition rule
+  and active-transition mask policy remain open. The analytic shift gradient currently raises for
+  partial active masks (full-active and inactive `kappa = 0` cases are tested).
+- Broken-symmetry start (task 5): not implemented yet; requires choosing restricted
+  spatial/charge symmetry breaking (Option A) or a spin-resolved extension (Option B).
+- Molecular curve protocol (basis, core, active spaces, reference, distances, H2O paths) and
+  Stage 1 pair-gas baseline acceptance remain owner decisions; no curve code has been run.
