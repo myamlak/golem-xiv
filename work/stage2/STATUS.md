@@ -88,7 +88,11 @@ Route tests pass: scalar derivatives max abs diff 9.9e-10; pair VJP 1.2e-9; bond
 2.3e-10; Frechet 6.5e-10; HF gradient 8.9e-10. Twelve full-gradient cases (L2-polar, L3, L4-rich,
 L5-shell, L2b; both candidates; shared on/off; clip and all-active shift, including active shift
 with `kappa > 0` and inactive shift with `kappa = 0`) match finite differences with max relative
-error 1.77e-9 and energy difference at machine precision.
+error 1.77e-9 and energy difference at machine precision. The shift branch checks the canonical
+active mask and fragment ids and cleanly raises for partial active masks or multi-fragment /
+cross-fragment active shifts (`shift_guard` cases pass); it does not silently use a wrong global
+shift. The test driver exits nonzero on any failed row, energy mismatch, guard failure or
+exception above tolerance.
 
 ### Relaxation sample and curve-assembly smoke tests
 
@@ -112,8 +116,9 @@ error 1.77e-9 and energy difference at machine precision.
 - Repair 1 semantics: implemented `repair1_aufbau_scf`; an independently optimised potential is
   not defined.
 - Repair 2: accepted frozen `delta = 2e-3` shift is implemented; cross-fragment transition rule
-  and active-transition mask policy remain open. The analytic shift gradient currently raises for
-  partial active masks (full-active and inactive `kappa = 0` cases are tested).
+  and active-transition mask policy remain open. The analytic shift gradient cleanly refuses
+  partial active masks and multi-fragment/cross-fragment active shifts; full-active
+  single-fragment, inactive `kappa = 0` and guard cases are tested.
 - Broken-symmetry start (task 5): the provisional Option A restricted spatial/charge start is
   implemented and recorded; Option B (spin-broken UHF) still requires a spin-resolved extension.
 - Molecular curve protocol (basis, core, active spaces, reference, distances, H2O paths), the

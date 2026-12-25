@@ -418,5 +418,22 @@
    }
   }
  ],
- "seconds": 8.4
+ "shift_guard": [
+  {
+   "case": "partial_active",
+   "raised": true,
+   "ok": true,
+   "message": "analytic shift gradient requires all transitions active; partial active masks are not implemented",
+   "expected": "partial active masks"
+  },
+  {
+   "case": "multi_fragment",
+   "raised": true,
+   "ok": true,
+   "message": "analytic shift gradient requires exactly one active fragment and no active cross-fragment transitions; per-fragment shift is not implemented",
+   "expected": "exactly one active fragment"
+  }
+ ],
+ "seconds": 9.1,
+ "failures": []
 }

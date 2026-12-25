@@ -81,9 +81,11 @@ def orbital_fragment_ids(model):
     return np.asarray(model.fragment_of_site, dtype=int)[np.asarray(model.site, dtype=int)]
 
 
-def transition_fragment_ids(model):
+def transition_fragment_ids(model, occ=None, virt=None):
     """Flattened fragment id for each (i,a) transition; -1 for cross-fragment pairs."""
-    no, nv = model.occ.shape[1], model.virt.shape[1]
+    occ = model.occ if occ is None else occ
+    virt = model.virt if virt is None else virt
+    no, nv = occ.shape[1], virt.shape[1]
     # Local orbitals are block local for disconnected fragments; determine the dominant
     # fragment of each column from its site weights.
     def col_frag(C):
@@ -95,7 +97,7 @@ def transition_fragment_ids(model):
             np.add.at(sums, site_frag, w)
             out[k] = int(np.argmax(sums))
         return out
-    fo, fv = col_frag(model.occ), col_frag(model.virt)
+    fo, fv = col_frag(occ), col_frag(virt)
     ids = np.empty((no, nv), dtype=int)
     for i in range(no):
         for a in range(nv):

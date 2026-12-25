@@ -206,6 +206,33 @@ def test_full(out, steps=(3e-6, 1e-5, 3e-5)):
     return max([r['max_rel_grad_error'] for r in rows if r.get('ok')] or [0.0])
 
 
+def test_shift_guard(out):
+    """The shift gradient must refuse partial active masks and multi-fragment shifts."""
+    rows = []
+    cases = []
+    # Partial active mask: L2b model 10 has one active and one inactive transition.
+    m = _model('L2b', 10, shared=False)
+    cases.append(('partial_active', m, 'partial active masks'))
+    # Multi-fragment metadata: L5-shell model 0 has all transitions active in one
+    # connected lattice; splitting its two sites into fragments must refuse.
+    m2 = _model('L5-shell', 0, shared=False)
+    m2.fragment_of_site = np.array([0, 1], dtype=int)
+    cases.append(('multi_fragment', m2, 'exactly one active fragment'))
+    for name, model, expected in cases:
+        try:
+            gr.raw_energy_and_grad(model, model.C, 'spin', policy='shift')
+            rows.append(dict(case=name, raised=False, ok=False, expected=expected))
+        except NotImplementedError as exc:
+            ok = expected in str(exc)
+            rows.append(dict(case=name, raised=True, ok=ok, message=str(exc),
+                             expected=expected))
+        except Exception as exc:
+            rows.append(dict(case=name, raised=True, ok=False,
+                             message=repr(exc), expected=expected))
+    out['shift_guard'] = rows
+    return 0.0 if all(r['ok'] for r in rows) else float('inf')
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--json', default='test_gradient_results.json')
@@ -216,7 +243,10 @@ if __name__ == '__main__':
              ('bond_flow_vjp', test_bond_flow_vjp),
              ('frechet', test_frechet),
              ('hf_gradient', test_hf_gradient),
-             ('full_gradient', test_full)]
+             ('full_gradient', test_full),
+             ('shift_guard', test_shift_guard)]
+    failures = []
+    route_tol = 1e-7
     for name, fn in tests:
         t = time.time()
         try:
@@ -224,14 +254,31 @@ if __name__ == '__main__':
         except Exception as exc:
             out[name] = dict(error=repr(exc))
             err = float('nan')
+            failures.append(f'{name}: exception {exc!r}')
+        if not np.isfinite(err) or err > route_tol:
+            failures.append(f'{name}: error {err:.3e} above tolerance {route_tol:.1e}')
         print(f'{name:20s} max_abs_or_rel_error {err:.3e}  t {time.time()-t:.1f}s', flush=True)
+    # Per-row checks: a green run cannot contain a failed full-gradient row.
+    for r in out.get('full_gradient', []):
+        tag = f"{r.get('law')}[{r.get('index')}] {r.get('candidate')} {r.get('shared')} {r.get('policy')}"
+        if not r.get('ok'):
+            failures.append(f'full_gradient {tag}: {r.get("error", "not ok")}')
+            continue
+        if abs(r.get('energy_diff', 0.0)) > 1e-9:
+            failures.append(f'full_gradient {tag}: energy_diff {r.get("energy_diff")}')
+        if r.get('max_rel_grad_error', float('inf')) > 1e-8:
+            failures.append(f'full_gradient {tag}: max_rel_grad_error {r.get("max_rel_grad_error")}')
+    for r in out.get('shift_guard', []):
+        if not r.get('ok'):
+            failures.append(f"shift_guard {r.get('case')}: {r}")
     out['seconds'] = round(time.time() - t0, 1)
+    out['failures'] = failures
     json.dump(out, open(a.json, 'w'), indent=1, default=float)
     print('written', a.json, flush=True)
-    bad = []
-    for r in out.get('full_gradient', []):
-        if r.get('ok') and abs(r.get('energy_diff', 0.0)) > 1e-9:
-            bad.append(r)
-    if bad:
-        print('energy mismatches:', [(b['law'], b['index'], b['energy_diff']) for b in bad])
+    if failures:
+        print('FAILURES:')
+        for f in failures:
+            print(' ', f)
+        sys.exit(1)
+    print('all gradient checks passed')
     sys.exit(0)

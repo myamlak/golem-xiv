@@ -11,7 +11,8 @@ import numpy as np
 import laws_stage2 as _ls
 from laws_stage2 import (
     OMEGA, WEIGHT, f_plus, f_minus, f_odd, f_both, GAP_DELTA,
-    local_potential, _table, _spline, _sech2, _wy,
+    local_potential, transition_fragment_ids, _active_transition_mask,
+    _table, _spline, _sech2, _wy,
 )
 
 
@@ -308,12 +309,24 @@ def raw_energy_and_grad(model, C, kind, policy='clip'):
     Dg = sym(np.kron(np.eye(no), Fvv) - np.kron(Foo, np.eye(nv)))
     if policy == 'shift':
         wg, Ug = np.linalg.eigh(Dg)
-        active = np.any(K != 0.0, axis=1) | np.any(K != 0.0, axis=0)
-        if kind == 'two_channel':
-            Cmat = 2.0 * J - K
-            active |= np.any(Cmat != 0.0, axis=1) | np.any(Cmat != 0.0, axis=0)
+        # Match candidate_gaps: active mask and fragment assignment are defined in the
+        # canonical occupied/virtual local-potential basis, not the raw C basis.
+        _, Uo = np.linalg.eigh(sym(Foo))
+        _, Uv = np.linalg.eigh(sym(Fvv))
+        Oloc, Vloc = O @ Uo, V @ Uv
+        T = np.kron(Uo, Uv)
+        Kloc = T.T @ K @ T
+        Jloc = T.T @ J @ T
+        active = _active_transition_mask(Kloc, Jloc, kind)
+        frag_ids = transition_fragment_ids(model, Oloc, Vloc)
         if not np.all(active):
-            raise NotImplementedError('raw gradient shift policy currently requires all transitions active')
+            raise NotImplementedError(
+                'analytic shift gradient requires all transitions active; '
+                'partial active masks are not implemented')
+        if np.any(frag_ids < 0) or len(np.unique(frag_ids[active])) != 1:
+            raise NotImplementedError(
+                'analytic shift gradient requires exactly one active fragment and no '
+                'active cross-fragment transitions; per-fragment shift is not implemented')
         kappa = max(0.0, GAP_DELTA - float(wg.min()))
         u_min = Ug[:, 0]
         Dg_eff = Dg + kappa * np.eye(m)
