@@ -23,5 +23,33 @@
   "selected": "broken_symmetry",
   "energy_total": -1.7160464700645663,
   "gradient_inf": 8.214636331466821e-06
+ },
+ "stage2_four_columns": {
+  "E_base": -1.0,
+  "E_B_spin_odd_lr": -0.01,
+  "E_B_spin_even_lr": -0.02,
+  "E_B_charge_lr": -0.04,
+  "E_B_two_channel_lr": -0.025,
+  "E_total_stage2": -1.025
+ },
+ "cross_centre_shift": {
+  "shift": [
+   0.01,
+   0.0020000000000000018,
+   0.002,
+   0.002
+  ],
+  "clip": [
+   0.01,
+   0.002,
+   0.002,
+   0.002
+  ]
+ },
+ "frozen_core_smoke": {
+  "Ecore": 0.7141392859919029,
+  "active_hf": -1.8308454232280096,
+  "full_rhf": -1.1167061372361047,
+  "difference": -1.9984014443252818e-15
  }
 }

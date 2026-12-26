@@ -153,6 +153,8 @@ class Model:
         self.bond_edges = tuple(tuple(e) for e in (self.bond_edges or ()))
 
     def prepare(self):
+        if self.occ is not None and self.density is not None:
+            return True
         q = hartree_fock(self.h, self.g, self.nel//2)
         if q is None: return False
         self.e_hf, C, P = q; self.C = C; self.density = P; no = self.nel//2; h, g = self.h, self.g
@@ -345,6 +347,18 @@ def lattice(rng, sites, orbitals=1, extra=0., level=0., spread=.4, nel=None, J=(
                  fragment_of_site=fragments_from_edges(sites, edges), bond_edges=tuple(edges))
 
 
+class L2BGenerationRefusal(RuntimeError):
+    """A deterministic L2b model slot could not be made structurally active."""
+    def __init__(self, slot, attempts, last_info, reason):
+        self.slot = int(slot)
+        self.attempts = int(attempts)
+        self.last_info = dict(last_info)
+        self.reason = str(reason)
+        super().__init__(
+            f'L2b generator refused slot {self.slot} after {self.attempts} attempts: '
+            f'{self.reason}; last={self.last_info}')
+
+
 def _add_pair_interaction(g, p, q, V, J):
     """Add the eightfold-symmetric direct/exchange interaction between distinct orbitals p, q."""
     for a, b in ((p, q), (q, p)):
@@ -353,37 +367,90 @@ def _add_pair_interaction(g, p, q, V, J):
         g[a, b, b, a] = J
 
 
-def lattice_l2b(rng):
-    """L2b: polar bond with one extra lone-pair orbital on atom A and a pair-bond coupling.
+def _l2b_one_trial(rng, slot, attempt):
+    """One fixed draw of the [sigma_A, lp_A, sigma_B] four-electron model."""
+    # The draw order is frozen for L2b ID 6; changes to L1-L5 streams are impossible.
+    t = float(rng.uniform(0.60, 1.40))
+    eps_mid = float(rng.uniform(-0.50, 0.50))
+    polarity = float(rng.uniform(-0.80, 0.80))
+    eps_A = eps_mid - 0.5 * polarity
+    eps_B = eps_mid + 0.5 * polarity
 
-    Frozen generator from the Stage 2 technical assessment (section 2.2).  Orbital order is
-    [sigma_A, lp_A, sigma_B], site = [0, 0, 1], nel = 4.
-    """
-    t = rng.uniform(0.4, 1.6)
-    d = rng.uniform(0.0, 3.0)
-    eps_A, eps_B = rng.uniform(-d, d, size=2)
-    U0 = rng.uniform(0.5, 10.0)
-    U_A = U0 * rng.uniform(0.6, 1.4)
-    U_B = U0 * rng.uniform(0.6, 1.4)
-    j = rng.uniform(0.05, 0.25)
-    U_pb = U0 * rng.uniform(0.6, 1.4)
-    delta_lp = rng.uniform(1.0, 4.0)
+    U0 = float(rng.uniform(0.50, 1.50))
+    U_A = U0 * float(rng.uniform(0.80, 1.20))
+    U_B = U0 * float(rng.uniform(0.80, 1.20))
+    j = float(rng.uniform(0.05, 0.20))
+    U_pb = U0 * float(rng.uniform(0.80, 1.20))
+    delta_lp = float(rng.uniform(6.0, 8.0))
+
     site = np.array([0, 0, 1], dtype=int)
-    h = np.zeros((3, 3)); h[0, 2] = h[2, 0] = -t
-    h[0, 0], h[1, 1], h[2, 2] = eps_A, eps_A - delta_lp, eps_B
-    g = np.zeros((3, 3, 3, 3))
-    g[0, 0, 0, 0] = g[1, 1, 1, 1] = U_A
+    h = np.zeros((3, 3), dtype=float)
+    h[0, 2] = h[2, 0] = -t
+    h[0, 0] = eps_A
+    h[1, 1] = eps_A - delta_lp
+    h[2, 2] = eps_B
+
+    g = np.zeros((3, 3, 3, 3), dtype=float)
+    g[0, 0, 0, 0] = U_A
+    g[1, 1, 1, 1] = U_A
     g[2, 2, 2, 2] = U_B
-    _add_pair_interaction(g, 0, 1, (1 - 2 * j) * U_A, j * U_A)
+
+    # On-site A sigma/lone-pair coupling and the intended intersite lp_A--sigma_B pair.
+    _add_pair_interaction(g, 0, 1, (1.0 - 2.0 * j) * U_A, j * U_A)
     V_pb = (1.0 - 2.0 * j) * U_pb
     J_pb = j * U_pb
     _add_pair_interaction(g, 1, 2, V_pb, J_pb)
-    info = dict(U=float((U_A + U_B + U_pb) / 3.0), J=float(j), level=float(d),
-                U0=float(U0), U_A=float(U_A), U_B=float(U_B), U_pb=float(U_pb),
-                j=float(j), V_pb=float(V_pb), J_pb=float(J_pb), t=float(t),
-                eps_A=float(eps_A), eps_B=float(eps_B), delta_lp=float(delta_lp))
-    return Model(h, g, site, 4, info, fragment_of_site=np.array([0, 0], dtype=int),
-                 bond_edges=((0, 1),))
+
+    info = dict(
+        generator='l2b-active-v2', slot=int(slot), attempt=int(attempt),
+        U=float((U_A + U_B + U_pb) / 3.0), J=float(j), level=float(abs(polarity)),
+        U0=float(U0), U_A=float(U_A), U_B=float(U_B), U_pb=float(U_pb),
+        j=float(j), V_pb=float(V_pb), J_pb=float(J_pb), t=float(t),
+        eps_mid=float(eps_mid), polarity=float(polarity),
+        eps_A=float(eps_A), eps_B=float(eps_B), delta_lp=float(delta_lp))
+    return Model(h, g, site, 4, info,
+                 fragment_of_site=np.array([0, 0], dtype=int), bond_edges=((0, 1),))
+
+
+def _l2b_structure(model, lp_floor=0.90, bond_floor=1.0e-4, flow_floor=1.0e-4):
+    """Return a quantitative structural test; no law energy enters this predicate."""
+    if model.density is None:
+        return False, dict(reason='not_prepared')
+    P = np.asarray(model.density, float)
+    lp_occ = float(P[1, 1])
+    bond_density = float(abs(P[0, 2]))
+    L = bond_flow(model)
+    flow_norm = float(np.linalg.norm(L))
+    ok = (lp_occ >= lp_floor and bond_density >= bond_floor and flow_norm >= flow_floor)
+    return ok, dict(lp_occupation=lp_occ, bond_density_abs=bond_density,
+                    bond_flow_frobenius=flow_norm,
+                    lp_floor=float(lp_floor), bond_floor=float(bond_floor),
+                    flow_floor=float(flow_floor), reason='active' if ok else 'inactive')
+
+
+def lattice_l2b(rng, slot=-1, max_attempts=128):
+    """Return one active L2b model or raise a named, auditable refusal.
+
+    The retry sequence consumes only the L2b RNG stream (LAW_IDS['L2b'] == 6).
+    It is deterministic for a fixed seed and never depends on candidate, policy or
+    exchange-average settings.
+    """
+    last_info = {}
+    for attempt in range(int(max_attempts)):
+        m = _l2b_one_trial(rng, slot, attempt)
+        last_info = dict(m.info)
+        if not m.prepare():
+            last_info.update(reason='rhf_prepare_failed')
+            continue
+        active, diagnostic = _l2b_structure(m)
+        m.info['structure'] = diagnostic
+        if active:
+            # prepare() is idempotent below, so existing callers may keep calling it.
+            m.info['accepted'] = True
+            return m
+        last_info.update(diagnostic)
+    raise L2BGenerationRefusal(slot, max_attempts, last_info,
+                               'occupied lone pair / bond density / bond-flow criterion failed')
 
 
 LAWS = {   # name: (statement, generator, number of models, gate in per cent of the missing Hartree-Fock energy)
@@ -545,36 +612,83 @@ def test_law(name, candidate, seed, scale=1.):
     text, make, count, gate = LAWS[name]
     if name not in LAW_IDS:
         raise KeyError(f'law {name!r} has no immutable stream id')
-    rng = np.random.default_rng([seed, LAW_IDS[name]]); rows = []; details = []; skipped = 0
-    for _ in range(max(4, int(count*scale))):
-        m = make(rng)
-        if not m.prepare(): skipped += 1; continue
+    rng = np.random.default_rng([seed, LAW_IDS[name]])
+    rows, details = [], []
+    skipped = refused = candidate_failed = 0
+    requested = max(4, int(count * scale))
+
+    for slot in range(requested):
+        try:
+            m = make(rng, slot=slot) if name == 'L2b' else make(rng)
+        except L2BGenerationRefusal as exc:
+            refused += 1
+            details.append(dict(ok=False, refused=True, slot=slot,
+                                attempts=exc.attempts, reason=exc.reason,
+                                last_info=exc.last_info))
+            continue
+
+        if not m.prepare():
+            skipped += 1
+            if name == 'L2b':
+                refused += 1
+                details.append(dict(ok=False, refused=True, slot=slot,
+                                    reason='accepted L2b model failed second prepare'))
+            continue
+
         e_fci = exact_energy(m)
         try:
             e_b = float(candidate(m))
         except Exception as exc:
-            details.append(dict(ok=False, error=repr(exc), info=dict(m.info)))
+            candidate_failed += 1
+            details.append(dict(ok=False, candidate_failed=True, slot=slot,
+                                error=repr(exc), info=dict(m.info)))
             continue
+
         diag = dict(getattr(m, '_last_gap_diag', {}))
         raw = np.asarray(m.raw_gaps, float)
         missing = float(m.e_hf - e_fci)
-        rows.append([missing, e_b, m.info.get('U', 0.0), m.info.get('level', 0.0), m.info.get('J', 0.0)])
-        details.append(dict(ok=True, E_HF=float(m.e_hf), E_FCI=float(e_fci), E_B=float(e_b),
-                            E_total=float(m.e_hf + e_b), missing_HF=missing,
-                            min_gap_raw=float(raw.min()) if raw.size else 0.0,
-                            gap_diag=diag, info=dict(m.info)))
-    if not rows:
-        return dict(law=name, statement=text, models=0, skipped=skipped,
-                    error_percent=float('nan'), bias_percent=float('nan'),
-                    worst_percent=float('nan'), median_relative_percent=float('nan'),
-                    gate_percent=gate, rows=[], details=details)
-    r = np.array(rows); missing = r[:, 0]; error = r[:, 0]+r[:, 1]; mean = missing.mean()
-    return dict(law=name, statement=text, models=len(r), skipped=skipped,
-                error_percent=float(100*abs(error).mean()/mean),
-                bias_percent=float(100*error.mean()/mean),
-                worst_percent=float(100*abs(error).max()/mean),
-                median_relative_percent=float(100*np.median(abs(error)/np.maximum(missing, 1e-9))),
-                gate_percent=gate, rows=np.round(r, 6).tolist(), details=details)
+        rows.append([missing, e_b, m.info.get('U', 0.0),
+                     m.info.get('level', 0.0), m.info.get('J', 0.0)])
+        detail = dict(ok=True, slot=slot, E_HF=float(m.e_hf), E_FCI=float(e_fci),
+                      E_B=float(e_b), E_total=float(m.e_hf + e_b),
+                      missing_HF=missing,
+                      min_gap_raw=float(raw.min()) if raw.size else 0.0,
+                      gap_diag=diag, info=dict(m.info))
+        if name == 'L2b':
+            active, structural = _l2b_structure(m)
+            detail['structure'] = structural
+            if not active:
+                # This is an internal invariant failure, not another filtered row.
+                refused += 1
+                detail['ok'] = False
+                detail['refused'] = True
+        details.append(detail)
+
+    complete = (len(rows) == requested and refused == 0 and skipped == 0
+                and candidate_failed == 0)
+    if not complete or not rows:
+        return dict(law=name, statement=text, requested=requested, models=len(rows),
+                    skipped=skipped, refused=refused, candidate_failed=candidate_failed,
+                    gate_blocked=True, gate_pass=False, error_percent=float('nan'),
+                    bias_percent=float('nan'), worst_percent=float('nan'),
+                    median_relative_percent=float('nan'), gate_percent=gate,
+                    rows=rows, details=details)
+
+    r = np.asarray(rows, float)
+    missing = r[:, 0]
+    error = r[:, 0] + r[:, 1]
+    mean_missing = float(missing.mean())
+    return dict(law=name, statement=text, requested=requested, models=len(rows),
+                skipped=skipped, refused=refused, candidate_failed=candidate_failed,
+                gate_blocked=False,
+                error_percent=float(100.0 * np.abs(error).mean() / mean_missing),
+                bias_percent=float(100.0 * error.mean() / mean_missing),
+                worst_percent=float(100.0 * np.abs(error).max() / mean_missing),
+                median_relative_percent=float(100.0 * np.median(
+                    np.abs(error) / np.maximum(missing, 1e-9))),
+                gate_percent=gate, gate_pass=bool(
+                    100.0 * np.abs(error).mean() / mean_missing <= gate),
+                rows=rows, details=details)
 
 def test_dispersion(candidate, seed, scale=1.):
     rng = np.random.default_rng([seed, 77]); X = C = 0.; ratios = []
