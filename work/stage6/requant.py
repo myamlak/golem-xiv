@@ -567,6 +567,40 @@ def _patterns(k, n, seed=3):
     return c
 
 
+def symmetrize_reference_fock(m, symmetry):
+    """Project the canonical RKS Fock matrix onto the point-group invariant
+    subspace and re-diagonalise.
+
+    A numerical DFT grid can leave a small non-invariant part in the Fock
+    matrix (e.g. 2e-5 for D6h benzene, where the atomic quadrature orientation
+    is not invariant under the 60-degree rotation).  The density and orbitals
+    are then slightly symmetry-broken, which makes the separate active
+    occupied/virtual symmetry-closure test fail on occ-vir mixing even when the
+    active space itself is closed.  Averaging the MO Fock matrix over the exact
+    AO group representation restores symmetry-pure canonical orbitals without
+    changing the electronic structure.  Returns diagnostics for the record.
+    """
+    if not symmetry or symmetry.get('ops') is None:
+        return None
+    import symmetry as SYM
+    mol = m.mol
+    A_list, aores = SYM.ao_representations(mol, symmetry['ops'], symmetry['center'])
+    S = mol.intor('int1e_ovlp')
+    C = m.mo_coeff
+    Dmos = [C.T @ S @ A.T @ C for A in A_list]
+    F = np.diag(m.mo_energy)
+    Fsym = np.zeros_like(F)
+    for D in Dmos:
+        Fsym += D.T @ F @ D
+    Fsym /= len(Dmos)
+    ev, V = np.linalg.eigh(Fsym)
+    m.mo_coeff = C @ V
+    m.mo_energy = ev
+    offdiag = float(np.abs(Fsym - np.diag(np.diag(Fsym))).max())
+    return dict(aores=float(aores), fock_offdiag=offdiag,
+                energy_shift=float(np.abs(ev - np.sort(F.diagonal())).max()))
+
+
 def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=SC,
             active=None, space=None, full=False, active_idx=None, screen_store=False,
             screen_method='dense', screen_auxbasis=None, screen_max_memory=1200,
@@ -586,6 +620,9 @@ def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=S
     m.conv_tol = 1e-10
     m.conv_tol_grad = 1e-8
     m.kernel()
+    ref_sym = None
+    if space and space.get('sym_closure') and space.get('symmetry') is not None:
+        ref_sym = symmetrize_reference_fock(m, space['symmetry'])
     ni = m._numint
     C = m.mo_coeff.copy()
     no = mol.nelectron//2
@@ -652,6 +689,7 @@ def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=S
                coords=coords, wt=wt, ao=ao, phi=phi, PP=PP, rc=rc, iu=iu,
                e_tot=float(m.e_tot), converged=bool(m.converged),
                screen=screen, mode=mode, scale=scale, space=space_info,
+               reference_symmetrization=ref_sym,
                level=level, basis=basis)
     if screen and len(occ)*len(vir) == 0:
         ctx['screen'] = False

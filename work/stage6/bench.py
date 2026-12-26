@@ -222,6 +222,7 @@ def parse_ctx(at, basis, xc, level=1, screen=True, mode='orbit',
                  symmetry_leakage=(symdiag.get('leakage_after') if symdiag else None),
                  symmetry_diagnostics=symdiag,
                  screen_meta=ctx.get('screen_meta'),
+                 reference_symmetrization=ctx.get('reference_symmetrization'),
                  screen_method=screen_method, screen_df=bool(screen_df),
                  screen_auxbasis=screen_auxbasis)
     return ctx, sinfo
@@ -400,6 +401,7 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
                   symmetry_diagnostics=sinfo.get('symmetry_diagnostics'),
                   stationarity=sinfo.get('stationarity'),
                   screen_meta=sinfo.get('screen_meta'),
+                  reference_symmetrization=sinfo.get('reference_symmetrization'),
                   screen_method=sinfo.get('screen_method'),
                   screen_df=sinfo.get('screen_df'),
                   screen_auxbasis=sinfo.get('screen_auxbasis'),
