@@ -14,6 +14,7 @@ import os
 import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
@@ -144,14 +145,24 @@ def main():
     res['delta_H'] = args.delta_H
     res['rule'] = 'U/2'
     res['class_h_threshold'] = 0.5
-    todo = [name for name in mols if args.force or name not in metas]
+    todo = [name for name in mols
+            if args.force or name not in metas or metas[name].get('error')]
     tasks = [(name, args.basis, args.xc, args.level, args.nstates, args.delta_H)
              for name in todo]
     if args.jobs > 1 and len(tasks) > 1:
-        with ProcessPoolExecutor(max_workers=args.jobs) as ex:
+        broken = False
+        # One fresh worker per molecule frees PySCF/TDA memory after each task
+        # and isolates a transient allocation failure from the other workers.
+        ex = ProcessPoolExecutor(max_workers=args.jobs, max_tasks_per_child=1)
+        try:
             futs = [ex.submit(_worker, task) for task in tasks]
             for fut in as_completed(futs):
-                name, meta, recs, dt, err = fut.result()
+                try:
+                    name, meta, recs, dt, err = fut.result()
+                except BrokenProcessPool as ex_:
+                    print(f'WORKER_POOL_BROKEN: {ex_}', flush=True)
+                    broken = True
+                    break
                 if err:
                     print(err, flush=True)
                     metas[name] = meta
@@ -168,6 +179,21 @@ def main():
                 tmp = outpath + '.tmp'
                 json.dump(res, open(tmp, 'w'), indent=1, default=float)
                 os.replace(tmp, outpath)
+        except BrokenProcessPool as ex_:
+            print(f'WORKER_POOL_BROKEN: {ex_}', flush=True)
+            broken = True
+        if broken:
+            for p in list(getattr(ex, '_processes', {}).values()):
+                try:
+                    p.terminate()
+                except Exception:
+                    pass
+            ex.shutdown(wait=False, cancel_futures=True)
+            done = {n for n in todo if n in metas and not metas[n].get('error')}
+            print('completed before worker failure:', sorted(done), flush=True)
+            print('missing:', sorted(set(todo) - done), flush=True)
+        else:
+            ex.shutdown(wait=True)
     else:
         for name, meta, recs, dt, err in map(_worker, tasks):
             if err:
