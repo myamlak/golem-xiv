@@ -651,7 +651,10 @@ def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=S
     if act is None:
         act = [i for i in idx if i < no][-nel//2:] + [i for i in idx if i >= no][:k-nel//2]
     occ = [i for i in range(no) if i not in act]
-    vir = [i for i in range(no, mol.nao) if i not in act]
+    # PySCF may drop a linearly dependent canonical orbital, so the MO matrix
+    # can have fewer columns than mol.nao; index both sectors by C columns.
+    nmo = C.shape[1]
+    vir = [i for i in range(no, nmo) if i not in act]
     Ca = C[:, act]
     Co, Cv = C[:, occ], C[:, vir]
     D0 = np.diag([1.]*(nel//2) + [0.]*(k-nel//2))
