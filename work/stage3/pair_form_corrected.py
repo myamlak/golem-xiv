@@ -90,6 +90,34 @@ def old_pair_form(m):
     return _old_energy(m, m.occ, m.virt)
 
 
+def second_order_energy(m):
+    """Weak-coupling limit shared by the excitation and pair forms."""
+    O, V = m.occ, m.virt
+    no, nv = O.shape[1], V.shape[1]
+    g = np.einsum('pqrs,pi,qa,rj,sb->ijab', m.g, O, V, O, V, optimize=True)
+    x = g.transpose(0, 1, 3, 2)
+    mu = (m.eo.max() + m.ev.min()) / 2
+    total = 0.0
+    for sign, spin in ((1, 1), (-1, 3)):
+        k = 0 if sign == 1 else 1
+        i, j = np.triu_indices(no, k)
+        a, b = np.triu_indices(nv, k)
+        if not spin or not len(i) or not len(a):
+            continue
+        w = (g + sign * x)[i, j][:, a, b]
+        if sign == 1:
+            w = (w * np.where(i == j, .5 ** .5, 1)[:, None]
+                 * np.where(a == b, .5 ** .5, 1))
+        A = np.maximum(m.ev[a] + m.ev[b] - 2 * mu, FLOOR)
+        B = np.maximum(2 * mu - m.eo[i] - m.eo[j], FLOOR)
+        for u, q in zip(OMEGA, WEIGHT):
+            s = np.linalg.svd(
+                np.sqrt(2 * B / (B * B + u * u))[:, None] * w
+                * np.sqrt(2 * A / (A * A + u * u)), compute_uv=False)
+            total -= spin * q * (0.5 * s * s).sum()
+    return float(total)
+
+
 def corrected_pair_form(m):
     """Pair form with diagonalised particle-pair block and midpoint pair mu."""
     O, V = m.occ, m.virt
@@ -114,10 +142,16 @@ def corrected_pair_form(m):
              * ni[:, None] * na[None, :])
         Eh = np.array([eo[i] + eo[j] for i, j in ip])
         Ep = np.array([ev[a] + ev[b] for a, b in ap])
-        W = np.empty((len(ap), len(ap)))
+        W = np.zeros((len(ap), len(ap)))
         for r, (a, b) in enumerate(ap):
             for c, (cc, dd) in enumerate(ap):
-                W[r, c] = (G[a, b, cc, dd] + sign * G[a, b, dd, cc]) * na[r] * na[c]
+                # Pair hopping connects distinct empty pair states; diagonal
+                # pair energies remain the local-potential pair energies.  Adding
+                # diagonal self-interaction would break the exact one-bond limit
+                # (and the reference h matrix has no diagonal empty-empty term).
+                if r != c:
+                    W[r, c] = ((G[a, b, cc, dd] + sign * G[a, b, dd, cc])
+                               * na[r] * na[c])
         ep, Up = np.linalg.eigh(np.diag(Ep) + W)
         wmodes = w @ Up
         delta = np.maximum(ep[None, :] - Eh[:, None], FLOOR)

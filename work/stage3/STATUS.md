@@ -2,7 +2,8 @@
 
 Date: 2026-12-26
 Branch: `stage3/active-orbitals` (from `stage2/models` at `43bb9ed`)
-`program/` is byte-unchanged. No molecular Stage 3 result is claimed here.
+`program/` is byte-unchanged.  Molecular minimal-basis diagnostics are recorded
+below; no Stage 3 gate claim is made yet.
 
 ## On-atom pair reference (task 2)
 
@@ -38,21 +39,29 @@ after handling the degenerate empty-orbital block; both cases are recorded.
 
 ## Corrected pair form on BH, BF and Li2 (task 2 molecular check)
 
-`pair_form_corrected.py` implements the diagonalised particle-pair energy block and
-per-mode midpoint chemical potential for the molecule interface.  `run_stage3_pair_form.py`
+`pair_form_corrected.py` implements the diagonalised particle-pair energy block with
+off-diagonal empty-orbital hopping and per-mode midpoint chemical potential for the
+molecule interface.  The diagonal pair energies are left unchanged: adding diagonal
+self-interaction broke the exact L1/L2 one-bond limits (31-34% law errors); with
+off-diagonal hopping only L1 remains 0.00% and L2 0.64%.  `run_stage3_pair_form.py`
 evaluates minimal-basis BH, BF and Li2 at scales 1.0/1.3/1.7 against the stored FCI
 references (`PAIR_FORM_MOLECULES.md`):
 
-- equilibrium absolute errors improve for all three: BH 25.92 -> 12.58, BF 20.85 -> 9.88,
-  Li2 12.70 -> 5.72 kcal/mol;
-- across the nine target points only 4/9 absolute errors improve; stretched distances
-  become under-correlated and worsen (BH 1.7: -7.46 -> +32.71 kcal/mol, BF 1.7:
-  +2.76 -> +45.63, Li2 1.7: -9.80 -> +15.59);
-- full minimal-basis L7: error 34.22% -> 35.01%, bias -19.68% -> +30.00%, worst
-  250.28% -> 152.41%, 21/63 improved.
+- equilibrium absolute errors improve for all three: BH 25.92 -> 24.06, BF 20.85 -> 18.24,
+  Li2 12.70 -> 11.80 kcal/mol; BH improves at all three distances;
+- across the nine target points 7/9 absolute errors improve; BF and Li2 worsen slightly at
+  x1.7 (BF +2.76 -> +4.91; Li2 -9.80 -> -12.74 kcal/mol);
+- full minimal-basis L7: error 34.22% -> 36.35%, bias -19.68% -> -33.16%, worst
+  250.28% -> 279.08%, 42/63 points improve in absolute error.
 
-So the exact-reference correction does not uniformly improve BH/BF/Li2 in the minimal
-basis; no tuning or parameter was introduced.  This is a first diagnostic result.
+`joining_analysis.py` and `basis_isolation.py` record the preliminary joining test
+(`JOINING_ANALYSIS.md`) and basis isolation: Li2 overcorrection persists in 6-31G
+(-2.58 -> -8.44, -4.10 -> -8.09, -3.43 -> -6.08 kcal/mol old -> corrected) and cc-pVDZ
+(+1.75 -> -6.52, -0.45 -> -7.74, -1.02 -> -5.36), so the stretched degradation is
+pair-form/multi-partner driven rather than merely minimal-basis.  The simple joined form
+`exc + pair - second order` fails in strong coupling even on L1 (64.95%) and is not a
+usable global rule; the partner-count rule awaits task 4.  No tuning or parameter was
+introduced.
 
 ## Open definition for variable filling (task 4)
 
@@ -65,3 +74,9 @@ table is built.
 
 - `on_atom_pair_reference.py`, `on_atom_pair_reference_results.json`,
   `on_atom_pair_reference.log`.
+- `pair_form_corrected.py`, `run_stage3_pair_form.py`,
+  `pair_form_molecules_results.json`, `pair_form_molecules_results.log`,
+  `PAIR_FORM_MOLECULES.md`.
+- `joining_analysis.py`, `joining_analysis_results.json`, `joining_analysis_results.log`,
+  `basis_isolation.py`, `basis_isolation_results.json`, `basis_isolation_results.log`,
+  `JOINING_ANALYSIS.md`.
