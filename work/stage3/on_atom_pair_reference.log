@@ -1,0 +1,16 @@
+Stage 3 on-atom pair reference: corrected pair-form diagonalisation
+points: 132 (M=1..6, hop=0/0.5, J=[0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0, 2.0, 3.0, 5.0])
+max corrected relative error: 1.376e-07
+max old independent-mode relative error: 2.522e+00
+M=3, hop=0.5J:
+  J= 0.01 exact= -0.000149 old_ratio=1.005049 corrected_ratio=1.000000000
+  J= 0.02 exact= -0.000594 old_ratio=1.010196 corrected_ratio=1.000000000
+  J= 0.05 exact= -0.003652 old_ratio=1.026185 corrected_ratio=1.000000000
+  J=  0.1 exact= -0.014190 old_ratio=1.054465 corrected_ratio=1.000000000
+  J=  0.2 exact= -0.053256 old_ratio=1.115582 corrected_ratio=1.000000000
+  J=  0.3 exact= -0.111943 old_ratio=1.179994 corrected_ratio=1.000000000
+  J=  0.5 exact= -0.270691 old_ratio=1.308143 corrected_ratio=0.999999999
+  J=    1 exact= -0.791288 old_ratio=1.570403 corrected_ratio=0.999999999
+  J=    2 exact= -2.000000 old_ratio=1.854102 corrected_ratio=0.999999995
+  J=    3 exact= -3.266281 old_ratio=1.985999 corrected_ratio=0.999999991
+  J=    5 exact= -5.840771 old_ratio=2.105383 corrected_ratio=0.999999977
