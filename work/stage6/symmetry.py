@@ -275,19 +275,29 @@ def _block_leakage(Dmo, idx):
 
 
 def close_active_subspaces(mol, Cfull, no, Uocc, Uvir, ops, center_ang,
-                           tau_sym=1e-6, max_dim=None, max_iter=None):
+                           tau_sym=1e-6, max_dim=None, max_iter=None,
+                           closure_weight_tol=None):
     """Close active occupied/virtual subspaces under the point-group orbit.
 
     ``Uocc`` (no x no_a) and ``Uvir`` (nv x nv_a) are orthonormal coefficient
     matrices in the canonical occupied and virtual subspaces of ``Cfull``.  The
     leakage ell_g = ||(I-P_A) D(g) P_A||_2 is evaluated separately for active
     occupied, active virtual and their direct sum.  If it exceeds ``tau_sym``
-    the subspace is enlarged by its group orbit and orthonormalised, repeating
-    until closed or until a named refusal is raised.  For a closed active space
-    the compressed representation U_g = Ca^T S D_g^AO Ca is checked for
-    unitarity and the group multiplication law; no polar cleanup is applied to
-    hide a non-closed space.
+    the subspace is replaced by its symmetry closure.  The closure is built
+    from the group-averaged projector ``Q = 1/|G| sum_g D(g) P_A D(g)^T``,
+    whose eigenvectors are symmetry-pure; components whose projector weight
+    exceeds ``closure_weight_tol`` (default ``tau_sym``) are kept.  This
+    retains genuine symmetry partners of degenerate irreps (weight 1/d) while
+    discarding numerical symmetry-breaking admixtures, whose weight scales as
+    the square of their amplitude.  The closure is repeated until closed or
+    until a named refusal is raised.  For a closed active space the compressed
+    representation U_g = Ca^T S D_g^AO Ca is checked for unitarity and the
+    group multiplication law; no polar cleanup is applied to hide a non-closed
+    space.
     """
+    if closure_weight_tol is None:
+        closure_weight_tol = float(tau_sym)
+    closure_weight_tol = float(closure_weight_tol)
     S = mol.intor('int1e_ovlp')
     A_list, ao_res = ao_representations(mol, ops, center_ang)
     nmo = Cfull.shape[1]
@@ -347,28 +357,47 @@ def close_active_subspaces(mol, Cfull, no, Uocc, Uvir, ops, center_ang,
     )
     it = 0
     max_iter = int(max_iter or max(4, len(ops)))
+    projection_steps = []
+
+    def project_orbit(U, Dlist, sector):
+        if U.shape[1] == 0:
+            return U, dict(sector=sector, rank_in=0, rank_out=0,
+                           eigenvalues_kept=[], eigenvalue_max_dropped=None)
+        P = U @ U.T
+        Q = np.zeros_like(P)
+        for D in Dlist:
+            Q += D @ P @ D.T
+        Q /= len(Dlist)
+        Q = 0.5 * (Q + Q.T)
+        w, V = np.linalg.eigh(Q)
+        order = np.argsort(w)[::-1]
+        w, V = w[order], V[:, order]
+        n_in = int(U.shape[1])
+        n_keep = int((w > closure_weight_tol).sum())
+        if n_keep < n_in:
+            n_keep = n_in
+        dropped = w[n_keep:]
+        return V[:, :n_keep], dict(
+            sector=sector, rank_in=n_in, rank_out=int(n_keep),
+            eigenvalues_kept=[float(x) for x in w[:n_keep]],
+            next_eigenvalues=[float(x) for x in dropped[:4]],
+            eigenvalue_max_dropped=(float(dropped[0]) if len(dropped) else None))
+
     while max(before['occ'], before['vir'], before['direct_sum']) > tau_sym:
         it += 1
         if it > max_iter:
             raise RuntimeError('ACTIVE_SPACE_NOT_CLOSED_UNDER_GROUP')
-        # Orbit of the active occupied and virtual coefficient subspaces.
-        def expand(U, Dlist):
-            if U.shape[1] == 0:
-                return U
-            cols = [U]
-            for D in Dlist:
-                cols.append(D @ U)
-            M = np.hstack(cols)
-            u_svd, s, _ = np.linalg.svd(M, full_matrices=False)
-            if len(s) == 0 or s[0] <= 0.0:
-                return U
-            r = int((s > 1e-10 * s[0]).sum())
-            return u_svd[:, :r]
-        Uocc = expand(Uocc, Docc_list)
-        Uvir = expand(Uvir, Dvir_list)
+        n_occ_prev, n_vir_prev = Uocc.shape[1], Uvir.shape[1]
+        Uocc, diag_occ = project_orbit(Uocc, Docc_list, 'occ')
+        Uvir, diag_vir = project_orbit(Uvir, Dvir_list, 'vir')
+        projection_steps.append(dict(iteration=it, occ=diag_occ, vir=diag_vir))
         if max_dim is not None and (Uocc.shape[1] + Uvir.shape[1]) > int(max_dim):
             raise RuntimeError('ACTIVE_SPACE_SYMMETRY_CLOSURE_EXCEEDS_MAX_DIM')
         before = leakages(Uocc, Uvir)
+        if (max(before['occ'], before['vir'], before['direct_sum']) > tau_sym
+                and Uocc.shape[1] == n_occ_prev
+                and Uvir.shape[1] == n_vir_prev):
+            raise RuntimeError('ACTIVE_SPACE_NOT_CLOSED_UNDER_GROUP')
     after = leakages(Uocc, Uvir)
     # Compressed group matrices in the final closed active space.
     Ca_coeff = np.zeros((nmo, Uocc.shape[1] + Uvir.shape[1]))
@@ -392,6 +421,9 @@ def close_active_subspaces(mol, Cfull, no, Uocc, Uvir, ops, center_ang,
             prod = Ug @ Uh
             law = max(law, min(float(np.linalg.norm(prod - Uk, 2)) for Uk in Us))
     diag.update(
+        closure_method='group-averaged projector',
+        closure_weight_tol=closure_weight_tol,
+        projection_steps=projection_steps,
         iterations=int(it),
         added_occ=int(Uocc.shape[1] - no0),
         added_vir=int(Uvir.shape[1] - nv0),
