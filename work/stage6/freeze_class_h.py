@@ -40,6 +40,12 @@ def frozen_molecule(name, basis='6-31+g*', xc='lc_blyp', level=1,
     e0 = mults[0]['e']
     for m in mults:
         m['exc'] = float((m['e'] - e0) * HA)
+        Ws = [bare_sp[j].get('W') for j in m['states']]
+        vals = [float(w) for w in Ws if w is not None]
+        m['W_list'] = Ws
+        m['W'] = float(np.mean(vals)) if vals else None
+        m['W_min'] = float(min(vals)) if vals else None
+        m['W_max'] = float(max(vals)) if vals else None
     refs = [s for s in B.STATES if s['molecule'] == name]
     out = {}
     by_key = {}
@@ -67,7 +73,7 @@ def frozen_molecule(name, basis='6-31+g*', xc='lc_blyp', level=1,
         ri, ci = linear_sum_assignment(C)
         for i, j in zip(ri, ci):
             r, m = rs[i], cand[j]
-            W = float(m['W'])
+            W = None if m['W'] is None else float(m['W'])
             out[int(r['id'])] = dict(
                 target_id=int(r['id']), molecule=name, state=r['state'],
                 mult=int(r['mult']), irrep=r['irrep'], tbe=float(r['tbe']),
@@ -77,8 +83,9 @@ def frozen_molecule(name, basis='6-31+g*', xc='lc_blyp', level=1,
                 bare_w1=float(m['w1']), bare_w0=float(m['w0']),
                 bare_char_err=float(m['char_err']),
                 W=W, W_list=[None if x is None else float(x) for x in m['W_list']],
-                W_min=float(m['W_min']), W_max=float(m['W_max']),
-                class_H=bool(W < 0.5))
+                W_min=None if m['W_min'] is None else float(m['W_min']),
+                W_max=None if m['W_max'] is None else float(m['W_max']),
+                class_H=None if W is None else bool(W < 0.5))
     meta = dict(molecule=name, active=dict(
         nel=int(ctx['nel']), norb=int(ctx['k']),
         irreps=list(sinfo['orb_labels']),
