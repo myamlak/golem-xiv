@@ -271,6 +271,45 @@ def _select_weight_clusters(weights_desc, tau, delta_w):
     return n_inc, clusters
 
 
+def _ks_det_energies(ks, mol, hcore, P_list):
+    """Electronic Kohn-Sham energies of closed-shell determinants P_sigma.
+
+    Batches the Coulomb and range-separated exchange contractions over all
+    determinant densities in one VHF pass and evaluates the semilocal XC energy
+    on the grid per determinant.  Equivalent to ks.energy_elec(ks, [P, P],
+    ks.get_veff(mol, [P, P])) for every P, without recomputing the four-centre
+    integrals for each determinant.
+    """
+    ni = ks._numint
+    dms = np.array([np.array([P, P]) for P in P_list])
+    dm_tot = dms[:, 0] + dms[:, 1]
+    J = np.asarray(ks.get_j(mol, dm_tot, hermi=1))
+    omega, alpha, hyb = ni.rsh_and_hybrid_coeff(ks.xc)
+    K = None
+    if omega == 0:
+        if hyb != 0:
+            K = ks.get_k(mol, dms, hermi=1, omega=0) * hyb
+    else:
+        if alpha == 0:
+            if hyb != 0:
+                K = ks.get_k(mol, dms, hermi=1, omega=-omega) * hyb
+        elif hyb == 0:
+            K = ks.get_k(mol, dms, hermi=1, omega=omega) * alpha
+        else:
+            K = (ks.get_k(mol, dms, hermi=1, omega=0) * hyb +
+                 ks.get_k(mol, dms, hermi=1, omega=omega) * (alpha - hyb))
+    e1 = np.einsum('nij,ji->n', dm_tot, hcore).real
+    ecoul = 0.5 * np.einsum('nij,nji->n', dm_tot, J).real
+    exc = np.array([ni.nr_uks(mol, ks.grids, ks.xc, dms[n])[1]
+                    for n in range(len(P_list))])
+    if K is not None:
+        K = np.asarray(K)
+        exc = exc - 0.5 * (
+            np.einsum('nij,nji->n', dms[:, 0], K[:, 0]).real +
+            np.einsum('nij,nji->n', dms[:, 1], K[:, 1]).real)
+    return e1 + ecoul + exc
+
+
 def rule_u(m, no, win=5.0, nlow=2, thr=0.12, nst=6, ddeg=0.02,
            delta_w=1e-3, pool_thr=0.02, max_o=6, max_v=7,
            kmax=None, kmax_action='accept', max_root_request=80,
@@ -388,11 +427,15 @@ def rule_u(m, no, win=5.0, nlow=2, thr=0.12, nst=6, ddeg=0.02,
             cap += 1
         pool_v = pool_v[:cap]
     doubles = []
+    P_list = []
+    ic_list = []
     for i in pool_o:
         for c in pool_v:
-            P = P0 - np.outer(Oc[:, i], Oc[:, i]) + np.outer(Vc[:, c], Vc[:, c])
-            D = np.array([P, P])
-            doubles.append((float(ks.energy_elec(D, hcore, ks.get_veff(mol, D))[0]*HA), i, c))
+            P_list.append(P0 - np.outer(Oc[:, i], Oc[:, i]) + np.outer(Vc[:, c], Vc[:, c]))
+            ic_list.append((i, c))
+    det_e = _ks_det_energies(ks, mol, hcore, P_list)
+    for e, (i, c) in zip(det_e, ic_list):
+        doubles.append((float(e * HA), i, c))
     doubles.sort(key=lambda x: x[0])
     sel = []
     dclusters = []
