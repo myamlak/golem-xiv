@@ -1,6 +1,6 @@
 # Stage 2 implementation status
 
-Date: 2026-12-25
+Date: 2026-12-26
 Branch: `stage2/models` (parent `82431c1`, plan `work/stage2/PLAN.md`)
 `program/` is byte-unchanged. No Stage 2 molecular curve or production relaxation campaign has
 been run yet; only the seed-1 relaxation sample and H2/STO-3G component smoke test below.
@@ -33,6 +33,11 @@ been run yet; only the seed-1 relaxation sample and H2/STO-3G component smoke te
   conventions are not defaulted; they remain protocol inputs.
 - `work/stage2/test_relax_curve.py`: smoke tests for relaxation records, base components on one
   H2/STO-3G point (not a curve), B assembly against the harness, and valence bond-flow shape.
+- `work/stage2/run_l4_repairs.py`: seed-1 half-set L4-poor/L4-rich relaxed repair comparison
+  (clip orbital relaxation, Repair 2 shift orbital relaxation, Repair 1 Aufbau diagnostic) with
+  HF-reference denominator and exact FCI.
+- `work/stage2/record_l5_pathology.py`: recorded L5-shell floor-boundary nonconverged
+  observations (no tuning).
 
 ## Results (all seed 1, design)
 
@@ -101,18 +106,46 @@ exception above tolerance.
   `broken_symmetry` starts and per-start records. Both starts converge for most; the
   broken-symmetry start is sometimes marked `duplicate_hf` (e.g. L2b model 1) and sometimes
   selects a lower local minimum (e.g. L4-poor models 0/1; L4-rich model 0; L2b shared model 0).
-  A trial including L5-shell was stopped because line-search/floor cases were slow and did not
-  satisfy the gradient criterion; it is not saved or claimed.
+  L5-shell floor-boundary cases are recorded separately in
+  `stage2_l5_pathology_seed1.json`/`.log`: both starts of models 0 and 1 are nonconverged, with a
+  gap pinned at the `0.002` floor (model 0) or stopped at 20 iterations (model 1) and large
+  reported gradient; this was not tuned.
 - `test_relax_curve_results.json`: base components on one H2/STO-3G point reproduce PySCF HF
   energy (-1.1167061372361045), with `delta_E_x_lr = 0.3049516496`, `E_x_sr_PBE = -0.3078131821`,
   `E_c_sr_pairgas = -0.0397900719`, `E_base = -1.1593577417`; B assembly equals the harness
   trace for clip and shift; valence bond-flow shape/symmetry check passes. No molecular curve
   point or reference was run.
 
+### L4-poor / L4-rich relaxed repair comparison (seed 1, half sets, 20 models per law)
+
+`stage2_l4_repairs_seed1.json`/`.log` compares clip relaxation, Repair 2 shift relaxation and the
+Repair 1 diagnostic, each with both candidates and both exchange averages. On L4-poor/L4-rich the
+two candidates and the two exchange averages gave identical numbers; the table uses that shared
+result. Scores are on the models with a selected converged result (`ok`); failed models are
+listed and are not included in the percentage.
+
+| law | method | ok | start conv | err % | bias % | worst % | median % | failed models |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| L4-poor | clip_relax | 17/20 | 34/40 | 15.19 | -5.52 | 73.87 | 11.53 | 4, 15, 18 |
+| L4-poor | shift_relax | 17/20 | 34/40 | 15.19 | -5.52 | 73.87 | 11.53 | 4, 15, 18 |
+| L4-poor | repair1 | 20/20 | 40/40 | 12.03 | -3.91 | 46.97 | 10.80 | none |
+| L4-rich | clip_relax | 17/20 | 34/40 | 11.28 | -8.34 | 54.07 | 11.07 | 3, 7, 13 |
+| L4-rich | shift_relax | 18/20 | 36/40 | 12.25 | -9.76 | 49.73 | 12.13 | 3, 7 |
+| L4-rich | repair1 | 18/20 | 36/40 | 7.13 | +0.40 | 25.27 | 9.21 | 5, 14 |
+
+The L4-poor relax failures stop with gaps at the floor (`~0.002` or negative for model 18) and
+large gradient; L4-rich clip/shift failures likewise sit at the floor or a negative gap. The two
+Repair 1 failures reach the 200-iteration cap without satisfying the density/commutator
+residuals. No tuning was applied; convergence is below the 95% gate for all L4 methods in this
+sample, and the differing `ok` subsets mean the percentages are not like-for-like across methods.
+
 ## Open owner decisions / current blockers
 
 - L2b generator draw ranges/topology: 32/60 seed-1 models have no occupied lone pair and zero
   bond-flow weight; the L2b gate cannot be interpreted until this is resolved.
+- Exchange-average choice (shared vs plain): the L4-poor/L4-rich half-set gives identical
+  results for both choices; it does not decide between them. L5 relaxed comparison is blocked
+  by the floor-boundary nonconvergence recorded above and L2b by the generator decision.
 - Repair 1 semantics: implemented `repair1_aufbau_scf`; an independently optimised potential is
   not defined.
 - Repair 2: accepted frozen `delta = 2e-3` shift is implemented; cross-fragment transition rule
