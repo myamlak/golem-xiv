@@ -147,6 +147,66 @@ def detect_ops(atoms, tol=TOL_GEOM):
 
 
 # ------------------------------------------------------------ AO representation
+def _exact_ao_matrices(mol, ops, center):
+    """Exact AO matrices from the atom permutation and Wigner D matrices.
+
+    Returns None when the basis layout is not a simple shell-by-shell pure
+    spherical basis (e.g. cartesian AOs or multiple contractions per shell),
+    in which case the caller falls back to the numerical fit.
+    """
+    if getattr(mol, 'cart', False):
+        return None
+    nbas = mol._bas.shape[0]
+    if any(int(mol.bas_nctr(ib)) != 1 for ib in range(nbas)):
+        return None
+    from pyscf.symm.Dmatrix import Dmatrix
+    from scipy.spatial.transform import Rotation
+    import warnings
+    at = mol.atom_coords()
+    nao = mol.nao
+    loc = mol.ao_loc_nr()
+    shells = []
+    for ia in range(mol.natm):
+        ids = np.where(mol._bas[:, 0] == ia)[0]
+        shells.append([(int(mol._bas[ib, 1]), int(loc[ib]), int(loc[ib + 1]))
+                       for ib in ids])
+    symbols = [mol.atom_symbol(ia) for ia in range(mol.natm)]
+    maxl = int(mol._bas[:, 1].max())
+    out = []
+    for R in ops:
+        det = float(np.linalg.det(R))
+        Rp = R if det > 0 else -R
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            eul = Rotation.from_matrix(Rp).as_euler('zyz')
+        # scipy lowercase zyz composes R = Rz(gamma) Ry(beta) Rz(alpha);
+        # Dmatrix takes (alpha, beta, gamma) in its z-y-z convention.
+        alpha, beta, gamma = float(eul[2]), float(eul[1]), float(eul[0])
+        Ds = []
+        for l in range(maxl + 1):
+            Dl = Dmatrix(l, alpha, beta, gamma, reorder_p=True) if l > 0 else np.ones((1, 1))
+            if det < 0:
+                Dl = ((-1.0) ** l) * Dl
+            Ds.append(Dl)
+        A = np.zeros((nao, nao))
+        for ib_a in range(mol.natm):
+            pos = center + R @ (at[ib_a] - center)
+            cand = [j for j in range(mol.natm) if symbols[j] == symbols[ib_a]
+                    and np.linalg.norm(at[j] - pos) < 2e-3]
+            if len(cand) != 1:
+                return None
+            ja = cand[0]
+            sb, sa = shells[ib_a], shells[ja]
+            if len(sb) != len(sa):
+                return None
+            for (lb, b0, b1), (la, a0, a1) in zip(sb, sa):
+                if lb != la or (b1 - b0) != 2 * lb + 1 or (a1 - a0) != 2 * lb + 1:
+                    return None
+                A[a0:a1, b0:b1] = Ds[lb]
+        out.append(A)
+    return out
+
+
 def ao_representations(mol, ops, center_ang, seed=7, n_per=None):
     """AO matrices A with chi_mu(g^-1 x) = sum_nu A[nu,mu] chi_nu(x)."""
     center = np.asarray(center_ang, float)/BOHR
@@ -163,15 +223,23 @@ def ao_representations(mol, ops, center_ang, seed=7, n_per=None):
         pts.append(at[ia] + dirs*rad[:, None])
     pts = np.vstack(pts)
     F0 = mol.eval_gto('GTOval', pts)
-    out = []
-    resmax = 0.0
-    for R in ops:
-        p2 = center + (pts - center)@R
-        F1 = mol.eval_gto('GTOval', p2)
-        A = np.linalg.lstsq(F0, F1, rcond=None)[0]
-        r = np.abs(F0@A - F1).max()
-        resmax = max(resmax, r)
-        out.append(A)
+    out = _exact_ao_matrices(mol, ops, center)
+    if out is not None:
+        resmax = 0.0
+        for A, R in zip(out, ops):
+            p2 = center + (pts - center)@R
+            F1 = mol.eval_gto('GTOval', p2)
+            resmax = max(resmax, float(np.abs(F0@A - F1).max()))
+    else:
+        out = []
+        resmax = 0.0
+        for R in ops:
+            p2 = center + (pts - center)@R
+            F1 = mol.eval_gto('GTOval', p2)
+            A = np.linalg.lstsq(F0, F1, rcond=None)[0]
+            r = np.abs(F0@A - F1).max()
+            resmax = max(resmax, r)
+            out.append(A)
     if resmax > 1e-6:
         raise RuntimeError(f'AO representation fit residual {resmax:.2e}')
     return out, resmax
