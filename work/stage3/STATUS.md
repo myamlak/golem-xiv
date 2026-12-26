@@ -36,6 +36,24 @@ The reference system with hopping `0.5J` is therefore exact under the corrected 
 as required by Stage 3 task 2. The corrected formula also reproduces the `hop=0` exact matrix
 after handling the degenerate empty-orbital block; both cases are recorded.
 
+## Corrected pair form on BH, BF and Li2 (task 2 molecular check)
+
+`pair_form_corrected.py` implements the diagonalised particle-pair energy block and
+per-mode midpoint chemical potential for the molecule interface.  `run_stage3_pair_form.py`
+evaluates minimal-basis BH, BF and Li2 at scales 1.0/1.3/1.7 against the stored FCI
+references (`PAIR_FORM_MOLECULES.md`):
+
+- equilibrium absolute errors improve for all three: BH 25.92 -> 12.58, BF 20.85 -> 9.88,
+  Li2 12.70 -> 5.72 kcal/mol;
+- across the nine target points only 4/9 absolute errors improve; stretched distances
+  become under-correlated and worsen (BH 1.7: -7.46 -> +32.71 kcal/mol, BF 1.7:
+  +2.76 -> +45.63, Li2 1.7: -9.80 -> +15.59);
+- full minimal-basis L7: error 34.22% -> 35.01%, bias -19.68% -> +30.00%, worst
+  250.28% -> 152.41%, 21/63 improved.
+
+So the exact-reference correction does not uniformly improve BH/BF/Li2 in the minimal
+basis; no tuning or parameter was introduced.  This is a first diagnostic result.
+
 ## Open definition for variable filling (task 4)
 
 The variable-filling task is not yet run: the programme wording leaves the M-site geometry
