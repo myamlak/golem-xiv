@@ -1,0 +1,246 @@
+{
+ "schema": "closure-validation/1",
+ "commit": "c0d3e35aa6074bd1a054750bde52714e682be028",
+ "timestamp": "2026-12-26 20:48:47",
+ "method": "group-averaged projector closure; keep symmetry components with projector weight above tau_sym",
+ "synthetic": {
+  "group": "D6 synthetic A + E + B",
+  "input_rank": 1,
+  "output_rank": 2,
+  "leakage_before": 0.8660254042174517,
+  "leakage_after": 2.901966931616052e-16,
+  "eigenvalues_kept": [
+   0.4999999997500001,
+   0.49999999975000003
+  ],
+  "next_eigenvalues": [
+   3.9999991361568967e-10,
+   9.999999994801956e-11
+  ],
+  "closure_weight_tol": 1e-06,
+  "expected_dim": 2,
+  "pass_": true
+ },
+ "molecules": {
+  "Benzene": {
+   "molecule": "Benzene",
+   "seconds": 392.2,
+   "active": {
+    "nel": 4,
+    "norb": 4,
+    "irreps": [
+     "E1g",
+     "E1g",
+     "E2u",
+     "E2u"
+    ],
+    "occ_weights": [
+     1.493151960868899,
+     1.4931483736663804,
+     0.0055008285966884635,
+     0.001324927238990463,
+     0.0013245207639256235,
+     0.0008421002871950704
+    ],
+    "virt_weights": [
+     1.4908896916910501,
+     1.4908768846084348,
+     0.005202399154761305,
+     0.0020323708246837327,
+     0.002032153255836105,
+     0.001309993654213523
+    ],
+    "occ_pool": [
+     0,
+     1
+    ],
+    "virt_pool": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "closure_residual": 8.008665553676312e-09,
+   "leakage": {
+    "occ": 7.977965135903062e-09,
+    "vir": 2.440646196306263e-10,
+    "direct_sum": 7.977965135903828e-09
+   },
+   "reference_symmetrization": {
+    "aores": 2.264625837966605e-07,
+    "fock_offdiag": 2.5832767311565532e-05,
+    "energy_shift": 3.120995337316246e-05
+   },
+   "diagnostics": {
+    "leakage_before": {
+     "occ": 7.977965139901215e-09,
+     "vir": 1.9486521396065855e-05,
+     "direct_sum": 1.9486521396065855e-05
+    },
+    "leakage_occ_before": 7.977965139901215e-09,
+    "leakage_vir_before": 1.9486521396065855e-05,
+    "leakage_direct_before": 1.9486521396065855e-05,
+    "occ_vir_mixing": 5.066072421881892e-07,
+    "ao_fit_residual": 2.264625837966605e-07,
+    "tau_sym": 1e-06,
+    "closure_method": "group-averaged projector",
+    "closure_weight_tol": 1e-06,
+    "projection_steps": [
+     {
+      "iteration": 1,
+      "occ": {
+       "sector": "occ",
+       "rank_in": 2,
+       "rank_out": 2,
+       "eigenvalues_kept": [
+        1.0000000008002088,
+        0.9999999991997963
+       ],
+       "next_eigenvalues": [
+        2.2204365214593545e-16,
+        1.2194722108029556e-16,
+        1.3662707405150729e-33,
+        -4.724683622148586e-24
+       ],
+       "eigenvalue_max_dropped": 2.2204365214593545e-16
+      },
+      "vir": {
+       "sector": "vir",
+       "rank_in": 2,
+       "rank_out": 2,
+       "eigenvalues_kept": [
+        1.0000000023756002,
+        0.9999999974342861
+       ],
+       "next_eigenvalues": [
+        6.356845627973392e-11,
+        6.356841521722165e-11,
+        6.300642691220214e-11,
+        1.3984302529278508e-15
+       ],
+       "eigenvalue_max_dropped": 6.356845627973392e-11
+      }
+     }
+    ],
+    "iterations": 1,
+    "added_occ": 0,
+    "added_vir": 0,
+    "leakage_after": {
+     "occ": 7.977965135903062e-09,
+     "vir": 2.440646196306263e-10,
+     "direct_sum": 7.977965135903828e-09
+    },
+    "leakage_occ_after": 7.977965135903062e-09,
+    "leakage_vir_after": 2.440646196306263e-10,
+    "leakage_direct_after": 7.977965135903828e-09,
+    "closed": true,
+    "n_occ": 2,
+    "n_vir": 2,
+    "unitarity_residual": 4.280817054734096e-09,
+    "group_law_residual": 7.510135373000924e-12,
+    "kind": "finite",
+    "nops": 24
+   }
+  },
+  "Formaldehyde": {
+   "molecule": "Formaldehyde",
+   "seconds": 23.3,
+   "active": {
+    "nel": 4,
+    "norb": 4,
+    "irreps": [
+     "B1",
+     "B2",
+     "B1",
+     "A1"
+    ],
+    "occ_weights": [
+     1.7486210501953638,
+     0.2494634279287419,
+     0.001313217898760113,
+     0.0003373093398186909,
+     0.0001864860356112821,
+     7.843982801399675e-05
+    ],
+    "virt_weights": [
+     1.7484326312695755,
+     0.2492583276653277,
+     0.0007916857265154345,
+     0.0006213928260404011,
+     0.00026238169388916624,
+     0.00022213661101294925
+    ],
+    "occ_pool": [
+     0,
+     1,
+     2
+    ],
+    "virt_pool": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "closure_residual": 1.1914074222294743e-13,
+   "leakage": {
+    "occ": 6.531017322308397e-15,
+    "vir": 1.1845307451459248e-13,
+    "direct_sum": 1.1844806166395583e-13
+   },
+   "reference_symmetrization": {
+    "aores": 8.881784197001252e-15,
+    "fock_offdiag": 6.699729285380673e-14,
+    "energy_shift": 8.815170815523743e-14
+   },
+   "diagnostics": {
+    "leakage_before": {
+     "occ": 6.531017322308397e-15,
+     "vir": 1.1845307451459248e-13,
+     "direct_sum": 1.1844806166395583e-13
+    },
+    "leakage_occ_before": 6.531017322308397e-15,
+    "leakage_vir_before": 1.1845307451459248e-13,
+    "leakage_direct_before": 1.1844806166395583e-13,
+    "occ_vir_mixing": 8.811193647092485e-15,
+    "ao_fit_residual": 8.881784197001252e-15,
+    "tau_sym": 1e-06,
+    "closure_method": "group-averaged projector",
+    "closure_weight_tol": 1e-06,
+    "projection_steps": [],
+    "iterations": 0,
+    "added_occ": 0,
+    "added_vir": 0,
+    "leakage_after": {
+     "occ": 6.531017322308397e-15,
+     "vir": 1.1845307451459248e-13,
+     "direct_sum": 1.1844806166395583e-13
+    },
+    "leakage_occ_after": 6.531017322308397e-15,
+    "leakage_vir_after": 1.1845307451459248e-13,
+    "leakage_direct_after": 1.1844806166395583e-13,
+    "closed": true,
+    "n_occ": 2,
+    "n_vir": 2,
+    "unitarity_residual": 2.7573061429090464e-14,
+    "group_law_residual": 1.3786707342356358e-14,
+    "kind": "finite",
+    "nops": 4
+   }
+  }
+ },
+ "design_formaldehyde": {
+  "nel": 4,
+  "norb": 4
+ },
+ "checks": {
+  "synthetic": true,
+  "benzene": true,
+  "formaldehyde": true
+ },
+ "all_pass": true
+}

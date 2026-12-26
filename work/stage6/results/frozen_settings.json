@@ -1,0 +1,622 @@
+{
+ "schema": "stage6-frozen/1",
+ "code_commit": "1b6d9e19f53dfcbf37463a8c8174bba776202dea",
+ "branch": "stage6/hypothesis-2",
+ "provenance": {
+  "implementation": "47f6a6f54c247816837e9889ce4acf798eae9a21",
+  "class_h_freeze_fix": "bee66ec70bf314ffd4009cf7bfa8f769bff69885",
+  "rule_u_batch_scan": "772023aea3c6620e3958ad1cbbf37aa27d5f882d",
+  "ao_symmetry": "f4a5fcd178b56f05f4d80c2e1d9597bb58b41e42",
+  "reference_fock_symmetrization": "c25364a157da70bfbd683673018f61685db38947",
+  "freeze_worker_isolation": "8afecb9665941254da2278daa42ceecbf9bb3d33",
+  "closure_projection": "c0d3e35aa6074bd1a054750bde52714e682be028",
+  "mo_column_index": "1b6d9e19f53dfcbf37463a8c8174bba776202dea",
+  "rule_u_batch_validation": "results/rule_u_batch_validation.json",
+  "rule_u_batch_validation_sha256": "cb9ad76f6936b6feb428083b91ce08e03b9302d20e9e6d8b077e8d482a782be8",
+  "ao_symmetry_validation": "results/ao_symmetry_validation.json",
+  "ao_symmetry_validation_sha256": "c7cbba29530cc8e26835d1a0d9f9aca3e509967cd2b2c925a44e999ca08be131",
+  "reference_fock_validation": "results/reference_fock_validation.json",
+  "reference_fock_validation_sha256": "54ac79cd0fc472ea9e6727772be0fdfe036c19294d7e5610fa7948ec5cfb39fd",
+  "closure_validation": "results/closure_validation.json",
+  "closure_validation_sha256": "efff7effa7f469a7a0dd8b711868826870b39ded22b09f37fe14069118056a03",
+  "mo_column_validation": "results/naphthalene_mo_validation.json",
+  "mo_column_validation_sha256": "92b9a0c4c046b462095998b1607e007b914c917d2d072ca8e4b4d220676239b7"
+ },
+ "functional": "LC-BLYP",
+ "basis": "6-31+G*",
+ "N": 4096,
+ "seeds": [
+  1,
+  2
+ ],
+ "sigma": 3.0,
+ "delta": 0.001,
+ "ridge": 0.001,
+ "rule": {
+  "name": "U/2",
+  "window_eV": 5.0,
+  "nlow": 2,
+  "thr": 0.12,
+  "nst": 6,
+  "ddeg_eV": 0.02,
+  "delta_E": 0.02,
+  "delta_w": 0.001,
+  "tau_sym": 1e-06,
+  "closure_weight_tol": 1e-06,
+  "delta_H": 0.001
+ },
+ "class_h": {
+  "threshold": 0.5,
+  "definition": "bare CASCI fixed-u projector probability",
+  "frozen_file": "results/class_h_frozen_test.json",
+  "frozen_sha256": "56b08b3b23b0290755e2cedb2d0d67d82b638bf80dd8c8ebd7f219e6afaea732",
+  "n_test": 31,
+  "n_test_class_H": 14,
+  "n_test_matched": 29,
+  "rows": [
+   {
+    "target_id": 0,
+    "molecule": "Acrolein",
+    "state": "1A'",
+    "W": 0.004027343643042221,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 1,
+    "molecule": "Benzene",
+    "state": "1E2g",
+    "W": 0.5000000077816044,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 2,
+    "molecule": "Benzene",
+    "state": "1A1g",
+    "W": 0.27367006907127045,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 3,
+    "molecule": "Benzoquinone",
+    "state": "1Ag",
+    "W": 0.024955255043521078,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 4,
+    "molecule": "Benzoquinone",
+    "state": "1B3u",
+    "W": null,
+    "class_H": null,
+    "status": "not_represented"
+   },
+   {
+    "target_id": 5,
+    "molecule": "Benzoquinone",
+    "state": "1B2g",
+    "W": null,
+    "class_H": null,
+    "status": "not_represented"
+   },
+   {
+    "target_id": 6,
+    "molecule": "Benzoquinone",
+    "state": "1Au",
+    "W": 3.7971797893447844e-24,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 7,
+    "molecule": "Benzoquinone",
+    "state": "1B1g",
+    "W": 0.8764275315322771,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 8,
+    "molecule": "Benzoquinone",
+    "state": "1Ag",
+    "W": 0.6220075024407153,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 10,
+    "molecule": "Borole",
+    "state": "1A1",
+    "W": 0.9983822957925406,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 11,
+    "molecule": "Borole",
+    "state": "1A1",
+    "W": 0.00036847084914282845,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 21,
+    "molecule": "Cyclobutadiene",
+    "state": "1Ag",
+    "W": 1.0000000000000182,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 22,
+    "molecule": "Cyclopentadiene",
+    "state": "1A1",
+    "W": 0.5649491985355725,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 23,
+    "molecule": "Cyclopentadienethione",
+    "state": "1A1",
+    "W": 0.02168869043266493,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 24,
+    "molecule": "Cyclopentadienethione",
+    "state": "1B1",
+    "W": 4.126417424909028e-27,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 25,
+    "molecule": "Cyclopentadienethione",
+    "state": "1A1",
+    "W": 0.9021436702369294,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 26,
+    "molecule": "Cyclopentadienethione",
+    "state": "3B1",
+    "W": 1.2961899666111692e-28,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 27,
+    "molecule": "Cyclopentadienone",
+    "state": "1A1",
+    "W": 0.3889079294493872,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 28,
+    "molecule": "Cyclopentadienone",
+    "state": "1B1",
+    "W": 1.185626510170663e-27,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 29,
+    "molecule": "Cyclopentadienone",
+    "state": "1A1",
+    "W": 0.522057401588387,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 30,
+    "molecule": "Cyclopentadienone",
+    "state": "3B1",
+    "W": 3.4788420284174876e-28,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 31,
+    "molecule": "Diazete",
+    "state": "1A1",
+    "W": 0.0635566715939443,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 35,
+    "molecule": "Hexatriene",
+    "state": "1Ag",
+    "W": 0.642137272929483,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 36,
+    "molecule": "Naphthalene",
+    "state": "1Ag",
+    "W": 0.039238074436134605,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 40,
+    "molecule": "Octatetraene",
+    "state": "1Ag",
+    "W": 0.6376483003005383,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 41,
+    "molecule": "Oxalyl_fluoride",
+    "state": "1Ag",
+    "W": 0.7653186517068961,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 42,
+    "molecule": "Pyrazine",
+    "state": "1Ag",
+    "W": 0.02108641668820841,
+    "class_H": true,
+    "status": "matched"
+   },
+   {
+    "target_id": 43,
+    "molecule": "Pyrazine",
+    "state": "1Ag",
+    "W": 0.7292810861730435,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 44,
+    "molecule": "Tetrazine",
+    "state": "1Ag",
+    "W": 0.9987618595447421,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 45,
+    "molecule": "Tetrazine",
+    "state": "1B3g",
+    "W": 0.998759583687268,
+    "class_H": false,
+    "status": "matched"
+   },
+   {
+    "target_id": 46,
+    "molecule": "Tetrazine",
+    "state": "3B3g",
+    "W": 0.9987595836872676,
+    "class_H": false,
+    "status": "matched"
+   }
+  ]
+ },
+ "screening": {
+  "small_medium": "dense exact oracle",
+  "large_molecules": [
+   "Benzoquinone",
+   "Octatetraene",
+   "Naphthalene"
+  ],
+  "large_method": "iter",
+  "large_df": true,
+  "large_auxbasis": "cc-pv5z-ri",
+  "max_memory": 1200,
+  "batch_size": 8,
+  "tol": 1e-10,
+  "precond": "gap",
+  "check": true
+ },
+ "commands": {
+  "freeze_class_h": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python freeze_class_h.py --set test --out results/class_h_frozen_test.json --jobs 3 --force",
+  "dense_shards": [
+   "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python bench.py --mols Benzene,Borole,Diazete,Oxalyl_fluoride --xc lc_blyp --N 4096 --seeds 1,2 --nstates 40 --workers 2 --outdir results/bench",
+   "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python bench.py --mols Cyclopentadienethione,Cyclopentadiene,Hexatriene,Pyrazine --xc lc_blyp --N 4096 --seeds 1,2 --nstates 40 --workers 2 --outdir results/bench",
+   "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python bench.py --mols Cyclopentadienone,Cyclobutadiene,Acrolein,Tetrazine --xc lc_blyp --N 4096 --seeds 1,2 --nstates 40 --workers 2 --outdir results/bench"
+  ],
+  "large_shards": [
+   "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python bench.py --mols Benzoquinone --xc lc_blyp --N 4096 --seeds 1,2 --nstates 40 --workers 2 --screen-method iter --screen-df --screen-auxbasis cc-pv5z-ri --outdir results/bench",
+   "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python bench.py --mols Octatetraene --xc lc_blyp --N 4096 --seeds 1,2 --nstates 40 --workers 2 --screen-method iter --screen-df --screen-auxbasis cc-pv5z-ri --outdir results/bench",
+   "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python bench.py --mols Naphthalene --xc lc_blyp --N 4096 --seeds 1,2 --nstates 40 --workers 2 --screen-method iter --screen-df --screen-auxbasis cc-pv5z-ri --outdir results/bench"
+  ],
+  "launch_order": "run the three dense_shards commands concurrently (at most 3 PySCF processes), then the three large_shards commands concurrently; --workers 2 are sampling threads inside each process"
+ },
+ "design_gate": {
+  "metrics": {
+   "n": 12,
+   "matched": 9,
+   "coverage": 0.75,
+   "mae": 0.17429495814282614,
+   "mean": -0.148217927827199,
+   "maxabs": 0.36400283136396805,
+   "max_seed_diff": 0.18461659991547918,
+   "median_seed_diff": 0.01974203637931815
+  },
+  "metrics_all": {
+   "n": 16,
+   "matched": 13,
+   "coverage": 0.8125,
+   "mae": 0.17058567844365177,
+   "mean": -0.08932816957884339,
+   "maxabs": 0.36400283136396805,
+   "max_seed_diff": 0.23426728162680588,
+   "median_seed_diff": 0.02026998814443637
+  },
+  "rows": [
+   {
+    "target_id": 9,
+    "molecule": "Beryllium",
+    "state": "1D",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 8.057940637949693,
+    "tbe_eV": 8.038,
+    "err_eV": 0.01994063794969314,
+    "seed_difference_eV": 0.019138158823047036,
+    "doubles_weight": 1.0000000000000002,
+    "W": 0.999997292616101,
+    "class_H": false,
+    "irrep": "D",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 12,
+    "molecule": "Butadiene",
+    "state": "1Ag",
+    "cls": "partial",
+    "status": "matched",
+    "energy_eV": 6.384106833843713,
+    "tbe_eV": 6.556,
+    "err_eV": -0.1718931661562868,
+    "seed_difference_eV": 0.040469182501526646,
+    "doubles_weight": 0.4438754970168529,
+    "W": 0.5866120220306419,
+    "class_H": false,
+    "irrep": "Ag",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 13,
+    "molecule": "Carbon_dimer",
+    "state": "1Delta_g",
+    "cls": "genuine",
+    "status": "reference_unstable",
+    "energy_eV": 2.3896375790831073,
+    "tbe_eV": 2.292,
+    "err_eV": 0.09763757908310744,
+    "seed_difference_eV": 0.026157849016872792,
+    "doubles_weight": 0.9999999999999998,
+    "W": 0.5000000000001273,
+    "class_H": false,
+    "irrep": "Delta_g",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 14,
+    "molecule": "Carbon_dimer",
+    "state": "1Sigma_g+",
+    "cls": "genuine",
+    "status": "reference_unstable",
+    "energy_eV": 3.064758706232916,
+    "tbe_eV": 2.509,
+    "err_eV": 0.5557587062329161,
+    "seed_difference_eV": 0.038387941279554916,
+    "doubles_weight": 0.9929676873643927,
+    "W": 0.4863660720229473,
+    "class_H": true,
+    "irrep": "Sigma_g+",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 15,
+    "molecule": "Carbon_dimer",
+    "state": "3Sigma_g-",
+    "cls": "genuine",
+    "status": "reference_unstable",
+    "energy_eV": 1.4193748111670461,
+    "tbe_eV": 1.394,
+    "err_eV": 0.025374811167046207,
+    "seed_difference_eV": 0.004320297892556724,
+    "doubles_weight": 1.0,
+    "W": 1.677529127910948e-25,
+    "class_H": true,
+    "irrep": "Sigma_g-",
+    "multiplicity": 3
+   },
+   {
+    "target_id": 16,
+    "molecule": "Carbon_trimer",
+    "state": "1Pi_g",
+    "cls": "partial",
+    "status": "matched",
+    "energy_eV": 3.975761140875181,
+    "tbe_eV": 4.042,
+    "err_eV": -0.06623885912481864,
+    "seed_difference_eV": 0.23426728162680588,
+    "doubles_weight": 0.22910056090018524,
+    "W": 4.149672551329857e-21,
+    "class_H": true,
+    "irrep": "Pi_g",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 17,
+    "molecule": "Carbon_trimer",
+    "state": "1Delta_g",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 4.939032573342551,
+    "tbe_eV": 5.263,
+    "err_eV": -0.3239674266574486,
+    "seed_difference_eV": 0.12064458091766106,
+    "doubles_weight": 0.9117959427335166,
+    "W": 0.6079849206555951,
+    "class_H": false,
+    "irrep": "Delta_g",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 18,
+    "molecule": "Carbon_trimer",
+    "state": "1Sigma_g+",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 5.627816815556978,
+    "tbe_eV": 5.924,
+    "err_eV": -0.2961831844430227,
+    "seed_difference_eV": 0.18461659991547918,
+    "doubles_weight": 0.8832139194068926,
+    "W": 0.5963105667025825,
+    "class_H": false,
+    "irrep": "Sigma_g+",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 19,
+    "molecule": "Criegees_Intermediate",
+    "state": "1A''",
+    "cls": "partial",
+    "status": "matched",
+    "energy_eV": 2.590230857900406,
+    "tbe_eV": 2.474,
+    "err_eV": 0.11623085790040566,
+    "seed_difference_eV": 0.00802309928676781,
+    "doubles_weight": 0.14438963094128524,
+    "W": 0.8249979630101121,
+    "class_H": false,
+    "irrep": "A''",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 20,
+    "molecule": "Criegees_Intermediate",
+    "state": "1A'",
+    "cls": "partial",
+    "status": "matched",
+    "energy_eV": 4.101596313300527,
+    "tbe_eV": 3.807,
+    "err_eV": 0.2945963133005267,
+    "seed_difference_eV": 0.07483677645734943,
+    "doubles_weight": 0.1865866791265182,
+    "W": 0.9497520177661292,
+    "class_H": false,
+    "irrep": "A'",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 32,
+    "molecule": "Ethylene",
+    "state": "1Ag",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 13.283265948682912,
+    "tbe_eV": 13.387,
+    "err_eV": -0.10373405131708857,
+    "seed_difference_eV": 0.006758659653193888,
+    "doubles_weight": 0.977479378112361,
+    "W": 1.0000000000000038,
+    "class_H": false,
+    "irrep": "Ag",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 33,
+    "molecule": "Formaldehyde",
+    "state": "1A1",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 10.932183867563344,
+    "tbe_eV": 10.859,
+    "err_eV": 0.07318386756334405,
+    "seed_difference_eV": 0.03653615213229955,
+    "doubles_weight": 0.8653310285736431,
+    "W": 0.9776447792913441,
+    "class_H": false,
+    "irrep": "A1",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 34,
+    "molecule": "Glyoxal",
+    "state": "1Ag",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 5.263997168636032,
+    "tbe_eV": 5.628,
+    "err_eV": -0.36400283136396805,
+    "seed_difference_eV": 0.018709623942253728,
+    "doubles_weight": 0.9995616148611262,
+    "W": 0.7511538533693606,
+    "class_H": false,
+    "irrep": "Ag",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 37,
+    "molecule": "Nitrosomethane",
+    "state": "1A'",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 4.731832513314067,
+    "tbe_eV": 4.861,
+    "err_eV": -0.12916748668593314,
+    "seed_difference_eV": 0.019267415039182723,
+    "doubles_weight": 0.9906964111490748,
+    "W": 0.9964804833166472,
+    "class_H": false,
+    "irrep": "A'",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 38,
+    "molecule": "Nitrous_acid",
+    "state": "1A'",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 8.194222130907285,
+    "tbe_eV": 8.17,
+    "err_eV": 0.024222130907284978,
+    "seed_difference_eV": 0.02026998814443637,
+    "doubles_weight": 0.9591765280081945,
+    "W": 0.9693722875811344,
+    "class_H": false,
+    "irrep": "A'",
+    "multiplicity": 1
+   },
+   {
+    "target_id": 39,
+    "molecule": "Nitroxyl",
+    "state": "1A'",
+    "cls": "genuine",
+    "status": "matched",
+    "energy_eV": 4.276746993602348,
+    "tbe_eV": 4.511,
+    "err_eV": -0.234253006397652,
+    "seed_difference_eV": 0.01974203637931815,
+    "doubles_weight": 0.9900300003726286,
+    "W": 0.9959482158203703,
+    "class_H": false,
+    "irrep": "A'",
+    "multiplicity": 1
+   }
+  ]
+ },
+ "deliverables": {
+  "table": "results/benchmark_table_design.md",
+  "jsonl": "results/bench_records_design.jsonl",
+  "summary": "results/bench_summary_design.json"
+ }
+}

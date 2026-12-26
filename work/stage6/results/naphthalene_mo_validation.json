@@ -1,0 +1,33 @@
+{
+ "schema": "naphthalene-mo-dimension/1",
+ "commit": "1b6d9e19f53dfcbf37463a8c8174bba776202dea",
+ "timestamp": "2026-12-26 23:55:17",
+ "molecule": "Naphthalene",
+ "basis": "6-31+G*",
+ "functional": "lc_blyp",
+ "mol_nao": 196,
+ "nelectron": 68,
+ "mo_coeff_shape_before_symmetrization": [
+  196,
+  195
+ ],
+ "mo_coeff_shape_after_symmetrization": [
+  196,
+  195
+ ],
+ "mo_energy_length": 195,
+ "overlap_lowest_eigenvalues": [
+  7.06602604e-07,
+  1.30916419e-06,
+  3.01706323e-06
+ ],
+ "scf_seconds": 631.5,
+ "reference_symmetrization": {
+  "aores": 1.7763568394002505e-15,
+  "fock_offdiag": 2.9054852304208957e-09,
+  "energy_shift": 6.853917433602419e-11
+ },
+ "cause": "PySCF RKS returns 195 canonical MO columns for the 196-function basis (one near-linearly-dependent direction); prepare() built the virtual index list from mol.nao=196 and indexed column 195 of a 195-column matrix.",
+ "fix": "prepare() indexes occupied and virtual lists by C.shape[1]; commit 1b6d9e1.",
+ "note": "SCF diagnostic ran 2026-12-26 23:43-23:54 before the one-line index fix; the SCF path is unchanged by the fix."
+}
