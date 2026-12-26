@@ -14,6 +14,22 @@ import aniso_pde as ap
 import pair_lib
 
 
+def _reduced_basis(wp, wz, L):
+    """Reduced even-tempered Gaussian shells trimmed to counts 7,6,5,4,3."""
+    shells = [(-2, 6), (-2, 5), (-2, 4), (-1, 4), (-1, 3)]
+    lo, hi = min(wp, wz) / 2.0, max(wp, wz) / 2.0
+    extra = int(math.ceil(math.log(hi / lo) / math.log(1.9))) if hi > lo else 0
+    trim = extra + 1
+    nl = trim // 2
+    nh = trim - nl
+    bas = []
+    for l, (a, b) in enumerate(shells[:L + 1]):
+        ks = list(range(a, b + extra))
+        ks = ks[nl:len(ks) - nh] if nh else ks[nl:]
+        bas += [[l, [lo * 1.9 ** k, 1.0]] for k in ks]
+    return bas
+
+
 def main():
     out = {}
     # ---------------- isotropic q=1 control
@@ -63,28 +79,68 @@ def main():
                             E_total=Erel_inf + ap.cm_energy(1.0, 0.2))
     print(f"q=.2 exact E_rel extrap {Erel_inf:.10f}, E_total {Erel_inf+1.1:.10f}", flush=True)
 
-    # ---------------- q=0.2 RHF convergence at lmax=20
+    # ---------------- q=0.2 RHF convergence at lmax=20 and angular check
     hfrows = []
-    for N in (1200, 2400):
+    for N in (1200, 2400, 4800):
         t = time.time()
         hf = ap.hf_energy(1.0, 0.2, lmax=20, N=N, fac=1.4, maxiter=60)
-        hfrows.append(dict(N=N, E_HF=hf['E_HF'], h1=hf['h1'], J=hf['J'],
-                           iterations=hf['iterations'], diff=hf['diff'],
-                           seconds=round(time.time() - t, 2)))
-        print(f"q=.2 HF N={N:4d} E_HF={hf['E_HF']:.10f} it={hf['iterations']}", flush=True)
+        row = dict(lmax=20, N=N, E_HF=hf['E_HF'], h1=hf['h1'], J=hf['J'],
+                   iterations=hf['iterations'], diff=hf['diff'],
+                   seconds=round(time.time() - t, 2))
+        hfrows.append(row)
+        print(f"q=.2 HF lmax=20 N={N:4d} E_HF={hf['E_HF']:.10f} it={hf['iterations']}",
+              flush=True)
     out['q02_HF_N'] = hfrows
-    hf1200 = [r['E_HF'] for r in hfrows if r['N'] == 1200][0]
-    hf2400 = [r['E_HF'] for r in hfrows if r['N'] == 2400][0]
-    Ehf_inf = (4.0 * hf2400 - hf1200) / 3.0
-    out['q02_HF_extrap'] = dict(E_HF=Ehf_inf, E_HF_1200=hf1200, E_HF_2400=hf2400)
-    exact_total = out['q02_exact']['E_total']
-    out['q02_correlation'] = dict(E_exact=exact_total, E_HF=Ehf_inf,
-                                  E_c_mHa=1e3 * (Ehf_inf - exact_total))
-    print(f"q=.2 E_HF extrap {Ehf_inf:.10f}; correlation {1e3*(Ehf_inf-exact_total):.4f} mHa",
+    hf1200row, hf2400row, hf4800row = hfrows
+    hf1200, hf2400, hf4800 = hf1200row['E_HF'], hf2400row['E_HF'], hf4800row['E_HF']
+    Ehf_12 = (4.0 * hf2400 - hf1200) / 3.0
+    Ehf_24 = (4.0 * hf4800 - hf2400) / 3.0
+    out['q02_HF_extrap'] = dict(E_HF=Ehf_24, E_HF_12=Ehf_12, E_HF_24=Ehf_24,
+                                spread_mHa=1e3 * abs(Ehf_24 - Ehf_12),
+                                E_HF_1200=hf1200, E_HF_2400=hf2400,
+                                E_HF_4800=hf4800)
+    t = time.time()
+    hf28 = ap.hf_energy(1.0, 0.2, lmax=28, N=1200, fac=1.4, maxiter=60)
+    hf28row = dict(lmax=28, N=1200, E_HF=hf28['E_HF'], h1=hf28['h1'], J=hf28['J'],
+                   iterations=hf28['iterations'], diff=hf28['diff'],
+                   seconds=round(time.time() - t, 2))
+    out['q02_HF_lmax'] = [dict(lmax=20, N=1200, E_HF=hf1200row['E_HF'],
+                               h1=hf1200row['h1'], J=hf1200row['J'],
+                               iterations=hf1200row['iterations'],
+                               diff=hf1200row['diff'], seconds=hf1200row['seconds']),
+                          hf28row]
+    print(f"q=.2 HF lmax=28 N=1200 E_HF={hf28['E_HF']:.10f} it={hf28['iterations']}",
           flush=True)
+    exact_total = out['q02_exact']['E_total']
+    Ec = 1e3 * (Ehf_24 - exact_total)
+    Ec12 = 1e3 * (Ehf_12 - exact_total)
+    out['q02_correlation'] = dict(E_exact=exact_total, E_HF=Ehf_24,
+                                  E_c_mHa=Ec, E_c_mHa_12=Ec12,
+                                  spread_mHa=abs(Ec - Ec12))
+    print(f"q=.2 E_HF extrap {Ehf_24:.10f} (12 pair {Ehf_12:.10f}, "
+          f"spread {1e3*abs(Ehf_24-Ehf_12):.4f} mHa); correlation {Ec:.4f} mHa "
+          f"(12 pair {Ec12:.4f})", flush=True)
+
+    # scalar pair-gas baseline at the independent HF J_self
+    from pairgas import PairTableJ
+    PT = PairTableJ()
+    J1200 = hf1200row['J']; J2400 = hf2400row['J']
+    ep0 = -1e3 * float(PT(0.0, J1200))
+    ep04 = -1e3 * float(PT(0.4, J1200))
+    ep0_2400 = -1e3 * float(PT(0.0, J2400))
+    out['q02_scalar_baseline'] = dict(
+        J_self=J1200, J_self_N2400=J2400,
+        e_pair_mu0_mHa=ep0, e_pair_mu04_mHa=ep04,
+        e_pair_mu0_N2400_mHa=ep0_2400,
+        fraction_of_exact_mu0=ep0 / Ec,
+        deficit_mHa=Ec - ep0,
+        deficit_fraction=(Ec - ep0) / Ec)
+    print(f"q=.2 scalar baseline J_self={J1200:.8f}: mu0 {ep0:.4f} mHa, "
+          f"mu0.4 {ep04:.4f} mHa; {100*ep0/Ec:.1f}% of exact, deficit "
+          f"{Ec-ep0:.4f} mHa ({100*(Ec-ep0)/Ec:.1f}%)", flush=True)
 
     # ---------------- Gaussian-series HF check for the discrepancy note
-    from pyscf import scf
+    from pyscf import gto, scf
     import well_gaussian as wg
     grows = []
     for L in (2, 3, 4):
@@ -95,15 +151,32 @@ def main():
         grows.append(dict(L=L, nao=int(mol.nao), E_HF=float(mf.e_tot)))
         print(f"Gaussian full L={L} nao={mol.nao} E_HF={mf.e_tot:.10f}", flush=True)
     out['gaussian_HF'] = grows
+    rrows = []
+    for L in (3, 4):
+        mol = gto.M(atom='ghost-He 0 0 0', basis={'ghost-He': _reduced_basis(1.0, 0.2, L)},
+                    verbose=0)
+        mol.nelectron = 2
+        R = mol.intor('int1e_rr').reshape(3, 3, mol.nao, mol.nao)
+        h = mol.intor('int1e_kin') + 0.5 * (R[0, 0] + R[1, 1] + 0.04 * R[2, 2])
+        mf = scf.RHF(mol); mf.get_hcore = lambda *a, h=h: h
+        mf.energy_nuc = lambda *a: 0.0; mf.conv_tol = 1e-11; mf.init_guess = '1e'
+        mf.kernel()
+        rrows.append(dict(L=L, nao=int(mol.nao), E_HF=float(mf.e_tot)))
+        print(f"Gaussian reduced L={L} nao={mol.nao} E_HF={mf.e_tot:.10f}", flush=True)
+    out['gaussian_HF_reduced'] = rrows
+
     json.dump(out, open('aniso_reference_results.json', 'w'), indent=1, default=float)
     lines = []
     lines.append(f"q=1 PDE total {q1_4000['E_total']:.10f} vs pair_lib {ref_iso:.10f} diff {q1_4000['difference']:+.3e}")
     lines.append(f"q=1 Richardson extrap {q1_extrap:.10f} vs pair_lib {ref_iso:.10f} diff {q1_extrap-ref_iso:+.3e}")
     lines.append(f"q=.2 exact E_total {exact_total:.10f} (E_rel extrap {Erel_inf:.10f})")
-    lines.append(f"q=.2 E_HF extrap {Ehf_inf:.10f} (N=1200 {hf1200:.10f}, N=2400 {hf2400:.10f})")
-    lines.append(f"q=.2 correlation {1e3*(Ehf_inf-exact_total):.4f} mHa vs Gaussian extrap 72.958 mHa")
+    lines.append(f"q=.2 E_HF extrap {Ehf_24:.10f} (1200 {hf1200:.10f}, 2400 {hf2400:.10f}, 4800 {hf4800:.10f}; 12-pair {Ehf_12:.10f}; spread {1e3*abs(Ehf_24-Ehf_12):.4f} mHa)")
+    lines.append(f"q=.2 correlation {Ec:.4f} mHa (12-pair {Ec12:.4f}); independent PDE supersedes empirical reduced-basis L3/L4 extrapolation 72.958 mHa")
+    lines.append(f"q=.2 scalar baseline J_self={J1200:.8f}: mu0 {ep0:.4f} mHa, mu0.4 {ep04:.4f} mHa; {100*ep0/Ec:.1f}% of exact; deficit {Ec-ep0:.4f} mHa ({100*(Ec-ep0)/Ec:.1f}%)")
     for g in grows:
         lines.append(f"Gaussian full L={g['L']} nao={g['nao']} E_HF={g['E_HF']:.10f}")
+    for g in rrows:
+        lines.append(f"Gaussian reduced L={g['L']} nao={g['nao']} E_HF={g['E_HF']:.10f}")
     open('aniso_reference_results.log', 'w').write('\n'.join(lines) + '\n')
     print('written aniso_reference_results.json/.log', flush=True)
 

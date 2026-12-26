@@ -99,8 +99,12 @@ def descriptors_from_hf(res, lmax):
     mask[-2:] = False
     tau_w_fd = (dn_drho ** 2 + dn_dz ** 2)[mask] / (8.0 * rho[mask])
     p_fd = 1.0 - tau_w_fd / tau[mask]
-    weights = rho[mask]
-    p_weighted = float(np.sum(weights * np.abs(p_fd)) / np.sum(weights)) if p_fd.size else 0.0
+    weights_rho = rho[mask]
+    weights_dv = dV[mask]
+    p_rho_mean = (float(np.sum(weights_rho * np.abs(p_fd)) / np.sum(weights_rho))
+                  if p_fd.size else 0.0)
+    p_vol_mean = (float(np.sum(weights_dv * np.abs(p_fd)) / np.sum(weights_dv))
+                  if p_fd.size else 0.0)
     return dict(norm=norm, C_perp=C_perp, C_z=C_z,
                 c_perp=c_perp, c_z=c_z, A2=float(A2), A3=float(A3),
                 tau_xx=tau_xx, tau_zz=tau_zz,
@@ -108,7 +112,10 @@ def descriptors_from_hf(res, lmax):
                 A2_tau=float(A2_tau), A3_tau=float(A3_tau),
                 kinetic_trace=float(traceT),
                 max_abs_p_fd=float(np.max(np.abs(p_fd))) if p_fd.size else 0.0,
-                weight_mean_abs_p_fd=p_weighted,
+                rho_weighted_node_mean_abs_p_fd=p_rho_mean,
+                volume_weighted_mean_abs_p_fd=p_vol_mean,
+                p_fd_mask_rho_over_max=1e-6,
+                p_fd_mask_radial_excluded=2,
                 J_self=float(res['J']))
 
 
@@ -127,7 +134,8 @@ if __name__ == '__main__':
         print(f"q={d['q']:.2f} A2={d['A2']:.8f} A3={d['A3']:.8f} "
               f"A2_tau={d['A2_tau']:.8f} A3_tau={d['A3_tau']:.8f} "
               f"p_max_fd={d['max_abs_p_fd']:.2e} "
-              f"p_wmean_fd={d['weight_mean_abs_p_fd']:.2e} "
+              f"p_rho_mean_fd={d['rho_weighted_node_mean_abs_p_fd']:.2e} "
+              f"p_vol_mean_fd={d['volume_weighted_mean_abs_p_fd']:.2e} "
               f"J={d['J_self']:.8f} norm={d['norm']:.12f}", flush=True)
     json.dump(rows, open('aniso_descriptors_results.json', 'w'), indent=1)
     print('written aniso_descriptors_results.json', flush=True)

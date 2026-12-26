@@ -1,8 +1,11 @@
 q=1 PDE total 3.7301201573 vs pair_lib 3.7301209314 diff -7.740e-07
 q=1 Richardson extrap 3.7301209542 vs pair_lib 3.7301209314 diff +2.287e-08
 q=.2 exact E_total 2.6347202879 (E_rel extrap 1.5347202879)
-q=.2 E_HF extrap 2.7261543699 (N=1200 2.7261292808, N=2400 2.7261480976)
-q=.2 correlation 91.4341 mHa vs Gaussian extrap 72.958 mHa
+q=.2 E_HF extrap 2.7261543057 (1200 2.7261292808, 2400 2.7261480976, 4800 2.7261527537; 12-pair 2.7261543699; spread 0.0001 mHa)
+q=.2 correlation 91.4340 mHa (12-pair 91.4341); independent PDE supersedes empirical reduced-basis L3/L4 extrapolation 72.958 mHa
+q=.2 scalar baseline J_self=0.48298358: mu0 37.8714 mHa, mu0.4 35.0557 mHa; 41.4% of exact; deficit 53.5627 mHa (58.6%)
 Gaussian full L=2 nao=86 E_HF=2.8752550027
 Gaussian full L=3 nao=142 E_HF=2.8752550027
 Gaussian full L=4 nao=205 E_HF=2.7780143681
+Gaussian reduced L=3 nao=78 E_HF=2.8754186056
+Gaussian reduced L=4 nao=105 E_HF=2.7787191409

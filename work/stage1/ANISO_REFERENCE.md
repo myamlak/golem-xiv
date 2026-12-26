@@ -73,41 +73,56 @@ Adding `E_CM = 1.1 Eh` gives the independent total energy
 E_exact(q=0.2, w=1) = 2.6347202879 Eh.
 ```
 
-Independent RHF convergence at lmax=20 (lmax 20 vs 28 at N=1200 differs by `5.3e-7 Eh`):
+Independent RHF convergence at lmax=20:
 
 | N | E_HF (Eh) |
 |---:|---:|
 | 1200 | 2.7261292808 |
 | 2400 | 2.7261480976 |
+| 4800 | 2.7261527537 |
 
-`h^2` Richardson extrapolation gives `E_HF = 2.7261543699 Eh`, and therefore
+The `h^2` Richardson extrapolations from the 1200/2400 and 2400/4800 pairs are `2.7261543699`
+and `2.7261543057 Eh`, a spread of `0.000064 mHa`.  The angular check at N=1200 gives
+`2.7261292808 Eh` at lmax=20 and `2.7261287479 Eh` at lmax=28 (`-0.000533 mHa`).  Using the
+finer 2400/4800 extrapolation,
 
 ```
-E_c(q=0.2, w=1) = E_HF - E_exact = 0.0914340820 Eh = 91.4341 mHa.
+E_c(q=0.2, w=1) = E_HF - E_exact = 0.0914340177 Eh = 91.4340 mHa.
 ```
 
-The independent correlation energy is **18.476 mHa larger** than the Gaussian L3/L4
-extrapolation `72.958 mHa` used in the assessment.  The scalar pair-gas model gave
-`38.660 mHa`; against the independent reference the deficit is `52.774 mHa`, i.e. 57.7% of
-the exact correlation magnitude (the scalar model is 42.3% of the reference).
+The two radial extrapolations give `91.4340` and `91.4341 mHa`, staying within `0.000065 mHa`
+of each other (well inside `0.001 mHa`).
+
+The independent correlation energy is **18.476 mHa larger** than the empirical reduced-basis
+L3/L4 extrapolation `72.958 mHa` used in the assessment.  The scalar pair-gas baseline must be
+evaluated at the independent HF orbital's constant `J_self = 0.4829836` (N=1200), not at a
+Gaussian-orbital `j`.  Interpolating `pair_table.csv` at that `J_self` gives `37.8714 mHa` at
+`mu=0` and `35.0557 mHa` at `mu=0.4`; the N=2400 `J_self` changes the `mu=0` value by only
+`0.00046 mHa`.  Against the independent reference, the scalar model is `41.4%` of the exact
+correlation magnitude and the deficit is `53.5627 mHa`, i.e. `58.6%`.
 
 ### Gaussian-basis discrepancy found during the cross-check
 
-The earlier report quoted `E_HF = 2.875255 Eh` for all Gaussian bases L2-L4.  Direct PySCF RHF
-evaluation of the same full basis gives:
+The earlier notes quote `E_HF = 2.875255 Eh` for full L2 and full L3, not for all L2-L4.
+Direct PySCF RHF evaluation gives:
 
 | Gaussian basis | nao | E_HF (Eh) |
 |---|---:|---:|
 | full L2 | 86 | 2.8752550027 |
 | full L3 | 142 | 2.8752550027 |
 | full L4 | 205 | 2.7780143681 |
+| reduced L3 | 78 | 2.8754186056 |
+| reduced L4 | 105 | 2.7787191409 |
 
-(The reduced L4 entry in the paused round-two data is `2.7787191409 Eh`.)  Thus `E_HF` is not
-constant across L2-L4; the L4 angular shell lowers it by about 97 mHa.  The converged PDE RHF
-value is lower still, `2.7261543699 Eh`, about 51.86 mHa below full L4, so the Gaussian angular
-series is not HF-converged either.  The qualitative anisotropic counterexample is unchanged and
-strengthened by the independent reference, but the numerical `72.958 mHa` extrapolation is not
-a converged correlation energy at q=0.2.
+Full L2 and full L3 agree because the shell list adds l=3 (odd f) at L3; the f shell is
+parity-inert for the even ground state.  L4 adds the even l=4 (g) shell, which couples through
+the anisotropic quadrupole potential and lowers `E_HF` by `97.24 mHa`.  The converged PDE RHF
+value is lower still, `2.7261543057 Eh`, about `51.86 mHa` below full L4, so the Gaussian
+angular series is not HF-converged either.  The `72.958 mHa` figure is an empirical reduced-basis
+L3/L4 extrapolation (reduced L3 correlation `66.830 mHa`, reduced L4 `70.373 mHa`) that the
+independent PDE reference supersedes; it is not a converged correlation energy at q=0.2.  The
+qualitative anisotropic counterexample is unchanged and strengthened by the independent
+reference.
 
 ## One-orbital descriptor diagnostics
 
@@ -115,7 +130,8 @@ a converged correlation energy at q=0.2.
 
 - the conditional-hole covariance tensor, which for one occupied orbital is the orbital-density
   covariance `C = <r r^T> - <r><r>^T` (independent of the reference point because
-  `h(r,r') = |phi(r')|^2`);
+  `h(r,r') = |phi(r')|^2`).  By parity and axisymmetry `<r>=0` and the off-diagonal second
+  moments vanish, so the computed second moments `C_perp`, `C_z` equal the covariance entries;
 - normalized eigenvalues and rotational invariants
   `A2 = (3/2) Tr[(C_hat - I/3)^2]`, `A3 = 27 det(C_hat)`;
 - the kinetic-energy-density tensor `tau_ab = (1/2) grad_a phi grad_b phi` and its normalized
@@ -132,9 +148,11 @@ and a spectral Legendre angular derivative.
 | 0.2 | 0.093997 | 0.812006 | 0.515537 | 0.193709 | 0.471781 | 0.056439 | 0.172509 | 0.339174 | 5.3e-5 | 0.482984 |
 
 The isotropic case gives the spherical values `A2=0`, `A3=1` for both tensors.  The one-orbital
-identity `p=0` holds analytically; an independent check from numerical derivatives of the density
-`n=phi^2` gives density-weighted mean `|p|` of `4.1e-8` (q=1) and `1.15e-6` (q=0.2), with the
-maximum residual `5.3e-5` in the low-density tail.  The q=0.2 orbital has strongly anisotropic
+identity `p=0` holds analytically.  An independent check from numerical density derivatives
+`n=phi^2` gives a `rho`-weighted node mean `|p|` of `4.1e-8` (q=1) and `1.15e-6` (q=0.2), and a
+volume-weighted (with `dV`) mean `|p|` of `3.4e-8` (q=1) and `3.62e-6` (q=0.2).  `max|p|_fd` in
+the table is the maximum over the mask `rho > 1e-6 max(rho)` with the first and last two radial
+rows excluded (`2.1e-6` at q=1, `5.3e-5` at q=0.2).  The q=0.2 orbital has strongly anisotropic
 covariance and kinetic tensors, confirming that the shape information lost by the scalar `j`
 contraction is present in both descriptors.  Normalization quadrature error is below `1e-13`.
 
