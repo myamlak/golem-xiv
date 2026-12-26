@@ -38,6 +38,10 @@ been run yet; only the seed-1 relaxation sample and H2/STO-3G component smoke te
   HF-reference denominator and exact FCI.
 - `work/stage2/record_l5_pathology.py`: recorded L5-shell floor-boundary nonconverged
   observations (no tuning).
+- `work/stage2/model_ext.py`, `test_model_ext.py`: Stage 2 model-set extension to six sites,
+  three orbitals per site and nearest-neighbour density-density repulsion (`V_nn`), with a
+  separate RNG stream id and an exact reference-equivalence path for one/two orbitals at
+  `V_nn = 0`; no law gate or decision uses the extension yet.
 
 ## Results (all seed 1, design)
 
@@ -47,6 +51,21 @@ been run yet; only the seed-1 relaxation sample and H2/STO-3G component smoke te
   on the first three models of every law (`test_stage2_checks_results.json`).
 - All 60 L2b models have symmetric `h`, eightfold-symmetric `g`, `nel = 4`, `site = [0,0,1]`,
   and finite RHF/FCI/candidate energies.
+
+### Extended lattice generator (`test_model_ext.log`)
+
+- `lattice_extended` reproduces the reference `lattice` exactly for one and two orbitals per
+  site when `V_nn = 0` (same RNG state: identical `h`, `g`, `site`, `nel`, bond edges).
+- Three seed-1 six-site/three-orbital models pass shape, site, Hermitian `h`, eightfold ERI
+  symmetry, connected six-site fragments, half-filled RHF preparation, and neighbour-repulsion
+  pattern checks (nonzero only for connected site pairs, direct density-density term only).
+- Switching `V_nn` from 0 to 1 on the same low-filling model changes only the intended
+  inter-site direct entries and raises the `nel = 2` exact FCI energy from `-2.43155` to
+  `-2.21515 Eh` (`+0.21640 Eh`).
+- Only `nel = 2` low-filling FCI was run on the 18-orbital six-site/three-orbital grid;
+  half-filled 18-electron FCI and `nel = 4` FCI are outside the practical dense/FCI backend
+  here (the `nel = 4` route did not finish within a 120 s single-core timeout). No law gate or
+  model-set decision has been based on the extension; it is reported for review first.
 
 ### L2b law (`stage2_l2b_seed1.log`)
 

@@ -1,0 +1,5 @@
+Stage 2 extended lattice generator checks
+reference equivalence: [{'orbitals': 1, 'exact_reference_match': True}, {'orbitals': 2, 'exact_reference_match': True}]
+6x3 structural: 3/3 passed
+V_nn switch/FCI: {'same_h': True, 'g_mask_ok': True, 'E_FCI_V0': -2.431548968246691, 'E_FCI_V1': -2.215151394632638, 'delta_E_FCI': 0.21639757361405287, 'fci_ok': True, 'seconds': 1.848}
+failures: []
