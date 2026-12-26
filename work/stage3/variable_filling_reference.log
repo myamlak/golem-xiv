@@ -1,0 +1,16 @@
+Stage 3 variable-filling reference (K_M and C_M, N=2, M=2..6)
+Source: variable_filling_reference.h (C++17, header-only; define VARIABLE_FILLING_REFERENCE_MAIN)
+Build: MSVC 14.51 (VS 18): cl /nologo /O2 /std:c++17 /EHsc /DVARIABLE_FILLING_REFERENCE_MAIN vf.cpp /Fe:vf.exe
+CHECKS analytic=1.386e-13 sector=1.350e-13 symmetry=2.026e-15 triplet=1.021e-14 extraction=1.666e-11 PH=2.501e-11 pairformK=1.386e-13 S2=7.870e-29 inflimit=3.553e-14
+ACCEPTANCE: PASS
+variable_filling_K.csv: lines=136 (data_rows=135) sha256=24c1a5c9b3623452d2b1368728408594af4e00d6b6af1b6f536d9c75f7109fd2
+variable_filling_C.csv: lines=136 (data_rows=135) sha256=53a4483e90bdd3d1d1e27380f98043be1ff0829a2b3bf58503fa2ab721e28a79
+variable_filling_iso_sigma.csv: lines=46 (data_rows=45) sha256=f15cb452f3edea0cc747484ce56b8ff58fdcab801c40610539bcd9d3251f5c18
+variable_filling_ph.csv: lines=79 (data_rows=78) sha256=45952d973b5df0f131732f9b9616f86acbff0ca6ca041ae83d9af8a77bd01163
+Audit maxima:
+  family A pair-form error 1.03028696685215e-13 over 130 finite rows
+  family A P_AB and docc vs analytic 1.9984014443252818e-15 and 1.6930901125533637e-15
+  family A D_eff and sigma_eff extraction 1.6654233547797048e-11 and 3.836930773104541e-13
+  family B pair-form max error 3.45743270445865, mean 1.038473204001712
+  PH max error 2.50111042987555e-11 (M=6); M=4 1.13686837721616e-12; M=2 0
+  second run reproduces all four CSV files byte-for-byte

@@ -63,12 +63,45 @@ pair-form/multi-partner driven rather than merely minimal-basis.  The simple joi
 usable global rule; the partner-count rule awaits task 4.  No tuning or parameter was
 introduced.
 
-## Open definition for variable filling (task 4)
+## Variable-filling reference (task 4)
 
-The variable-filling task is not yet run: the programme wording leaves the M-site geometry
-(periodic ring, open chain, or complete graph) and the definitions of `sigma` and the filling
-`nu` in `4nu(1-nu)` implicit. A short definition decision is needed before a reproducible
-table is built.
+`variable_filling_reference.h` implements the two-electron Hubbard variable-filling
+reference on the complete graph `K_M` and the ring `C_M` for `M = 2..6`, `N = 2`, `t = 1`,
+`U >= 0`, with the 27-point grid in `U/t` (21 compact `x = u/(1+u)` points including the
+exact projected `U = infinity` row, plus six supplemental points).  The delivered tables and
+log are `variable_filling_K.csv`, `variable_filling_C.csv`,
+`variable_filling_iso_sigma.csv`, `variable_filling_ph.csv`, and
+`variable_filling_reference.log`; `VARIABLE_FILLING.md` records the definitions, anchoring
+checks, header corrections, acceptance checks and analysis protocol.
+
+Acceptance after minimal header repairs (`CHECKS analytic=1.386e-13 sector=1.350e-13
+symmetry=2.026e-15 triplet=1.021e-14 extraction=1.666e-11 PH=2.501e-11
+pairformK=1.386e-13 S2=7.870e-29 inflimit=3.553e-14`, `ACCEPTANCE: PASS`): 270 primary rows
+(135 `K_M`, 135 `C_M`), 45 iso-sigma rows, and 78 finite-`U` particle-hole rows.  The
+proposed acceptance text asks for 81 PH rows but its own table specification and solver use
+26 finite `U/t` values per even ring; the `U = infinity` projected basis for `N = 2M-2` is
+empty, so the three nonexistent infinity rows are not fabricated.  Independent audits match
+the family-A closed forms (`P_AB`/`docc` to `2e-15`, `D_eff`/`sigma_eff` to `1.7e-11`/
+`3.8e-13`, pair-form error `1.03e-13`, triplet `1.1e-14`), PH error `<=2.5e-11`, and a rerun
+reproduces all four CSVs byte-for-byte.  Family B pair form is the header's single-mode
+approximation (max error `3.46`, mean `1.04`; exact for `M = 2, 3`) and is not a literal call
+of the task-2 aligned-mode routine; this is recorded as a discrepancy rather than tuned.
+
+Anchoring confirmations/discrepancies against the programme:
+- stage-2 dimer coupling/gap `D_2 = 2t` confirmed; `sigma = U/(4t)`; the task-2 Python routine
+  uses `D = 1` as half the pair cost and `J` as coupling (symbol collision, no factor-2 error);
+- the analytic pair form `f(sigma) = sigma - sqrt(1+sigma^2)` equals the integrated pair-mode
+  trace (the task-2 numerical quadrature has its stated `1.38e-7` floor and reaches `4.9e-7`
+  relative at `u = 0.001`; the delivered header uses analytic `f_pair`);
+- programme section 2.4 prose omits the `B != A` exclusion in `Q_A`; `program/harness/laws.py`
+  and all implementations exclude it, and use `T_A = P_AA - (P_AA)^2` (block matrix square);
+  the prose should be corrected for owner review.
+
+Analysis verdict: `4 nu(1-nu)` is exact along the maximally connected `K_M` family where
+coordination is locked to filling; the ring discriminator disagrees (e.g. at `u = 0`,
+`D_eff/M = 0.5073` for `M = 4` and `0.1997` for `M = 6`, against `0.8660` and `0.7454`), and
+`C_corr` depends on `u` as well as `nu`, so no pure filling factor with the dimer `sigma`
+can replace the coupling correction.
 
 ## Files
 
@@ -80,3 +113,6 @@ table is built.
 - `joining_analysis.py`, `joining_analysis_results.json`, `joining_analysis_results.log`,
   `basis_isolation.py`, `basis_isolation_results.json`, `basis_isolation_results.log`,
   `JOINING_ANALYSIS.md`.
+- `variable_filling_reference.h`, `variable_filling_K.csv`, `variable_filling_C.csv`,
+  `variable_filling_iso_sigma.csv`, `variable_filling_ph.csv`,
+  `variable_filling_reference.log`, `VARIABLE_FILLING.md`.
