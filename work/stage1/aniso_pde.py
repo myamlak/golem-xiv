@@ -107,9 +107,15 @@ def hf_energy(wp, wz, lmax=12, N=800, fac=1.4, alpha=0.5, tol=1e-8,
     L = 9.0 / math.sqrt(min(wp, wz)) * fac
     h = L / (N + 1); r = np.arange(1, N + 1) * h
     H0 = _one_body_matrix(wp, wz, r, h, ls, C)
+    H0coo = H0.tocoo()
     lu = splu(H0)
     vals, vec = eigsh(H0, k=1, sigma=0.0, which='LM', tol=1e-10, maxiter=1000)
     c = np.real(vec[:, 0]); c /= np.linalg.norm(c)
+    ii = np.arange(N)[:, None, None]
+    aa = np.arange(nl)[None, :, None]
+    bb = np.arange(nl)[None, None, :]
+    rows_v = (ii * nl + aa + 0 * bb).ravel()
+    cols_v = (ii * nl + 0 * aa + bb).ravel()
     w2 = 2.0 * math.pi * wmu
     Ks = list(range(0, 2 * lmax + 1, 2))
     pK = np.array([math.sqrt((2 * K + 1) / 2.0) * eval_legendre(K, mu) for K in Ks])
@@ -132,24 +138,18 @@ def hf_energy(wp, wz, lmax=12, N=800, fac=1.4, alpha=0.5, tol=1e-8,
             VK[:, ki] = (4.0 * math.pi / (2.0 * K + 1.0)) * (
                 r ** (-(K + 1)) * low + r ** K * rev)
         Vq = VK @ YK                                   # (N, nmu)
-        VH = np.einsum('aq,iq,bq,q->iab', Y, Vq, Y, w2, optimize=True)
+        VH = np.einsum('aq,iq,bq->iab', Y, Vq * w2[None, :], Y, optimize=True)
         return rho, Vq, VH
 
     for it in range(maxiter):
         rho, Vq, VH = density_potential(c)
-        rows, cols, data = [], [], []
-        H0 = _one_body_matrix(wp, wz, r, h, ls, C)
-        co = H0.tocoo()
-        rows.extend(co.row.tolist()); cols.extend(co.col.tolist()); data.extend(co.data.tolist())
-        for i in range(N):
-            for a in range(nl):
-                for b in range(nl):
-                    val = VH[i, a, b]
-                    if abs(val) > 1e-15 or a == b:
-                        rows.append(i * nl + a); cols.append(i * nl + b); data.append(val)
+        data = np.concatenate([H0coo.data, VH.ravel()])
+        rows = np.concatenate([H0coo.row, rows_v])
+        cols = np.concatenate([H0coo.col, cols_v])
         F = coo_matrix((data, (rows, cols)), shape=(N * nl, N * nl)).tocsc()
         lu = splu(F)
-        vals, vec = eigsh(F, k=1, sigma=0.0, which='LM', tol=1e-9, maxiter=1000)
+        vals, vec = eigsh(F, k=1, sigma=0.0, which='LM', tol=1e-9, maxiter=1000,
+                          v0=c)
         cn = np.real(vec[:, 0]); cn /= np.linalg.norm(cn)
         if np.dot(cn, c) < 0:
             cn = -cn

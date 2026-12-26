@@ -13,7 +13,9 @@ This implements priorities 1 and 2 of the anisotropy assessment:
 2. conditional-hole covariance and kinetic-energy-density-tensor descriptor diagnostics for
    one-orbital wells.
 
-The small shape sweep (priority 3) has not been started.
+The matched-J small shape sweep (priority 3) is reported separately in `ANISO_SWEEP.md` and
+`aniso_sweep_results.json/.log`; it evaluates 18 independent PDE/HF wells across the prolate
+shapes and an oblate control, with the scalar baseline at each well's independent HF `J_self`.
 
 ## Method
 
