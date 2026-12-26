@@ -1,0 +1,5 @@
+== Butadiene lc_blyp N=4096
+  Butadiene lc_blyp seed 1 rms 0.118 49.3s
+  Butadiene lc_blyp seed 2 rms 0.119 46.6s
+== Butadiene done 514.8s active 4e 5o irr ['Au', 'Bg', 'Au', 'Ag', 'Bg'] closure 2.4e-10
+   1Ag          partial  e   15.610 ref    6.556 err +9.054 sd 0.040 w2 0.98 W 0.87

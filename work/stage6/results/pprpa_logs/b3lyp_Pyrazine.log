@@ -1,0 +1,28 @@
+== Pyrazine b3lyp davidson
+  ppRPA Pyrazine b3lyp s (davidson) roots 40 groups 39 2.7s
+    1Ag deg 1/1 omega 9.121 exc 0.000 d_raw 0.002 d_frac 0.00
+    1B1u deg 1/1 omega 13.617 exc 4.496 d_raw 0.010 d_frac 0.01
+    1Au deg 1/1 omega 14.321 exc 5.200 d_raw 0.007 d_frac 0.01
+    1Ag deg 1/1 omega 16.844 exc 7.723 d_raw 0.003 d_frac 0.00
+    1B3u deg 1/1 omega 17.334 exc 8.213 d_raw 0.003 d_frac 0.00
+    1Ag deg 1/1 omega 17.868 exc 8.747 d_raw 0.974 d_frac 0.97
+    1B2u deg 1/1 omega 17.972 exc 8.851 d_raw 0.003 d_frac 0.00
+    1Ag deg 1/1 omega 18.007 exc 8.886 d_raw 0.035 d_frac 0.03
+    1B1g deg 1/1 omega 18.298 exc 9.177 d_raw 0.003 d_frac 0.00
+    1B1u deg 1/1 omega 18.329 exc 9.208 d_raw 0.002 d_frac 0.00
+    1B3g deg 1/1 omega 18.388 exc 9.268 d_raw 0.021 d_frac 0.02
+    1Ag deg 1/1 omega 18.772 exc 9.651 d_raw 0.004 d_frac 0.00
+  ppRPA Pyrazine b3lyp t (davidson) roots 40 groups 40 2.5s
+    3B1u deg 1/1 omega 13.163 exc 4.042 d_raw 0.008 d_frac 0.01
+    3Au deg 1/1 omega 14.199 exc 5.079 d_raw 0.006 d_frac 0.01
+    3Ag deg 1/1 omega 16.728 exc 7.607 d_raw 0.003 d_frac 0.00
+    3B3u deg 1/1 omega 17.244 exc 8.123 d_raw 0.003 d_frac 0.00
+    3Ag deg 1/1 omega 17.829 exc 8.708 d_raw 0.003 d_frac 0.00
+    3B2u deg 1/1 omega 17.877 exc 8.756 d_raw 0.003 d_frac 0.00
+    3B3g deg 1/1 omega 18.115 exc 8.994 d_raw 0.016 d_frac 0.02
+    3B1g deg 1/1 omega 18.222 exc 9.101 d_raw 0.007 d_frac 0.01
+    3B1u deg 1/1 omega 18.310 exc 9.189 d_raw 0.002 d_frac 0.00
+    3B1g deg 1/1 omega 18.598 exc 9.477 d_raw 0.999 d_frac 1.00
+    3Ag deg 1/1 omega 18.670 exc 9.549 d_raw 0.003 d_frac 0.00
+    3B2g deg 1/1 omega 19.193 exc 10.072 d_raw 0.001 d_frac 0.00
+== Pyrazine done 344.9

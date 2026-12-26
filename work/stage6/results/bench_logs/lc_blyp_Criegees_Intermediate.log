@@ -1,0 +1,6 @@
+== Criegees_Intermediate lc_blyp N=4096
+  Criegees_Intermediate lc_blyp seed 1 rms 0.280 56.8s
+  Criegees_Intermediate lc_blyp seed 2 rms 0.287 41.9s
+== Criegees_Intermediate done 244.5s active 6e 5o irr ["A'", "A'", "A''", "A''", "A'"] closure 5.9e-13
+   1A''         partial  e    2.590 ref    2.474 err +0.116 sd 0.008 w2 0.14 W 0.82
+   1A'          partial  e    4.102 ref    3.807 err +0.295 sd 0.075 w2 0.19 W 0.95

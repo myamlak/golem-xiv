@@ -1,0 +1,5 @@
+== Nitroxyl lc_blyp N=4096
+  Nitroxyl lc_blyp seed 1 rms 0.214 43.2s
+  Nitroxyl lc_blyp seed 2 rms 0.209 27.1s
+== Nitroxyl done 125.3s active 4e 4o irr ["A''", "A'", "A''", "A'"] closure 1.4e-12
+   1A'          genuine  e    4.277 ref    4.511 err -0.234 sd 0.020 w2 0.99 W 1.00

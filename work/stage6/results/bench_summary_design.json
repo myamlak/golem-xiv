@@ -1,0 +1,184 @@
+{
+ "schema": "stage6-summary/1",
+ "functionals": [
+  "lc_blyp"
+ ],
+ "metrics": {
+  "lc_blyp": {
+   "design genuine": {
+    "n": 12,
+    "matched": 9,
+    "coverage": 0.75,
+    "mae": 0.17429495814282614,
+    "mean": -0.148217927827199,
+    "maxabs": 0.36400283136396805,
+    "max_seed_diff": 0.18461659991547918,
+    "median_seed_diff": 0.01974203637931815
+   },
+   "design all": {
+    "n": 16,
+    "matched": 13,
+    "coverage": 0.8125,
+    "mae": 0.17058567844365177,
+    "mean": -0.08932816957884339,
+    "maxabs": 0.36400283136396805,
+    "max_seed_diff": 0.23426728162680588,
+    "median_seed_diff": 0.02026998814443637
+   },
+   "design genuine safe": {
+    "n": 11,
+    "matched": 8,
+    "coverage": 0.7272727272727273,
+    "mae": 0.1505814739901834,
+    "mean": -0.12124481488510286,
+    "maxabs": 0.3239674266574486,
+    "max_seed_diff": 0.18461659991547918,
+    "median_seed_diff": 0.02000601226187726
+   },
+   "test all": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null
+   },
+   "test genuine": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null
+   },
+   "test partial": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null
+   },
+   "test all classH": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null
+   },
+   "test all nonH": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null
+   },
+   "test all safe": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null
+   },
+   "all": {
+    "n": 16,
+    "matched": 13,
+    "coverage": 0.8125,
+    "mae": 0.17058567844365177,
+    "mean": -0.08932816957884339,
+    "maxabs": 0.36400283136396805,
+    "max_seed_diff": 0.23426728162680588,
+    "median_seed_diff": 0.02026998814443637
+   }
+  }
+ },
+ "pprpa": {
+  "lc_blyp": {
+   "design genuine": {
+    "n": 12,
+    "matched": 12,
+    "coverage": 1.0,
+    "mae": 2.9250390803660014,
+    "mean": 2.581177990994931,
+    "maxabs": 13.454699955192297
+   },
+   "design all": {
+    "n": 16,
+    "matched": 16,
+    "coverage": 1.0,
+    "mae": 3.0437456741070816,
+    "mean": 2.7858498570787793,
+    "maxabs": 13.454699955192297
+   },
+   "design genuine safe": {
+    "n": 11,
+    "matched": 11,
+    "coverage": 1.0,
+    "mae": 3.1658543984339804,
+    "mean": 2.7907332100291775,
+    "maxabs": 13.454699955192297
+   },
+   "test all": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null,
+    "mae": null
+   },
+   "test genuine": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null,
+    "mae": null
+   },
+   "test partial": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null,
+    "mae": null
+   },
+   "test all classH": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null,
+    "mae": null
+   },
+   "test all nonH": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null,
+    "mae": null
+   },
+   "test all safe": {
+    "n": 0,
+    "matched": 0,
+    "coverage": null,
+    "mae": null
+   },
+   "all": {
+    "n": 16,
+    "matched": 16,
+    "coverage": 1.0,
+    "mae": 3.0437456741070816,
+    "mean": 2.7858498570787793,
+    "maxabs": 13.454699955192297
+   }
+  }
+ },
+ "bootstrap": {
+  "lc_blyp": {
+   "test all": {
+    "n": 0
+   },
+   "test genuine": {
+    "n": 0
+   },
+   "test partial": {
+    "n": 0
+   },
+   "test all classH": {
+    "n": 0
+   },
+   "test all nonH": {
+    "n": 0
+   },
+   "test all safe": {
+    "n": 0
+   },
+   "all": {
+    "n": 13,
+    "mae_det": 0.17058567844365177,
+    "mae_pp": 1.5793064107692898,
+    "diff_mean": 1.408720732325638,
+    "ci_low": 0.4470434526417485,
+    "ci_high": 2.6572526374871117,
+    "nboot": 5000,
+    "seed": 20261225
+   }
+  }
+ }
+}

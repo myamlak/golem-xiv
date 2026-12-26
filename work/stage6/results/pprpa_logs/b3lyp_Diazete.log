@@ -1,0 +1,28 @@
+== Diazete b3lyp davidson
+  ppRPA Diazete b3lyp s (davidson) roots 40 groups 40 0.9s
+    1Ag deg 1/1 omega 11.636 exc 0.000 d_raw 0.026 d_frac 0.03
+    1Ag deg 1/1 omega 15.424 exc 3.788 d_raw 0.081 d_frac 0.08
+    1Ag deg 1/1 omega 18.491 exc 6.855 d_raw 0.934 d_frac 0.93
+    1Au deg 1/1 omega 19.008 exc 7.373 d_raw 0.028 d_frac 0.03
+    1Bg deg 1/1 omega 19.815 exc 8.179 d_raw 0.011 d_frac 0.01
+    1Au deg 1/1 omega 20.233 exc 8.597 d_raw 0.009 d_frac 0.01
+    1Bg deg 1/1 omega 20.348 exc 8.712 d_raw 0.021 d_frac 0.02
+    1Bu deg 1/1 omega 20.985 exc 9.349 d_raw 0.027 d_frac 0.03
+    1Bu deg 1/1 omega 21.579 exc 9.944 d_raw 0.033 d_frac 0.03
+    1Au deg 1/1 omega 21.798 exc 10.163 d_raw 0.020 d_frac 0.02
+    1Bg deg 1/1 omega 21.913 exc 10.277 d_raw 0.009 d_frac 0.01
+    1Ag deg 1/1 omega 22.598 exc 10.962 d_raw 0.009 d_frac 0.01
+  ppRPA Diazete b3lyp t (davidson) roots 40 groups 40 1.1s
+    3Ag deg 1/1 omega 13.673 exc 2.038 d_raw 0.004 d_frac 0.00
+    3Bu deg 1/1 omega 16.666 exc 5.030 d_raw 0.006 d_frac 0.01
+    3Au deg 1/1 omega 18.664 exc 7.028 d_raw 0.021 d_frac 0.02
+    3Bg deg 1/1 omega 19.790 exc 8.154 d_raw 0.008 d_frac 0.01
+    3Bu deg 1/1 omega 20.022 exc 8.386 d_raw 0.995 d_frac 1.00
+    3Au deg 1/1 omega 20.162 exc 8.526 d_raw 0.008 d_frac 0.01
+    3Bg deg 1/1 omega 20.190 exc 8.554 d_raw 0.012 d_frac 0.01
+    3Bu deg 1/1 omega 21.120 exc 9.484 d_raw 0.005 d_frac 0.01
+    3Au deg 1/1 omega 21.656 exc 10.021 d_raw 0.029 d_frac 0.03
+    3Bg deg 1/1 omega 21.889 exc 10.253 d_raw 0.009 d_frac 0.01
+    3Ag deg 1/1 omega 22.477 exc 10.841 d_raw 0.001 d_frac 0.00
+    3Au deg 1/1 omega 22.479 exc 10.843 d_raw 0.963 d_frac 0.96
+== Diazete done 88.9

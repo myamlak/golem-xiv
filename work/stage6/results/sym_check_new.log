@@ -1,0 +1,50 @@
+prepared Carbon_trimer lc_blyp nel 8 k 6 act [5, 6, 7, 8, 9, 10] group D5d 59s
+symmetry closure: before {'occ': 1.8021041552681746e-10, 'vir': 1.6475134439113887e-08, 'direct_sum': 1.647513285724861e-08} after {'occ': 1.8021041552681746e-10, 'vir': 1.6475134439113887e-08, 'direct_sum': 1.647513285724861e-08} added 0 0 unitarity 5.1259678463514147e-11 group_law 8.531083755388744e-11
+legacy closure 2.3300029864593746e-08 ao fit 1.1546319456101628e-14
+orbital irreps ['Sigma_g+', 'Pi_u', 'Pi_u', 'Sigma_u-', 'Pi_g', 'Pi_g']
+U unitary err 2.545874127995463e-11
+U unitary err 3.9883664334178736e-11
+U unitary err 2.679856336840203e-11
+U unitary err 2.682146895523073e-11
+prior invariance h 5.422031712498665e-10 g 5.766770394544096e-10 group law U 8.531082595664297e-11
+symmetrize=False rms 0.232 12s
+  1Sigma_g+ deg 1/1 e 0.0000 w2 0.08 w1 0.01 err 1.8e-02
+  3Pi_u deg 1/2 e 2.0994 w2 0.10 w1 0.87 err 5.4e-01
+  3Pi_u deg 1/2 e 2.3248 w2 0.11 w1 0.86 err 5.7e-01
+  3Pi_g deg 1/2 e 2.8519 w2 0.13 w1 0.83 err 5.9e-01
+  1Pi_u deg 1/2 e 2.8626 w2 0.17 w1 0.79 err 5.9e-01
+  3Pi_g deg 1/2 e 3.0982 w2 0.11 w1 0.86 err 6.7e-01
+  5Sigma_u+ deg 1/1 e 3.1155 w2 0.98 w1 0.00 err 1.1e-02
+  1Pi_u deg 1/2 e 3.2324 w2 0.14 w1 0.83 err 5.3e-01
+  3Sigma_u- deg 1/1 e 3.4219 w2 0.08 w1 0.88 err 4.5e-01
+  3Delta_u deg 1/2 e 3.8432 w2 0.17 w1 0.80 err 7.4e-01
+  1Pi_g deg 1/2 e 3.9917 w2 0.27 w1 0.68 err 6.9e-01
+  3Delta_u deg 1/2 e 4.1132 w2 0.03 w1 0.94 err 5.6e-01
+  1Pi_g deg 1/2 e 4.1222 w2 0.15 w1 0.81 err 7.0e-01
+  3Sigma_g- deg 1/1 e 4.2592 w2 0.74 w1 0.20 err 2.5e-01
+  1Sigma_u+ deg 1/1 e 4.3347 w2 0.19 w1 0.77 err 7.5e-01
+  1Delta_g deg 1/2 e 4.6182 w2 0.65 w1 0.28 err 6.9e-01
+  3Sigma_u+ deg 1/1 e 4.6497 w2 0.14 w1 0.82 err 4.0e-01
+  5Pi_g deg 1/2 e 4.9272 w2 0.93 w1 0.00 err 5.0e-01
+  1Delta_u deg 1/2 e 4.9638 w2 0.24 w1 0.71 err 6.6e-01
+  3Delta_u deg 1/2 e 4.9818 w2 0.85 w1 0.07 err 5.6e-01
+  1Delta_g deg 1/2 e 5.2007 w2 0.74 w1 0.18 err 6.1e-01
+  3Delta_u deg 1/2 e 5.3884 w2 0.90 w1 0.01 err 5.7e-01
+  5Pi_u deg 1/2 e 5.5300 w2 0.88 w1 0.00 err 6.2e-01
+  1Delta_u deg 1/2 e 5.5645 w2 0.23 w1 0.73 err 6.5e-01
+symmetrize=True rms 0.232 12s
+  1Sigma_g+ deg 1/1 e 0.0000 w2 0.08 w1 0.00 err 8.0e-12
+  3Pi_u deg 2/2 e 2.2830 w2 0.09 w1 0.88 err 1.5e-12
+  3Pi_g deg 2/2 e 3.0157 w2 0.13 w1 0.84 err 6.0e-12
+  5Sigma_u+ deg 1/1 e 3.0545 w2 0.98 w1 0.00 err 4.0e-12
+  1Pi_u deg 2/2 e 3.1732 w2 0.13 w1 0.83 err 1.7e-12
+  3Sigma_u- deg 1/1 e 3.2761 w2 0.00 w1 0.96 err 8.0e-12
+  3Delta_u deg 2/2 e 4.0423 w2 0.00 w1 0.98 err 2.1e-12
+  1Pi_g deg 2/2 e 4.1211 w2 0.22 w1 0.74 err 5.5e-12
+  3Sigma_g- deg 1/1 e 4.1637 w2 0.95 w1 0.00 err 2.1e-12
+  1Sigma_u+ deg 1/1 e 4.2346 w2 0.00 w1 0.99 err 8.0e-12
+  3Sigma_u+ deg 1/1 e 4.3820 w2 0.03 w1 0.93 err 7.9e-12
+  1Delta_g deg 2/2 e 4.8815 w2 0.92 w1 0.00 err 1.8e-12
+  1Delta_u deg 2/2 e 5.1207 w2 0.02 w1 0.95 err 2.0e-12
+  3Delta_u deg 2/2 e 5.1817 w2 0.92 w1 0.00 err 1.0e-12
+  5Pi_g deg 2/2 e 5.2536 w2 0.92 w1 0.00 err 1.3e-12

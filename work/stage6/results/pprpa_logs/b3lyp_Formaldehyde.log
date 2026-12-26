@@ -1,0 +1,28 @@
+== Formaldehyde b3lyp davidson
+  ppRPA Formaldehyde b3lyp s (davidson) roots 40 groups 40 0.3s
+    1A1 deg 1/1 omega 18.811 exc 0.000 d_raw 0.005 d_frac 0.00
+    1A2 deg 1/1 omega 22.676 exc 3.865 d_raw 0.016 d_frac 0.02
+    1B2 deg 1/1 omega 26.846 exc 8.036 d_raw 0.005 d_frac 0.01
+    1B2 deg 1/1 omega 28.192 exc 9.382 d_raw 0.003 d_frac 0.00
+    1A1 deg 1/1 omega 28.431 exc 9.620 d_raw 0.008 d_frac 0.01
+    1A2 deg 1/1 omega 29.094 exc 10.284 d_raw 0.006 d_frac 0.01
+    1A1 deg 1/1 omega 29.544 exc 10.734 d_raw 0.998 d_frac 0.99
+    1B2 deg 1/1 omega 30.292 exc 11.481 d_raw 0.009 d_frac 0.01
+    1B2 deg 1/1 omega 32.245 exc 13.434 d_raw 0.004 d_frac 0.00
+    1B1 deg 1/1 omega 32.862 exc 14.052 d_raw 1.000 d_frac 1.00
+    1A2 deg 1/1 omega 33.108 exc 14.297 d_raw 0.024 d_frac 0.02
+    1A1 deg 1/1 omega 33.206 exc 14.396 d_raw 0.024 d_frac 0.02
+  ppRPA Formaldehyde b3lyp t (davidson) roots 40 groups 40 0.3s
+    3A2 deg 1/1 omega 22.167 exc 3.356 d_raw 0.012 d_frac 0.01
+    3B2 deg 1/1 omega 26.331 exc 7.520 d_raw 0.004 d_frac 0.00
+    3A1 deg 1/1 omega 27.753 exc 8.943 d_raw 0.003 d_frac 0.00
+    3B2 deg 1/1 omega 27.983 exc 9.172 d_raw 0.003 d_frac 0.00
+    3A2 deg 1/1 omega 29.081 exc 10.270 d_raw 0.003 d_frac 0.00
+    3B2 deg 1/1 omega 29.355 exc 10.544 d_raw 0.002 d_frac 0.00
+    3A1 deg 1/1 omega 30.838 exc 12.027 d_raw 0.003 d_frac 0.00
+    3B2 deg 1/1 omega 32.152 exc 13.341 d_raw 0.004 d_frac 0.00
+    3B1 deg 1/1 omega 32.528 exc 13.717 d_raw 1.000 d_frac 1.00
+    3A2 deg 1/1 omega 33.060 exc 14.249 d_raw 0.024 d_frac 0.02
+    3A1 deg 1/1 omega 33.203 exc 14.392 d_raw 0.004 d_frac 0.00
+    3B1 deg 1/1 omega 33.389 exc 14.579 d_raw 1.000 d_frac 1.00
+== Formaldehyde done 23.6

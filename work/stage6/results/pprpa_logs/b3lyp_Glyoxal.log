@@ -1,0 +1,28 @@
+== Glyoxal b3lyp davidson
+  ppRPA Glyoxal b3lyp s (davidson) roots 40 groups 39 0.8s
+    1Ag deg 1/1 omega 12.056 exc 0.000 d_raw 0.003 d_frac 0.00
+    1Au deg 1/1 omega 15.131 exc 3.076 d_raw 0.014 d_frac 0.01
+    1Ag deg 1/1 omega 17.960 exc 5.904 d_raw 1.004 d_frac 1.00
+    1Bg deg 1/1 omega 18.612 exc 6.556 d_raw 0.029 d_frac 0.03
+    1Bu deg 1/1 omega 21.078 exc 9.023 d_raw 0.006 d_frac 0.01
+    1Ag deg 1/1 omega 21.096 exc 9.040 d_raw 0.004 d_frac 0.00
+    1Bu deg 1/1 omega 21.732 exc 9.676 d_raw 0.005 d_frac 0.00
+    1Au deg 1/1 omega 22.267 exc 10.211 d_raw 0.003 d_frac 0.00
+    1Ag deg 1/1 omega 22.607 exc 10.552 d_raw 0.008 d_frac 0.01
+    1Bg deg 2/1 omega 23.666 exc 11.611 d_raw 0.005 d_frac 0.01
+    1Bg deg 1/1 omega 23.826 exc 11.770 d_raw 0.997 d_frac 1.00
+    1Au deg 1/1 omega 24.063 exc 12.008 d_raw 0.998 d_frac 1.00
+  ppRPA Glyoxal b3lyp t (davidson) roots 40 groups 40 0.9s
+    3Au deg 1/1 omega 14.743 exc 2.687 d_raw 0.012 d_frac 0.01
+    3Bg deg 1/1 omega 18.450 exc 6.395 d_raw 0.019 d_frac 0.02
+    3Bu deg 1/1 omega 19.805 exc 7.750 d_raw 0.997 d_frac 1.00
+    3Bu deg 1/1 omega 20.629 exc 8.574 d_raw 0.008 d_frac 0.01
+    3Ag deg 1/1 omega 20.951 exc 8.896 d_raw 0.003 d_frac 0.00
+    3Bu deg 1/1 omega 21.556 exc 9.500 d_raw 0.004 d_frac 0.00
+    3Ag deg 1/1 omega 22.222 exc 10.166 d_raw 0.003 d_frac 0.00
+    3Au deg 1/1 omega 22.241 exc 10.185 d_raw 0.003 d_frac 0.00
+    3Ag deg 1/1 omega 23.340 exc 11.284 d_raw 0.003 d_frac 0.00
+    3Bg deg 1/1 omega 23.658 exc 11.603 d_raw 0.009 d_frac 0.01
+    3Bg deg 1/1 omega 23.740 exc 11.684 d_raw 0.993 d_frac 0.99
+    3Bu deg 1/1 omega 23.909 exc 11.854 d_raw 0.005 d_frac 0.01
+== Glyoxal done 86.7

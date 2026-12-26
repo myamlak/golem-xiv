@@ -1,0 +1,28 @@
+== Cyclopentadiene b3lyp davidson
+  ppRPA Cyclopentadiene b3lyp s (davidson) roots 40 groups 39 1.8s
+    1A1 deg 1/1 omega 11.533 exc 0.000 d_raw 0.031 d_frac 0.03
+    1B2 deg 1/1 omega 17.183 exc 5.650 d_raw 0.036 d_frac 0.04
+    1A2 deg 1/1 omega 17.626 exc 6.093 d_raw 0.018 d_frac 0.02
+    1A1 deg 1/1 omega 18.109 exc 6.576 d_raw 0.454 d_frac 0.45
+    1B1 deg 1/1 omega 18.285 exc 6.752 d_raw 0.032 d_frac 0.03
+    1A2 deg 1/1 omega 18.335 exc 6.802 d_raw 0.012 d_frac 0.01
+    1A2 deg 1/1 omega 18.833 exc 7.300 d_raw 0.026 d_frac 0.03
+    1B2 deg 1/1 omega 18.871 exc 7.338 d_raw 0.010 d_frac 0.01
+    1B1 deg 1/1 omega 18.898 exc 7.365 d_raw 0.015 d_frac 0.01
+    1A2 deg 1/1 omega 19.213 exc 7.680 d_raw 0.013 d_frac 0.01
+    1B2 deg 1/1 omega 19.961 exc 8.428 d_raw 0.010 d_frac 0.01
+    1A1 deg 1/1 omega 20.221 exc 8.687 d_raw 0.137 d_frac 0.14
+  ppRPA Cyclopentadiene b3lyp t (davidson) roots 40 groups 40 1.7s
+    3B2 deg 1/1 omega 14.254 exc 2.721 d_raw 0.015 d_frac 0.02
+    3A1 deg 1/1 omega 17.049 exc 5.515 d_raw 0.005 d_frac 0.00
+    3A2 deg 1/1 omega 17.580 exc 6.047 d_raw 0.016 d_frac 0.02
+    3B1 deg 1/1 omega 18.249 exc 6.716 d_raw 0.028 d_frac 0.03
+    3A2 deg 1/1 omega 18.312 exc 6.779 d_raw 0.011 d_frac 0.01
+    3A2 deg 1/1 omega 18.736 exc 7.203 d_raw 0.021 d_frac 0.02
+    3B2 deg 1/1 omega 18.789 exc 7.255 d_raw 0.011 d_frac 0.01
+    3B1 deg 1/1 omega 18.853 exc 7.319 d_raw 0.013 d_frac 0.01
+    3A2 deg 1/1 omega 19.037 exc 7.504 d_raw 0.010 d_frac 0.01
+    3B2 deg 1/1 omega 19.883 exc 8.349 d_raw 0.008 d_frac 0.01
+    3A1 deg 1/1 omega 20.097 exc 8.564 d_raw 0.015 d_frac 0.01
+    3B1 deg 1/1 omega 20.401 exc 8.867 d_raw 0.028 d_frac 0.03
+== Cyclopentadiene done 247.2

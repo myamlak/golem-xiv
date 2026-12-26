@@ -1,0 +1,28 @@
+== Ethylene b3lyp davidson
+  ppRPA Ethylene b3lyp s (davidson) roots 40 groups 40 0.4s
+    1Ag deg 1/1 omega 14.451 exc 0.000 d_raw 0.053 d_frac 0.05
+    1B1u deg 1/1 omega 22.503 exc 8.052 d_raw 0.025 d_frac 0.02
+    1B2g deg 1/1 omega 23.063 exc 8.611 d_raw 0.032 d_frac 0.03
+    1B3g deg 1/1 omega 23.082 exc 8.631 d_raw 0.015 d_frac 0.02
+    1B3u deg 1/1 omega 23.187 exc 8.736 d_raw 0.017 d_frac 0.02
+    1Ag deg 1/1 omega 24.552 exc 10.101 d_raw 0.049 d_frac 0.05
+    1B1u deg 1/1 omega 24.651 exc 10.200 d_raw 0.012 d_frac 0.01
+    1Au deg 1/1 omega 24.791 exc 10.340 d_raw 0.031 d_frac 0.03
+    1B1u deg 1/1 omega 26.102 exc 11.651 d_raw 0.049 d_frac 0.05
+    1B2g deg 1/1 omega 26.233 exc 11.782 d_raw 0.076 d_frac 0.08
+    1B3g deg 1/1 omega 26.276 exc 11.825 d_raw 0.016 d_frac 0.02
+    1B3u deg 1/1 omega 26.623 exc 12.172 d_raw 0.091 d_frac 0.09
+  ppRPA Ethylene b3lyp t (davidson) roots 40 groups 40 0.3s
+    3B3u deg 1/1 omega 18.109 exc 3.658 d_raw 0.006 d_frac 0.01
+    3B1u deg 1/1 omega 22.368 exc 7.917 d_raw 0.018 d_frac 0.02
+    3B2g deg 1/1 omega 22.957 exc 8.506 d_raw 0.025 d_frac 0.02
+    3B3g deg 1/1 omega 22.991 exc 8.540 d_raw 0.014 d_frac 0.01
+    3Ag deg 1/1 omega 24.078 exc 9.627 d_raw 0.005 d_frac 0.01
+    3B1u deg 1/1 omega 24.543 exc 10.092 d_raw 0.013 d_frac 0.01
+    3Au deg 1/1 omega 24.768 exc 10.317 d_raw 0.027 d_frac 0.03
+    3B1u deg 1/1 omega 25.435 exc 10.984 d_raw 0.028 d_frac 0.03
+    3B3u deg 1/1 omega 25.761 exc 11.310 d_raw 0.006 d_frac 0.01
+    3B3g deg 1/1 omega 26.089 exc 11.638 d_raw 0.012 d_frac 0.01
+    3B2g deg 1/1 omega 26.216 exc 11.765 d_raw 0.062 d_frac 0.06
+    3B2g deg 1/1 omega 27.986 exc 13.535 d_raw 0.024 d_frac 0.02
+== Ethylene done 22.3

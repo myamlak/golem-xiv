@@ -1,0 +1,28 @@
+== Acrolein b3lyp davidson
+  ppRPA Acrolein b3lyp s (davidson) roots 40 groups 40 0.5s
+    1A' deg 1/1 omega 10.615 exc 0.000 d_raw 0.003 d_frac 0.00
+    1A'' deg 1/1 omega 13.585 exc 2.970 d_raw 0.006 d_frac 0.01
+    1A'' deg 1/1 omega 17.397 exc 6.782 d_raw 0.015 d_frac 0.02
+    1A' deg 1/1 omega 17.790 exc 7.175 d_raw 0.003 d_frac 0.00
+    1A' deg 1/1 omega 18.345 exc 7.730 d_raw 0.004 d_frac 0.00
+    1A' deg 1/1 omega 19.016 exc 8.401 d_raw 0.004 d_frac 0.00
+    1A'' deg 1/1 omega 19.543 exc 8.928 d_raw 0.003 d_frac 0.00
+    1A' deg 1/1 omega 19.628 exc 9.013 d_raw 0.923 d_frac 0.92
+    1A' deg 1/1 omega 19.752 exc 9.137 d_raw 0.055 d_frac 0.06
+    1A' deg 1/1 omega 19.790 exc 9.175 d_raw 0.033 d_frac 0.03
+    1A' deg 1/1 omega 20.348 exc 9.734 d_raw 0.003 d_frac 0.00
+    1A'' deg 1/1 omega 20.886 exc 10.271 d_raw 0.003 d_frac 0.00
+  ppRPA Acrolein b3lyp t (davidson) roots 40 groups 40 0.6s
+    3A'' deg 1/1 omega 13.343 exc 2.728 d_raw 0.006 d_frac 0.01
+    3A'' deg 1/1 omega 17.182 exc 6.567 d_raw 0.011 d_frac 0.01
+    3A' deg 1/1 omega 17.598 exc 6.984 d_raw 0.003 d_frac 0.00
+    3A' deg 1/1 omega 18.036 exc 7.421 d_raw 0.004 d_frac 0.00
+    3A' deg 1/1 omega 18.857 exc 8.242 d_raw 0.003 d_frac 0.00
+    3A' deg 1/1 omega 19.431 exc 8.817 d_raw 0.004 d_frac 0.00
+    3A' deg 1/1 omega 19.492 exc 8.877 d_raw 0.002 d_frac 0.00
+    3A'' deg 1/1 omega 19.525 exc 8.911 d_raw 0.002 d_frac 0.00
+    3A' deg 1/1 omega 20.238 exc 9.623 d_raw 0.002 d_frac 0.00
+    3A' deg 1/1 omega 20.784 exc 10.169 d_raw 0.008 d_frac 0.01
+    3A'' deg 1/1 omega 20.871 exc 10.256 d_raw 0.002 d_frac 0.00
+    3A' deg 1/1 omega 21.141 exc 10.526 d_raw 0.994 d_frac 0.99
+== Acrolein done 194.3

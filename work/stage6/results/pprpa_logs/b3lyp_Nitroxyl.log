@@ -1,0 +1,28 @@
+== Nitroxyl b3lyp davidson
+  ppRPA Nitroxyl b3lyp s (davidson) roots 40 groups 40 0.1s
+    1A' deg 1/1 omega 21.767 exc 0.000 d_raw 0.010 d_frac 0.01
+    1A'' deg 1/1 omega 23.703 exc 1.936 d_raw 0.029 d_frac 0.03
+    1A' deg 1/1 omega 26.564 exc 4.798 d_raw 1.003 d_frac 0.99
+    1A' deg 1/1 omega 29.512 exc 7.745 d_raw 0.007 d_frac 0.01
+    1A'' deg 1/1 omega 31.461 exc 9.694 d_raw 0.984 d_frac 0.98
+    1A' deg 1/1 omega 31.671 exc 9.904 d_raw 0.005 d_frac 0.01
+    1A'' deg 1/1 omega 32.468 exc 10.701 d_raw 0.043 d_frac 0.04
+    1A' deg 1/1 omega 32.693 exc 10.926 d_raw 0.010 d_frac 0.01
+    1A'' deg 1/1 omega 33.708 exc 11.941 d_raw 0.995 d_frac 0.99
+    1A' deg 1/1 omega 34.446 exc 12.679 d_raw 0.006 d_frac 0.01
+    1A'' deg 1/1 omega 34.563 exc 12.796 d_raw 0.955 d_frac 0.95
+    1A' deg 1/1 omega 35.016 exc 13.249 d_raw 0.393 d_frac 0.39
+  ppRPA Nitroxyl b3lyp t (davidson) roots 40 groups 40 0.1s
+    3A'' deg 1/1 omega 22.692 exc 0.925 d_raw 0.024 d_frac 0.02
+    3A' deg 1/1 omega 28.550 exc 6.783 d_raw 0.005 d_frac 0.00
+    3A'' deg 1/1 omega 31.140 exc 9.373 d_raw 0.970 d_frac 0.97
+    3A' deg 1/1 omega 31.366 exc 9.599 d_raw 0.004 d_frac 0.00
+    3A' deg 1/1 omega 32.078 exc 10.311 d_raw 0.005 d_frac 0.01
+    3A'' deg 1/1 omega 32.505 exc 10.738 d_raw 0.023 d_frac 0.02
+    3A'' deg 1/1 omega 33.399 exc 11.632 d_raw 0.997 d_frac 1.00
+    3A' deg 1/1 omega 33.505 exc 11.738 d_raw 0.004 d_frac 0.00
+    3A'' deg 1/1 omega 34.389 exc 12.622 d_raw 0.994 d_frac 0.99
+    3A' deg 1/1 omega 34.537 exc 12.770 d_raw 0.921 d_frac 0.92
+    3A' deg 1/1 omega 34.736 exc 12.969 d_raw 0.079 d_frac 0.08
+    3A' deg 1/1 omega 35.527 exc 13.761 d_raw 0.004 d_frac 0.00
+== Nitroxyl done 15.3

@@ -55,62 +55,444 @@ def unpack(sol, k, iu, il, npq):
     return h, gg[ix][:, :, ix]
 
 
-def spectrum(ec, h, g, k, nel, nroots=10):
-    s = fci.direct_spin1.FCI()
-    s.conv_tol = 1e-10
-    H = fci.direct_spin1.pspace(h, g, k, (nel//2, nel-nel//2), np=100000)[1]
+def fci_states(ec, h, g, k, nel, nroots=10, detail=False):
+    """Spin-free FCI spectrum of the fitted operator.
+
+    Returns a list of dicts with energy e, multiplicity mult, the weights w of
+    determinants with 0, 1, 2 spin orbitals outside the reference string, and (if
+    detail) the CI coefficient matrix c and the string list st."""
+    na, nb = nel//2, nel - nel//2
+    H = fci.direct_spin1.pspace(h, g, k, (na, nb), np=100000)[1]
     e, U = np.linalg.eigh(H)
     out = []
-    dim = fci.cistring.num_strings(k, nel//2)
-    addr = fci.direct_spin1.pspace(h, g, k, (nel//2, nel-nel//2), np=100000)[0]
+    dima = fci.cistring.num_strings(k, na)
+    dimb = fci.cistring.num_strings(k, nb)
+    addr = fci.direct_spin1.pspace(h, g, k, (na, nb), np=100000)[0]
+    sta = fci.cistring.make_strings(range(k), na)
+    stb = fci.cistring.make_strings(range(k), nb)
+    refa = int(sta[0])
+    refb = int(stb[0])
+    nxa = np.array([bin(int(x) & ~refa).count('1') for x in sta])
+    nxb = np.array([bin(int(x) & ~refb).count('1') for x in stb])
+    R = nxa[:, None] + nxb[None, :]
     for i in range(min(nroots, len(e))):
-        c = np.zeros((dim, dim))
-        aa, bb = addr if isinstance(addr, tuple) else divmod(addr, dim)
+        c = np.zeros((dima, dimb))
+        aa, bb = addr if isinstance(addr, tuple) else divmod(addr, dima)
         c[aa, bb] = U[:, i]
-        ss = fci.spin_op.spin_square0(c, k, (nel//2, nel-nel//2))[0]
-        st = fci.cistring.make_strings(range(k), nel//2)
-        ref = int(st[0])
-        nx = np.array([bin(int(x) & ~ref).count('1') for x in st])
-        R = nx[:, None] + nx[None, :]
-        out.append(dict(e=ec+e[i], mult=int(round(np.sqrt(1+4*abs(ss)))),
-                        w=[float((c[R == j]**2).sum()) for j in range(3)]))
+        ss = fci.spin_op.spin_square0(c, k, (na, nb))[0]
+        row = dict(e=float(ec + e[i]), mult=int(round(np.sqrt(1 + 4*abs(ss)))),
+                   w=[float((c[R == j]**2).sum()) for j in range(3)])
+        if detail:
+            row.update(c=c, st=(sta, stb), Rmax=int(R.max()))
+        out.append(row)
     return out
 
 
-def auto_space(m, nst, no, thr=0.12, kmax=5):
-    """Active orbitals = state-averaged NTOs of the nst lowest triplet and nst lowest
-    singlet TDA states with participation > thr; inactive blocks semicanonicalised."""
-    Do = 0
-    Dv = 0
-    for sg in (False, True):
-        td = m.TDA()
-        td.singlet = sg
-        td.nstates = nst
-        td.kernel()
-        for x, _ in td.xy:
-            x = x/np.linalg.norm(x)
-            Do = Do + x@x.T/2/nst
-            Dv = Dv + x.T@x/2/nst
-    C = m.mo_coeff.copy()
-    F = np.diag(m.mo_energy)
-    eo, Uo = np.linalg.eigh(-Do)
-    ev, Uv = np.linalg.eigh(-Dv)
-    no_a = max(1, int((-eo > thr).sum()))
-    nv_a = max(1, int((-ev > thr).sum()))
+def spectrum(ec, h, g, k, nel, nroots=10):
+    return fci_states(ec, h, g, k, nel, nroots, detail=False)
 
-    def semi(U, na, f):
-        A, B = U[:, :na], U[:, na:]
-        out = []
-        for X in (A, B):
-            e, u = np.linalg.eigh(X.T@f@X)
-            out.append((e, X@u))
-        return out
-    a, i = semi(Uo, no_a, F[:no, :no])
-    b, v = semi(Uv, nv_a, F[no:, no:])
-    Co, Cv = C[:, :no], C[:, no:]
-    C = np.hstack([Co@i[1], Co@a[1], Cv@b[1], Cv@v[1]])
-    e = np.concatenate([i[0], a[0], b[0], v[0]])
-    return C, e, list(range(no-no_a, no+nv_a)), 2*no_a, no_a+nv_a
+
+def orbit_fit(ctx, ns, seed, sigma=3.0, delta=1e-3, ridge=1e-3, eps=None,
+              nstates=12, sym=None, symmetrize=True, detail=False, return_Ds=False,
+              workers=1):
+    """Orbit sampling and the ridge fit of the correction Delta H.
+
+    Rotates only the reference determinant, alpha and beta spins independently, with
+    kappa covariance sigma^2 M (M + delta)^-1.  The prior H0 is (h1, gJ) (bare active
+    Coulomb integrals in the core mean field); Delta H is fitted to the screened DFA
+    determinant energies minus the prior, with a ridge lambda on the mean-square
+    normalised design matrix (constant unpenalised).  If ``sym`` (list of k x k
+    matrices of the point group in the active orbitals) is given and symmetrize is
+    true, the fitted (h, g) is averaged over the group."""
+    k, nel, iu = ctx['k'], ctx['nel'], ctx['iu']
+    ni, xc, wt = ctx['ni'], ctx['xc'], ctx['wt']
+    pr, PP, rc = ctx['pr'], ctx['PP'], ctx['rc']
+    h1, gJ, gK = ctx['h1'], ctx['gJ'], ctx['gK']
+    x, u = np.linalg.eigh(ctx['M'])
+    xp = np.maximum(x, 0)
+    S = (u*(sigma*np.sqrt(xp/(xp + delta))))@u.T
+    Z = norm.ppf(np.clip(qmc.Sobol(2*len(pr), scramble=True, seed=seed).random(ns),
+                         1e-9, 1-1e-9))
+    n = nel//2
+    screen = ctx['screen']
+    Xc, Xs, D0 = ctx.get('Xc'), ctx.get('Xs'), ctx['D0']
+    try:
+        import fastxc
+        xc_fun = fastxc.xc_energy_density
+    except ImportError:
+        xc_fun = None
+
+    def one_sample(s):
+        z = Z[s]
+        Qa = rot_current(z[:len(pr)], k, pr, S, 1.0)[:, :n]
+        Qb = rot_current(z[len(pr):], k, pr, S, 1.0)[:, :n]
+        Da, Db = Qa@Qa.T, Qb@Qb.T
+        D = (Da, Db)
+        Dt = Da + Db
+        J = .5*np.einsum('pqrs,pq,rs', gJ, Dt, Dt)
+        hh = np.sum(h1*Dt)
+        r = np.array([rc + np.tensordot(d[iu], PP, 1) for d in D])
+        if xc_fun is not None:
+            try:
+                ex = xc_fun(xc, r)
+            except ValueError:
+                ex = ni.eval_xc_eff(xc, r, deriv=0, xctype='GGA')[0]*(r[0, 0]+r[1, 0])
+        else:
+            ex = ni.eval_xc_eff(xc, r, deriv=0, xctype='GGA')[0]*(r[0, 0]+r[1, 0])
+        e = hh + J - .5*sum(np.einsum('prqs,pq,rs', gK, d, d) for d in D) \
+            + float((ex*wt).sum())
+        if screen:
+            c = ((Da + Db)/2 - D0)[iu]
+            ss = ((Da - Db)/2)[iu]
+            e += -2*(c@Xc@c + ss@Xs@ss)
+        ps_ = hh + J - .5*sum(np.einsum('prqs,pq,rs', gJ, d, d) for d in D)
+        return Da, Db, e, ps_
+
+    if int(workers) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=int(workers)) as ex:
+            vals = list(ex.map(one_sample, range(ns)))
+    else:
+        vals = [one_sample(s) for s in range(ns)]
+    Ds = [(Da, Db) for Da, Db, e, ps_ in vals]
+    b = np.array([e for Da, Db, e, ps_ in vals], dtype=float)
+    p = np.array([ps_ for Da, Db, e, ps_ in vals], dtype=float)
+    A, iu2, il, npq = spinfree_design(k, Ds)
+    w = np.ones(ns) if eps is None else np.exp(-(b - b.min())/eps)
+    sw = np.sqrt(w)
+    nrm = np.sqrt(w.sum())
+    Aw = A*sw[:, None]/nrm
+    bw = (b - p)*sw/nrm
+    G = Aw.T@Aw
+    Rm = np.eye(len(G))*ridge
+    Rm[0, 0] = 0.0
+    sol = np.linalg.solve(G + Rm + 1e-14*np.eye(len(G)), Aw.T@bw)
+    rms = np.sqrt((w*(A@sol - b + p)**2).sum()/w.sum())
+    dh, dg = unpack(sol, k, iu2, il, npq)
+    h = h1 + dh
+    g = gJ + dg
+    if symmetrize and sym is not None:
+        h, g = symmetrize_operator(h, g, sym)
+    sp = fci_states(ctx['ecore'] + sol[0], h, g, k, nel, nstates, detail=detail)
+    out = dict(rms=float(rms*HA), sol=sol, h=h, g=g, spectrum=sp, nel=nel, k=k,
+               e_const=float(ctx['ecore'] + sol[0]), act=list(ctx['act']),
+               seed=seed, ns=ns, sigma=sigma, delta=delta, ridge=ridge)
+    if return_Ds:
+        out['Ds'] = Ds
+        out['b'] = b
+    return out
+
+
+def symmetrize_operator(h, g, sym):
+    """Average (h, g) over a list of orthogonal active-orbital group matrices."""
+    if sym is None or len(sym) <= 1:
+        return h, g
+    G = len(sym)
+    hs = np.zeros_like(h)
+    gs = np.zeros_like(g)
+    for U in sym:
+        hs += U.T@h@U
+        gs += np.einsum('ap,bq,cr,ds,abcd->pqrs', U, U, U, U, g, optimize=True)
+    return hs/G, gs/G
+
+
+def _root_clusters(energies, delta):
+    """Return contiguous root clusters [(start, end, gap_to_previous), ...]."""
+    e = np.asarray(energies, float)
+    out = []
+    start = 0
+    for i in range(1, len(e)):
+        if e[i] - e[i-1] > delta:
+            out.append(dict(start=start, end=i, min=float(e[start]),
+                            max=float(e[i-1]), gap=float(e[i] - e[i-1])))
+            start = i
+    if len(e):
+        out.append(dict(start=start, end=len(e), min=float(e[start]),
+                        max=float(e[-1]), gap=None))
+    return out
+
+
+def _closed_prefix(energies, nominal, delta):
+    """Number of roots to include when complete clusters intersecting nominal close."""
+    clusters = _root_clusters(energies, delta)
+    used = 0
+    for c in clusters:
+        if c['start'] < nominal:
+            used = max(used, c['end'])
+    if len(energies) and used == len(energies) and any(c['start'] < nominal for c in clusters):
+        # The boundary cluster touches the end of the requested list; caller must
+        # request more roots to prove closure.
+        return used, True, clusters
+    return used, False, clusters
+
+
+def _orthonormal_cluster(vectors, tol=1e-8):
+    """Orthonormal basis of the span of TDA transition vectors in one cluster.
+
+    The projector sum over a complete degenerate root subspace is invariant to
+    the arbitrary eigenvector basis returned by the iterative eigensolver; using
+    an SVD basis removes that basis dependence and exposes rank deficiency.
+    """
+    if not vectors:
+        return [], []
+    shape = np.asarray(vectors[0]).shape
+    M = np.array([np.asarray(x, float).reshape(-1) for x in vectors])
+    U, s, Vt = np.linalg.svd(M, full_matrices=False)
+    if len(s) == 0 or s[0] <= 0.0:
+        return [], []
+    keep = int((s > tol * s[0]).sum())
+    basis = [Vt[r].reshape(shape) for r in range(keep)]
+    return basis, s.tolist()
+
+
+def _select_weight_clusters(weights_desc, tau, delta_w):
+    """Threshold a descending weight spectrum with complete tie clusters.
+
+    Returns (n_include, clusters).  A whole cluster is included when its largest
+    eigenvalue is strictly above ``tau`` and excluded when its largest value is
+    at or below ``tau``; ties within ``delta_w`` are never split.
+    """
+    w = np.asarray(weights_desc, float)
+    clusters = []
+    i = 0
+    n_inc = 0
+    while i < len(w):
+        j = i + 1
+        while j < len(w) and (w[i] - w[j]) <= delta_w:
+            j += 1
+        maxw = float(w[i])
+        minw = float(w[j-1])
+        include = bool(maxw > tau)
+        clusters.append(dict(start=i, end=j, max=maxw, min=minw,
+                             spread=float(maxw - minw), include=include))
+        if include:
+            n_inc = j
+        i = j
+    return n_inc, clusters
+
+
+def rule_u(m, no, win=5.0, nlow=2, thr=0.12, nst=6, ddeg=0.02,
+           delta_w=1e-3, pool_thr=0.02, max_o=6, max_v=7,
+           kmax=None, kmax_action='accept', max_root_request=80,
+           sym_closure=False, tau_sym=1e-6, symmetry=None):
+    """Rule U active orbital selection with complete degeneracy closure.
+
+    Weight matrix = NTO average of the lowest ``nlow`` triplet and singlet TDA
+    roots (complete degenerate clusters) plus the projector on every orbital used
+    by a Kohn-Sham double excitation i^2 -> a^2 within ``win`` eV of the lowest
+    one (complete energy clusters at the window boundary).  The double scan uses
+    a pool of NTOs with weight above ``pool_thr`` (complete weight-tie clusters).
+    ``ddeg`` is the declared root-cluster tolerance delta_E (eV); ``delta_w`` is
+    the weight-eigenvalue tie tolerance.  TDA roots are requested with lookahead
+    and the request is enlarged until the boundary cluster of the nominal
+    ``nst`` window is proved complete.  ``kmax`` is a soft active-dimension cap:
+    the default accepts a larger closed space and records it; ``kmax_action=
+    'refuse'`` raises the named refusal ACTIVE_SPACE_EXCEEDS_KMAX_AFTER_DEGENERACY_CLOSURE.
+
+    If ``sym_closure`` is true, the selected active occupied and virtual
+    subspaces are closed under the point-group orbit (using ``symmetry`` ops or
+    the geometry's detected group) before semicanonicalisation.
+    Returns (C, moe, act, nel, k, info); the columns of C are ordered
+    [inactive occupied, active occupied, active virtual, inactive virtual],
+    each block semicanonical in the Fock matrix of the reference."""
+    from pyscf import scf as _scf
+    mol = m.mol
+    C0 = m.mo_coeff
+    nv = C0.shape[1] - no
+    Wo = np.zeros((no, no))
+    Wv = np.zeros((nv, nv))
+    Po = np.zeros((no, no))
+    Pv = np.zeros((nv, nv))
+    tda_info = []
+    for sg in (False, True):
+        requested = min(max_root_request, max(nst + 4, nlow + 2, 8))
+        while True:
+            td = m.TDA()
+            td.singlet = sg
+            td.nstates = int(requested)
+            td.positive_eig_threshold = -10.0
+            td.max_cycle = 300
+            td.kernel()
+            conv = [bool(c) for c in np.atleast_1d(td.converged)]
+            if len(conv) < requested or not all(conv[:requested]):
+                raise RuntimeError(f'TDA roots not converged (singlet={sg}): {conv}')
+            e_td = np.array(td.e)*HA
+            xy = list(td.xy)
+            order = np.argsort(e_td)
+            e_td = e_td[order]
+            xy = [xy[i] for i in order]
+            kpool, touch, clusters = _closed_prefix(e_td, nst, ddeg)
+            last, touch_low, _ = _closed_prefix(e_td, nlow, ddeg)
+            if not touch and not touch_low:
+                break
+            if requested >= max_root_request:
+                raise RuntimeError(
+                    'RULE_U_ROOT_LIST_DID_NOT_CLOSE_BOUNDARY_CLUSTER: '
+                    f'singlet={sg} requested={requested} nst={nst}')
+            requested = min(max_root_request, requested + max(4, requested // 2))
+        # Average projectors over complete orthonormal root subspaces.
+        # Pool (nst roots closed) and low-root set (nlow roots closed).
+        pool_vecs = []
+        low_vecs = []
+        pool_clusters = []
+        for c in clusters:
+            if c['start'] >= max(kpool, last):
+                continue
+            roots = [xy[q][0] for q in range(c['start'], c['end'])]
+            basis, svals = _orthonormal_cluster(roots)
+            if c['start'] < kpool:
+                pool_vecs.extend(basis)
+                pool_clusters.append(dict(roots=c['start'], end=c['end'],
+                                          rank=len(basis), svals=svals[:8]))
+            if c['start'] < last:
+                low_vecs.extend(basis)
+        n_pool = max(1, len(pool_vecs))
+        n_low = max(1, len(low_vecs))
+        for x in pool_vecs:
+            Po += x@x.T/(2.0*n_pool)
+            Pv += x.T@x/(2.0*n_pool)
+        for x in low_vecs:
+            Wo += x@x.T/(2.0*n_low)
+            Wv += x.T@x/(2.0*n_low)
+        tda_info.append(dict(
+            singlet=sg, converged=conv, energies_eV=e_td.tolist(),
+            requested=int(requested), number_used=int(last), pool_roots=int(kpool),
+            pool_basis=int(n_pool), low_basis=int(n_low),
+            clusters=clusters, pool_clusters=pool_clusters,
+            delta_E=float(ddeg)))
+    a, u = np.linalg.eigh(-Po)
+    b, v = np.linalg.eigh(-Pv)
+    pool_w_o = -a.copy()
+    pool_w_v = -b.copy()
+    Oc = C0[:, :no]@u
+    Vc = C0[:, no:]@v
+    ks = dft.UKS(mol)
+    ks.xc = m.xc
+    ks.grids = m.grids
+    P0 = C0[:, :no]@C0[:, :no].T
+    hcore = m.get_hcore()
+    # Pool selection with weight-tie closure.
+    n_po, po_clusters = _select_weight_clusters(-a, pool_thr, delta_w)
+    n_pv, pv_clusters = _select_weight_clusters(-b, pool_thr, delta_w)
+    pool_o = list(range(n_po))
+    pool_v = list(range(n_pv))
+    # Keep the scan affordable while never splitting a tie cluster at the cap.
+    if len(pool_o) > max_o:
+        cap = max_o
+        while cap < len(pool_o) and abs((-a[cap-1]) - (-a[cap])) <= delta_w:
+            cap += 1
+        pool_o = pool_o[:cap]
+    if len(pool_v) > max_v:
+        cap = max_v
+        while cap < len(pool_v) and abs((-b[cap-1]) - (-b[cap])) <= delta_w:
+            cap += 1
+        pool_v = pool_v[:cap]
+    doubles = []
+    for i in pool_o:
+        for c in pool_v:
+            P = P0 - np.outer(Oc[:, i], Oc[:, i]) + np.outer(Vc[:, c], Vc[:, c])
+            D = np.array([P, P])
+            doubles.append((float(ks.energy_elec(D, hcore, ks.get_veff(mol, D))[0]*HA), i, c))
+    doubles.sort(key=lambda x: x[0])
+    sel = []
+    dclusters = []
+    if doubles:
+        e_min = doubles[0][0]
+        start = 0
+        for j in range(1, len(doubles) + 1):
+            if j == len(doubles) or doubles[j][0] - doubles[j-1][0] > ddeg:
+                cluster = doubles[start:j]
+                intersects = cluster[0][0] < e_min + win
+                dclusters.append(dict(start=start, end=j, min=cluster[0][0],
+                                      max=cluster[-1][0], intersects=intersects))
+                if intersects:
+                    sel.extend(cluster)
+                start = j
+    for i in {x[1] for x in sel}:
+        Wo += np.outer(u[:, i], u[:, i])
+    for c in {x[2] for x in sel}:
+        Wv += np.outer(v[:, c], v[:, c])
+    a, u = np.linalg.eigh(-Wo)
+    b, v = np.linalg.eigh(-Wv)
+    w_o = -a
+    w_v = -b
+    no_a, occ_wclusters = _select_weight_clusters(w_o, thr, delta_w)
+    nv_a, vir_wclusters = _select_weight_clusters(w_v, thr, delta_w)
+    if no_a < 1 or nv_a < 1:
+        raise RuntimeError(f'rule U gave an empty block: no_a={no_a} nv_a={nv_a}')
+    Uocc = u[:, :no_a]       # in canonical occupied MO basis
+    Uvir = v[:, :nv_a]       # in canonical virtual MO basis
+    symmetry_info = None
+    if sym_closure:
+        import symmetry as SYM
+        atoms_ang = [(s, tuple(np.asarray(c, float)*SYM.BOHR)) for s, c in mol._atom]
+        if symmetry is None:
+            kind, ops, center, frame = SYM.detect_ops(atoms_ang)
+        else:
+            kind, ops, center = symmetry['kind'], symmetry['ops'], symmetry.get('center')
+        Cfull = C0
+        res = SYM.close_active_subspaces(
+            mol, Cfull, no, Uocc, Uvir, ops, center, tau_sym=tau_sym,
+            max_dim=None)
+        Uocc = res['Uocc']
+        Uvir = res['Uvir']
+        no_a, nv_a = Uocc.shape[1], Uvir.shape[1]
+        symmetry_info = res['diagnostics']
+        symmetry_info['kind'] = kind
+        symmetry_info['nops'] = len(ops)
+    F = np.diag(m.mo_energy)
+
+    def semi(U, f):
+        e, q = np.linalg.eigh(U.T@f@U)
+        return e, U@q
+    # Complements within occupied and virtual canonical spaces.
+    def complement(U):
+        n = U.shape[0]
+        r = U.shape[1]
+        if r >= n:
+            return np.zeros((n, 0))
+        q, _ = np.linalg.qr(U, mode='complete')
+        return q[:, r:]
+    I = semi(complement(Uocc), F[:no, :no])
+    A = semi(Uocc, F[:no, :no])
+    B = semi(Uvir, F[no:, no:])
+    J = semi(complement(Uvir), F[no:, no:])
+    C = np.hstack([C0[:, :no]@I[1], C0[:, :no]@A[1], C0[:, no:]@B[1], C0[:, no:]@J[1]])
+    moe = np.concatenate([I[0], A[0], B[0], J[0]])
+    act = list(range(no-no_a, no+nv_a))
+    k = no_a + nv_a
+    kmax_exceeded = bool(kmax is not None and k > int(kmax))
+    if kmax_exceeded and str(kmax_action).lower() == 'refuse':
+        raise RuntimeError('ACTIVE_SPACE_EXCEEDS_KMAX_AFTER_DEGENERACY_CLOSURE')
+    info = dict(rule='U/2', no_a=no_a, nv_a=nv_a, nel=2*no_a, k=k,
+                occ_weights=[float(x) for x in w_o[:no_a+4]],
+                virt_weights=[float(x) for x in w_v[:nv_a+4]],
+                occ_weight_clusters=occ_wclusters,
+                virt_weight_clusters=vir_wclusters,
+                pool_weights_occ=[float(x) for x in pool_w_o[:max(no_a, 8)]],
+                pool_weights_virt=[float(x) for x in pool_w_v[:max(nv_a, 8)]],
+                occ_pool_clusters=po_clusters, virt_pool_clusters=pv_clusters,
+                pool_o=pool_o, pool_v=pool_v,
+                tda=tda_info,
+                tda_converged=all(all(t['converged'][:t['requested']]) for t in tda_info),
+                doubles=[dict(name=f'{i}->{c}', energy_eV=e) for e, i, c in doubles[:12]],
+                doubles_clusters=dclusters,
+                doubles_selected=[dict(name=f'{i}->{c}', energy_eV=e) for e, i, c in sel],
+                occ_energies=[float(x) for x in A[0]],
+                virt_energies=[float(x) for x in B[0]],
+                symmetry_closure=symmetry_info,
+                delta_E=float(ddeg), delta_w=float(delta_w),
+                tau_sym=float(tau_sym), thr=float(thr), pool_thr=float(pool_thr),
+                kmax=None if kmax is None else int(kmax),
+                kmax_exceeded=kmax_exceeded,
+                homo_energy=float(m.mo_energy[no-1]), moe=moe.tolist())
+    return C, moe, act, 2*no_a, k, info
+
+
+def auto_space(m, nst, no, **kw):
+    """Compatibility wrapper: rule U (the old nst=2 NTO rule is replaced)."""
+    C, e, act, nel, k, info = rule_u(m, no, **kw)
+    return C, e, act, nel, k
 
 
 def current_covariance(mol, ni, coords, weights, Ca, k):
@@ -142,19 +524,44 @@ def _patterns(k, n, seed=3):
     return c
 
 
-def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=SC):
+def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=SC,
+            active=None, space=None, full=False, active_idx=None, screen_store=False,
+            screen_method='dense', screen_auxbasis=None, screen_max_memory=1200,
+            screen_batch_size=4, screen_tol=1e-10, screen_precond='gap',
+            screen_check=True, screen_df=False):
+    """Build the active-space data.  ``nel='auto'`` selects rule U orbitals (``space``
+    overrides the rule U keywords); ``active`` supplies an explicit ordered MO basis
+    dict(C, moe, act, nel, k) in replacement of the automatic choice; ``full`` takes
+    the first k reference orbitals as the active space (nel = k electrons);
+    ``active_idx`` selects explicit canonical RKS orbitals (occupied active ones
+    first, then virtual active ones) with nel and k as given."""
     mol = gto.M(atom=at, basis=basis, verbose=0)
+    mol.max_memory = 200
     m = dft.RKS(mol)
     m.xc = xc
     m.grids.level = level
     m.conv_tol = 1e-10
+    m.conv_tol_grad = 1e-8
     m.kernel()
     ni = m._numint
     C = m.mo_coeff.copy()
     no = mol.nelectron//2
     moe = m.mo_energy.copy()
-    if nel == 'auto':
-        C, moe, act, nel, k = auto_space(m, k, no)
+    space_info = None
+    if full:
+        act = list(range(k))
+        nel = k
+    elif active_idx is not None:
+        act = list(map(int, active_idx))
+        k = len(act)
+    elif active is not None:
+        if active.get('mol') is None:
+            active['mol'] = mol
+        C, moe = active['C'], active['moe']
+        act, nel, k = active['act'], active['nel'], active['k']
+        space_info = active.get('info')
+    elif nel == 'auto':
+        C, moe, act, nel, k, space_info = rule_u(m, no, **(space or {}))
     else:
         act = None
     lab = mol.ao_labels(fmt=None)
@@ -201,8 +608,12 @@ def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=S
                Ca=Ca, k=k, nel=nel, D0=D0, ecore=ecore, h1=h1, gJ=gJ, gK=gK,
                coords=coords, wt=wt, ao=ao, phi=phi, PP=PP, rc=rc, iu=iu,
                e_tot=float(m.e_tot), converged=bool(m.converged),
-               screen=screen, mode=mode, scale=scale)
-    if screen:
+               screen=screen, mode=mode, scale=scale, space=space_info,
+               level=level, basis=basis)
+    if screen and len(occ)*len(vir) == 0:
+        ctx['screen'] = False
+        screen = False
+    if screen and screen_method == 'dense':
         nov = len(occ)*len(vir)
         eo, ev = moe[occ], moe[vir]
         Jov = blk(Co, Cv, Co, Cv).reshape(nov, nov)
@@ -263,7 +674,68 @@ def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=S
         Xc = uc.T@np.linalg.solve(Mc, uc)
         Xs = um.T@np.linalg.solve(Ms, um)
         ctx.update(Xc=Xc, Xs=Xs)
-    if mode == 'current':
+        if screen_store:
+            Fao = m.get_fock(dm=rdm)
+            Foo = Co.T@Fao@Co
+            Fvv = Cv.T@Fao@Cv
+            Cocc_all = C[:, :no]
+            Cvir_all = C[:, no:]
+            Fov_full = Cocc_all.T@Fao@Cvir_all
+            Fov_inact = Co.T@Fao@Cv
+            ctx['screen_dense'] = dict(
+                Mc=Mc, Ms=Ms, uc=uc, um=um, dg=dg, Jov=Jov, Kab=Kab, Kb=Kb,
+                ff00=ff00, ff01=ff01, us=us, uo=uo, us_xc=us_xc, uo_xc=uo_xc,
+                Jp=Jp, Kp=Kp, Fao=Fao, Foo=Foo, Fvv=Fvv,
+                Fov_full_norm=float(np.abs(Fov_full).max()),
+                Fov_inact_norm=float(np.abs(Fov_inact).max()),
+                Foo_offdiag=float(np.abs(Foo - np.diag(np.diag(Foo))).max()),
+                Fvv_offdiag=float(np.abs(Fvv - np.diag(np.diag(Fvv))).max()),
+                eo=eo, ev=ev)
+    elif screen and screen_method == 'iter':
+        import screen_iter as SI
+        t_sc = __import__('time').time()
+        ctx['screen'] = True
+        rc = SI.make_response(ctx, use_df=screen_df, auxbasis=screen_auxbasis,
+                              max_memory=screen_max_memory,
+                              batch_size=screen_batch_size)
+        p = rc['p']
+        meta = dict(method='iter', use_df=bool(screen_df),
+                    precond=screen_precond, tol=float(screen_tol),
+                    max_memory=float(screen_max_memory),
+                    batch_size=int(screen_batch_size),
+                    nov=int(p['nov']),
+                    Fov_full_norm=p['Fov_full_norm'],
+                    Fov_inact_norm=p['Fov_inact_norm'],
+                    Foo_offdiag=p['Foo_offdiag'], Fvv_offdiag=p['Fvv_offdiag'])
+        if rc.get('df_meta') is not None:
+            meta['df_meta'] = rc['df_meta']
+        if screen_check:
+            cc = SI.check_operator(rc, 'c', nsteps=min(12, p['nov']))
+            cs = SI.check_operator(rc, 's', nsteps=min(12, p['nov']))
+            meta['check_c'] = cc
+            meta['check_s'] = cs
+            if not cc['positive'] or not cs['positive']:
+                raise RuntimeError('SCREENING_HESSIAN_NOT_POSITIVE_DEFINITE: '
+                                   f"Mc min {cc['min_eig_ritz']:.3e}, "
+                                   f"Ms min {cs['min_eig_ritz']:.3e}")
+        pairs, uc, um = SI.pair_sources(rc, batch_size=screen_batch_size)
+        sol = SI.solve_sources(rc, uc, um, tol=screen_tol,
+                               precond=screen_precond, progress=False)
+        ctx.update(Xc=sol['Xc'], Xs=sol['Xs'])
+        meta.update(
+            solve_seconds=float(sol['seconds']),
+            total_seconds=float(__import__('time').time() - t_sc),
+            max_iter_c=int(sol['max_iter_c']), max_iter_s=int(sol['max_iter_s']),
+            max_res_c=float(sol['max_res_c']), max_res_s=float(sol['max_res_s']),
+            all_converged_c=bool(sol['all_converged_c']),
+            all_converged_s=bool(sol['all_converged_s']),
+            source_norm_c=float(np.linalg.norm(uc)),
+            source_norm_m=float(np.linalg.norm(um)))
+        if not (sol['all_converged_c'] and sol['all_converged_s']):
+            raise RuntimeError('SCREENING_PCG_NOT_CONVERGED: '
+                               f"res c {sol['max_res_c']:.2e}, s {sol['max_res_s']:.2e}")
+        ctx['screen_meta'] = meta
+    if mode in ('current', 'orbit'):
         pr, S, M = current_covariance(mol, ni, coords, wt, Ca, k)
         ctx.update(pr=pr, S=S, M=M, rot=dict(M_eigs=np.linalg.eigvalsh(M).tolist(),
                                               kappa_std=(scale*np.sqrt(np.maximum(np.linalg.eigvalsh(M), 0))).tolist()))
