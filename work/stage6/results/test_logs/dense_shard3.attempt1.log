@@ -1,0 +1,20 @@
+== Cyclopentadienone lc_blyp N=4096
+  Cyclopentadienone lc_blyp seed 1 rms 0.071 166.4s
+  Cyclopentadienone lc_blyp seed 2 rms 0.069 674.0s
+== Cyclopentadienone done 3493.0s active 6e 4o irr ['B1', 'B2', 'A2', 'B1'] closure 1.8e-13
+   1A1          partial  e    7.243 ref    6.850 err +0.393 sd 0.001 w2 0.23 W 0.52
+   1B1          genuine  e    5.088 ref    5.103 err -0.015 sd 0.003 w2 1.00 W 0.00
+   1A1          genuine  e    7.653 ref    5.826 err +1.827 sd 0.004 w2 0.80 W 0.39
+   3B1          genuine  e    4.874 ref    4.910 err -0.036 sd 0.001 w2 1.00 W 0.00
+== Cyclobutadiene lc_blyp N=4096
+  Cyclobutadiene lc_blyp seed 1 rms 0.041 97.2s
+  Cyclobutadiene lc_blyp seed 2 rms 0.042 436.1s
+== Cyclobutadiene done 1132.6s active 2e 4o irr ['B2g', 'B1g', 'B1u', 'Au'] closure 2.1e-12
+   1Ag          genuine  e    4.266 ref    4.073 err +0.193 sd 0.008 w2 0.98 W 1.00
+== Acrolein lc_blyp N=4096
+  Acrolein lc_blyp seed 1 rms 0.090 116.1s
+  Acrolein lc_blyp seed 2 rms 0.090 86.1s
+== Acrolein done 911.3s active 4e 3o irr ["A''", "A'", "A''"] closure 3.9e-14
+   1A'          partial  e    7.004 ref    8.034 err -1.030 sd 0.000 w2 0.02 W 0.00
+== Tetrazine lc_blyp N=4096
+malloc(160141376) failed in CVHFallocate_JKArray

@@ -1,10 +1,13 @@
 """Aggregate Stage 6 design/test benchmark results into tables, JSONL and metrics."""
 import argparse
+import collections
 import glob
+import hashlib
 import json
 import os
 
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 
 import bench as B
 
@@ -35,6 +38,142 @@ def load_results(outdir):
                                   code=d.get('code'), seconds=d.get('seconds'))
             recs.append(rr)
     return recs
+
+
+def load_class_h_frozen(path):
+    """Load frozen class-H rows keyed by target id."""
+    if not path or not os.path.exists(path):
+        return {}
+    d = json.load(open(path))
+    rows = d.get('rows', d) if isinstance(d, dict) else d
+    values = rows.values() if isinstance(rows, dict) else rows
+    out = {}
+    for r in values:
+        if r.get('target_id') is not None:
+            out[int(r['target_id'])] = r
+    return out
+
+
+def _state_fields(target_id):
+    """Return the reference fields of one target id."""
+    ref = next(s for s in B.STATES if int(s['id']) == int(target_id))
+    return ref
+
+
+def _attach_state(r, target_id):
+    """Point a benchmark record at a target row."""
+    ref = _state_fields(target_id)
+    r['target_id'] = int(target_id)
+    r['molecule'] = ref['molecule']
+    r['state'] = ref['state']
+    r['class'] = ref['cls']
+    r['percent_T1'] = ref['percent_T1']
+    r['set'] = ref['set']
+    old = dict(r.get('reference') or {})
+    old.update(tbe_eV=float(ref['tbe']), basis='6-31+G*',
+               safe=B.SAFE.get((ref['molecule'], ref['state'])),
+               tbe_avtz_eV=float(ref['tbe_avtz']))
+    r['reference'] = old
+
+
+def apply_class_h_frozen(records, frozen):
+    """Attach test records to the pre-run frozen class-H rows.
+
+    The freeze matched each reference row to a bare CASCI state before the
+    DFA fit.  The test run matched fitted multiplets to reference rows by
+    fitted excitation energy, which can invert two same-symmetry rows (Borole
+    1A1, cyclopentadienone 1A1).  Rebuild the assignment inside each
+    (molecule, multiplicity, irrep) group from the bare-state W carried on
+    every fitted multiplet, then override class-H labels and W from the
+    frozen rows.
+    """
+    info = dict(rows=len(frozen), joined=0, matched=0, changed_class_H=0,
+                max_abs_W_diff=0.0, missing=[], W_mismatch=[],
+                status_mismatch=[], remapped=[], remap_groups=0,
+                remap_incomplete=[], unjoined_frozen=[])
+    frozen_groups = collections.defaultdict(list)
+    for tid, f in frozen.items():
+        if f.get('status') == 'matched' and f.get('W') is not None:
+            key = (f['molecule'], int(f['mult']),
+                   B.reference_irrep(f['molecule'], f['irrep']))
+            frozen_groups[key].append((int(tid), float(f['W'])))
+    record_groups = collections.defaultdict(list)
+    for r in records:
+        if r.get('set') != 'test':
+            continue
+        res = r.get('result') or {}
+        if res.get('status') != 'matched' or r.get('W') is None:
+            continue
+        irrep = res.get('irrep')
+        if irrep is None:
+            irrep = next(s for s in B.STATES
+                         if int(s['id']) == int(r['target_id']))['irrep']
+        key = (r['molecule'], int(res.get('multiplicity')),
+               B.reference_irrep(r['molecule'], irrep))
+        record_groups[key].append(r)
+    for key, fr in frozen_groups.items():
+        rg = record_groups.get(key, [])
+        if not rg:
+            continue
+        if len(rg) > len(fr):
+            info['remap_incomplete'].append(
+                dict(molecule=key[0], mult=key[1], irrep=key[2],
+                     frozen=len(fr), records=len(rg)))
+            continue
+        if len(fr) > 1 and len(rg) > 1:
+            info['remap_groups'] += 1
+        cost = np.zeros((len(fr), len(rg)))
+        for i, (_, wf) in enumerate(fr):
+            for j, r in enumerate(rg):
+                cost[i, j] = abs(wf - float(r['W']))
+        ri, ci = linear_sum_assignment(cost)
+        for i, j in zip(ri, ci):
+            tid, wf = fr[i]
+            r = rg[j]
+            old_tid = int(r['target_id'])
+            if old_tid != tid:
+                info['remapped'].append(dict(
+                    molecule=key[0], old_target_id=old_tid, new_target_id=tid,
+                    benchmark_W=float(r['W']), frozen_W=wf,
+                    old_state=r.get('state'),
+                    new_state=_state_fields(tid)['state']))
+                _attach_state(r, tid)
+            r['_frozen_W_diff'] = abs(float(r['W']) - wf)
+    seen_targets = set()
+    for r in records:
+        if r.get('set') != 'test':
+            continue
+        tid = r.get('target_id')
+        if tid is None or int(tid) not in frozen:
+            info['missing'].append(None if tid is None else int(tid))
+            continue
+        seen_targets.add(int(tid))
+        f = frozen[int(tid)]
+        info['joined'] += 1
+        rec_status = (r.get('result') or {}).get('status')
+        if f.get('status') != rec_status:
+            info['status_mismatch'].append(
+                dict(target_id=int(tid), benchmark=rec_status,
+                     frozen=f.get('status')))
+        if f.get('status') == 'matched' and rec_status == 'matched':
+            info['matched'] += 1
+            wr = r.pop('_frozen_W_diff', None)
+            if wr is None:
+                raw = r.get('W', r.get('W_below_homo'))
+                wr = None if raw is None or f.get('W') is None else abs(float(raw) - float(f['W']))
+            if wr is not None:
+                info['max_abs_W_diff'] = max(info['max_abs_W_diff'], wr)
+                if wr > 1e-6:
+                    info['W_mismatch'].append(
+                        dict(target_id=int(tid), frozen=float(f['W']),
+                             abs_diff=wr))
+        if r.get('class_H') != f.get('class_H'):
+            info['changed_class_H'] += 1
+        r['class_H'] = f.get('class_H')
+        r['W'] = f.get('W')
+        r['W_below_homo'] = f.get('W')
+    info['unjoined_frozen'] = sorted(set(frozen) - seen_targets)
+    return info
 
 
 def load_pprpa(path):
@@ -229,7 +368,20 @@ def main():
     ppr_pbe_extra = {k: v for k, v in ppr.items() if k[0] == 'pbe'}
     functionals = sorted({str(r.get('functional', '')).lower() for r in recs})
     print('records', len(recs), 'functionals', functionals)
+    frozen_info = None
+    if args.class_h_frozen:
+        frozen = load_class_h_frozen(args.class_h_frozen)
+        frozen_info = apply_class_h_frozen(recs, frozen)
+        frozen_info['path'] = args.class_h_frozen
+        frozen_info['sha256'] = hashlib.sha256(
+            open(args.class_h_frozen, 'rb').read()).hexdigest()
+        print('class-H frozen', {k: v for k, v in frozen_info.items()
+                                 if k not in ('W_mismatch', 'status_mismatch')})
+        if frozen_info['W_mismatch'] or frozen_info['status_mismatch']:
+            print('class-H frozen mismatches', frozen_info['W_mismatch'],
+                  frozen_info['status_mismatch'])
     summary = dict(schema='stage6-summary/1', functionals=functionals,
+                   class_h_frozen=frozen_info,
                    metrics={}, pprpa={}, bootstrap={})
     for xc in functionals:
         print(f'== {xc}')

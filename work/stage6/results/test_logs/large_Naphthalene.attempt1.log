@@ -1,0 +1,2 @@
+== Naphthalene lc_blyp N=4096
+malloc(3200016216) failed in CVHFallocate_JKArray

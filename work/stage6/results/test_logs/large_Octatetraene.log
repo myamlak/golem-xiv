@@ -1,0 +1,5 @@
+== Octatetraene lc_blyp N=4096
+  Octatetraene lc_blyp seed 1 rms 0.039 87.7s
+  Octatetraene lc_blyp seed 2 rms 0.040 93.7s
+== Octatetraene done 3378.0s active 4e 5o irr ['Au', 'Bg', 'Au', 'Bu', 'Bg'] closure 2.4e-11
+   1Ag          partial  e    5.294 ref    4.709 err +0.585 sd 0.001 w2 0.50 W 0.64

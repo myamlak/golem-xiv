@@ -1,0 +1,8 @@
+skip existing results/bench\lc_blyp\Benzene.json
+skip existing results/bench\lc_blyp\Borole.json
+skip existing results/bench\lc_blyp\Diazete.json
+== Oxalyl_fluoride lc_blyp N=4096
+  Oxalyl_fluoride lc_blyp seed 1 rms 0.118 87.5s
+  Oxalyl_fluoride lc_blyp seed 2 rms 0.115 226.9s
+== Oxalyl_fluoride done 1214.9s active 6e 4o irr ['Bg', 'Bu', 'Ag', 'Au'] closure 6.1e-13
+   1Ag          genuine  e    9.880 ref    9.056 err +0.824 sd 0.020 w2 1.00 W 0.77

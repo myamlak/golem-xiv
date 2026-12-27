@@ -1,0 +1,10 @@
+== Benzoquinone lc_blyp N=4096
+  Benzoquinone lc_blyp seed 1 rms 0.054 297.9s
+  Benzoquinone lc_blyp seed 2 rms 0.053 275.7s
+== Benzoquinone done 4862.0s active 6e 4o irr ['B3u', 'B2u', 'B3g', 'B2g'] closure 4.7e-11
+   1Ag          partial  e    9.730 ref    6.339 err +3.391 sd 0.007 w2 0.98 W 0.02
+   1B3u         partial  NOT REPRESENTED
+   1B2g         partial  NOT REPRESENTED
+   1Au          partial  e    3.345 ref    6.200 err -2.855 sd 0.005 w2 0.11 W 0.00
+   1B1g         partial  e    3.056 ref    6.529 err -3.473 sd 0.014 w2 0.09 W 0.88
+   1Ag          genuine  e    5.218 ref    4.665 err +0.553 sd 0.022 w2 1.00 W 0.62
