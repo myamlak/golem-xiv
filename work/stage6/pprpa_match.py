@@ -1,18 +1,15 @@
 """Match pp-RPA multiplets to the benchmark reference states.
 
-Multiplicity first, then spatial irrep, then the double-excitation character
-coordinate d (raw sum_{a,b>0}|Y_ab|^2 together with its normalized fraction).
-Assignment is one-to-one within each (multiplicity, irrep) block; unmatched
-targets are recorded explicitly.  The common excitation zero omega_0 is set
+Multiplicity first, then spatial irrep, then the main orbitals of the pair
+(main_orbitals.py), with the same table and rule as the determinant fit.  Only
+excitations out of the highest occupied level exist here, so a state that leaves
+another orbital is "not_represented".  Unmatched targets are recorded explicitly.  The common excitation zero omega_0 is set
 by the solver and shared between spin channels.
 """
 import glob
 import json
 import os
 import sys
-
-import numpy as np
-from scipy.optimize import linear_sum_assignment
 
 import bench as B
 
@@ -21,17 +18,6 @@ def _dval(m):
     if 'd_raw' in m:
         return float(m['d_raw'])
     return float(m.get('d', 0.0))
-
-
-def _dchar(m):
-    """Double-character coordinate used in matching (normalized fraction if present)."""
-    if 'd_frac' in m:
-        return float(m['d_frac'])
-    return float(m.get('d', 0.0))
-
-
-def _target_double_weight(r):
-    return B.target_double_weight(r)
 
 
 def match_molecule(rec, refs):
@@ -46,6 +32,9 @@ def match_molecule(rec, refs):
                 continue
             if float(m.get('irrep_weight', 1.0)) < 0.9:
                 continue
+            if m.get('types') is None:
+                raise ValueError(f"{rec.get('molecule')}: record without configuration "
+                                 'types, run pprpa_run.py again with --force')
             mm = dict(m)
             mm['mult'] = mult
             mults.append(mm)
@@ -66,17 +55,13 @@ def match_molecule(rec, refs):
         cand = by_key.get(key, [])
         if not cand:
             continue
-        C = np.zeros((len(rs), len(cand)))
-        for i, r in enumerate(rs):
-            wd = _target_double_weight(r)
-            for j, m in enumerate(cand):
-                de = abs(float(m.get('e_abs_eV', 0.0)) - float(r['tbe']))
-                dd = _dchar(m) - wd
-                C[i, j] = de + 10.0 * dd * dd
-        ri, ci = linear_sum_assignment(C)
-        for i, j in zip(ri, ci):
-            r = rs[i]
-            m = cand[j]
+        rows = [dict(r, irrep=key[1]) for r in rs]
+        got = B.MO.match(rows, [dict(m, exc=m['e_abs_eV']) for m in cand], B.MAIN_ORBITALS)
+        for r in rs:
+            m, note = got[int(r['id'])]
+            out[int(r['id'])]['matching'] = dict(note, table_sha256=B.MAIN_ORBITALS_SHA256)
+            if m is None:
+                continue
             out[int(r['id'])] = dict(
                 energy_eV=float(m.get('e_abs_eV')),
                 omega_eV=float(m.get('omega_eV', 0.0)),
@@ -90,6 +75,7 @@ def match_molecule(rec, refs):
                 irrep_best=m.get('irrep_best', m['irrep']),
                 lead=m.get('lead'),
                 target_id=int(r['id']),
+                matching=dict(note, table_sha256=B.MAIN_ORBITALS_SHA256),
                 status='matched')
     return out
 

@@ -207,3 +207,37 @@ benchmark).  Scratch, not committed: the empty logs `task2_h3_4096.log`,
 `task4_bench_A.log`, `task4_bench_B.log`, `task4_bench_D.log`, `task4_bench_E.log`
 (jobs killed before their first output) and the empty directory `results/task3/`.
 No new calculation was started for this commit.
+
+## Matching by main orbitals (decision of the owner, 30 December 2026)
+
+Before this entry a calculated state was matched to a reference state with the cost
+`|E - E_ref| + 10 (w2 - w_ref)^2`, and `bench_report.py` exchanged two pairs of test states
+(Borole 10/11, Cyclopentadienone 27/29) after the run.  The reported error was therefore part
+of the quantity that had been minimised.  From now on `main_orbitals.py` (rule
+`main-orbitals/1`) decides, and it never reads a reference energy:
+
+- each active orbital gets a class from the calculation (pi, n, pi*, s*, ryd; s, p, d in atoms);
+- the main type of a state is the type with the largest share of its excited part (at least
+  one half), for example `n,n>pi*,pi*`;
+- a state belongs to a target when multiplicity, irrep and main type agree; of several, the one
+  with the place in the energy order that `refdata/main_orbitals.json` gives, normally the lowest;
+- a target without such a state is `not_represented` and counts as that.
+
+`refdata/main_orbitals.json` has the types of the 47 reference states, from the tables of the
+reference paper (arXiv 2403.19597).  One is marked "to be confirmed": the paper prints the
+partial 1Ag state of pyrazine as n>pi*, which parity forbids for Ag; the table has pi>pi*.
+
+Every record has the block `matching` with the rule, the type, its share, the hash of the table
+and `energy_rule_eV`, the energy the old rule would have chosen.  The summary reports the old
+rule as `sensitivity_energy_rule`.
+
+Design set with the new rule (LC-BLYP, 6-31+G*, N = 4096, two seeds): 13 states matched, mean
+absolute error 0.163 eV, largest 0.364 eV (glyoxal); genuine doubles 0.152 eV (9 states).  The
+three states of C2 are found with the right type and stay out of the mean, as before, because
+the reference determinant is unstable.  The old rule selects the same state in all 16 cases, so
+the rule changes nothing on the design set.
+
+The 26 molecules have been seen under the old rule.  The final test needs new molecules, chosen
+by the fixed criteria in the review (planar, linear or an atom; a published reference value with
+its main orbitals; closed-shell ground state; none of the 26), written to
+`refdata/states_final.csv` before any of them is calculated.

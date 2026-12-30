@@ -22,6 +22,7 @@ from pyscf import dft, gto
 from pyscf.pprpa.rpprpa_direct import RppRPADirect
 from pyscf.pprpa.rpprpa_davidson import RppRPADavidson
 
+import main_orbitals as MO
 import symmetry as SYM
 import task4 as T4
 
@@ -111,7 +112,7 @@ def irrep_projections(chars, info):
 
 
 def analyze_states(exci_pp, xy_pp, nocc, nvir, mult, e0, info, Uo_list, Uv_list,
-                   ntop=40, deg_tol_eV=1e-3):
+                   ntop=40, deg_tol_eV=1e-3, classes=None, home=None):
     """Analyze pp-addition roots.
 
     ``exci_pp`` contains pp roots only (no hole-hole prefix); ``xy_pp`` rows are
@@ -205,6 +206,9 @@ def analyze_states(exci_pp, xy_pp, nocc, nvir, mult, e0, info, Uo_list, Uv_list,
             hh_norm=float(np.mean([sel[j]['xn2'] for j in grp])),
             metric=float(np.mean([sel[j]['metric'] for j in grp])),
             lead=leads[0],
+            types=None if classes is None else MO.mean_types(
+                [MO.pair_types(vec_to_pairmat(sel[j]['y'], rows, cols, nvir, mult),
+                               classes, home) for j in grp]),
             roots=[int(sel[j]['w']) for j in grp],
         ))
         # record any mismatch between group size and irrep dimension
@@ -339,6 +343,19 @@ def run_molecule(name, xc, basis='6-31+g*', ntop=40, solver='davidson',
     Uo_list = orbital_rep(mol, Co, A_list)
     Uv_list = orbital_rep(mol, Cv, A_list)
     rec['reference_symmetry'] = reference_symmetry(Uo_list, Uv_list)
+    # The electron pair of the ground state sits in the lowest empty level of the
+    # (N-2)-electron molecule; everything above it is empty in the N-electron one.
+    ev = np.asarray(m.mo_energy[no:])
+    home = [a for a in range(nvir) if ev[a] - ev[0] < 1e-5]
+    labels, _ = SYM.orbital_irreps(Uv_list, nvir, info, ev)
+    try:
+        classes = MO.orbital_classes(info, geom, Uv_list, labels,
+                                     [a in home for a in range(nvir)],
+                                     MO.valence_weights(mol, Cv))
+        rec['classes'] = classes
+    except ValueError as ex:
+        classes = None
+        rec['classes_error'] = str(ex)
     if rec['reference_symmetry']['reference_broken']:
         print(f"  WARNING {name} {xc}: N-2 reference breaks {info['group']} "
               f"(occ defect {rec['reference_symmetry']['occ_unitarity']:.3g}, "
@@ -368,7 +385,8 @@ def run_molecule(name, xc, basis='6-31+g*', ntop=40, solver='davidson',
         t = time.time()
         exci_pp, xy_pp = raw[mu]
         mults = analyze_states(exci_pp, xy_pp, no, nvir, mu, e0, info,
-                               Uo_list, Uv_list, ntop=ntop)
+                               Uo_list, Uv_list, ntop=ntop,
+                               classes=classes, home=home)
         out[mu] = dict(seconds=round(time.time() - t, 1),
                        n_roots=int(len(exci_pp)),
                        lowest_pp_eV=float(np.min(exci_pp) * HA) if len(exci_pp) else None,

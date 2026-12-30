@@ -7,6 +7,7 @@ import subprocess
 
 import bench as B
 import bench_report as BR
+import main_orbitals as MO
 
 
 def sha256(path):
@@ -92,6 +93,9 @@ def main():
         functional='LC-BLYP',
         basis='6-31+G*',
         N=4096, seeds=[1, 2],
+        matching=dict(rule=MO.RULE, table='refdata/main_orbitals.json',
+                      table_sha256=MO.load_table()[1], min_weight=MO.MIN_WEIGHT,
+                      clear_margin=MO.CLEAR_MARGIN, valence_min=MO.VALENCE_MIN),
         sigma=3.0, delta=1e-3, ridge=1e-3,
         rule=dict(name='U/2', window_eV=5.0, nlow=2, thr=0.12, nst=6,
                   ddeg_eV=0.02, delta_E=0.02, delta_w=1e-3, tau_sym=1e-6,

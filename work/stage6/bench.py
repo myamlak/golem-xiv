@@ -24,6 +24,7 @@ import requant as RQ
 import screen_iter as SI
 import symmetry as SYM
 import class_h as CH
+import main_orbitals as MO
 import task4 as T4
 
 HA = RQ.HA
@@ -32,8 +33,18 @@ PYSCF_VERSION = pyscf.__version__
 
 
 def load_states():
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refdata', 'states47.csv')
-    rows = list(csv.DictReader(open(path)))
+    """The 47 states of the design and test sets and, when the file exists, the states
+    of the final test (refdata/states_final.csv, same columns, ids from 100)."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refdata')
+    rows = []
+    for name in ('states47.csv', 'states_final.csv'):
+        path = os.path.join(folder, name)
+        if os.path.exists(path):
+            with open(path, newline='') as fh:
+                rows += list(csv.DictReader(fh))
+    ids = [int(r['id']) for r in rows]
+    if len(set(ids)) != len(ids):
+        raise ValueError('refdata: a state id appears twice')
     out = []
     for r in rows:
         st = r['state']
@@ -52,6 +63,7 @@ def load_states():
 
 
 STATES = load_states()
+MAIN_ORBITALS, MAIN_ORBITALS_SHA256 = MO.load_table()
 
 # Reference-table symmetry label aliases.  The benchmark table labels the
 # totally symmetric state of the planar centrosymmetric diazete (C2h in the
@@ -143,6 +155,21 @@ def bare_class_h(ctx, info, nstates, delta_H=1e-3):
                 for s in bare_sp],
     )
     return dict(bare=bare, bare_sp=bare_sp, meta=meta)
+
+
+def active_classes(ctx, sinfo, atoms):
+    """Class (pi, n, pi*, s*, ryd or the atomic shell) of every active orbital."""
+    k, nd = ctx['k'], ctx['nel']//2
+    return MO.orbital_classes(sinfo['info'], atoms, sinfo['Us'], sinfo['orb_labels'],
+                              [p < nd for p in range(k)],
+                              MO.valence_weights(ctx['mol'], ctx['Ca']))
+
+
+def attach_types(mults, spectrum, k, classes):
+    """Attach the share of every configuration type to the multiplets."""
+    for m in mults:
+        m['types'] = MO.mean_types([MO.ci_types(spectrum[j]['c'], *spectrum[j]['st'],
+                                                k, classes) for j in m['states']])
 
 
 def attach_bare_W(mults, spectrum, bare_sp):
@@ -238,13 +265,14 @@ def parse_ctx(at, basis, xc, level=1, screen=True, mode='orbit',
 
 
 def run_seed(ctx, sinfo, N, seed, sigma, delta, ridge, nstates, symmetrize=True,
-             detail=True, bare_info=None, workers=1):
+             detail=True, bare_info=None, workers=1, classes=None):
     sym = sinfo['Us'] if symmetrize else None
     r = RQ.orbit_fit(ctx, N, seed, sigma=sigma, delta=delta, ridge=ridge,
                      nstates=nstates, sym=sym, symmetrize=symmetrize, detail=detail,
                      workers=workers)
     mults = SYM.assign_multiplets(r['spectrum'], sinfo['Us'], ctx['k'], sinfo['info'])
-    k = ctx['k']
+    if classes is not None:
+        attach_types(mults, r['spectrum'], ctx['k'], classes)
     for m in mults:
         st = [r['spectrum'][j] for j in m['states']]
         m['vecs'] = np.array([x['c'].ravel() for x in st])
@@ -288,8 +316,13 @@ def match_seed_multiplets(m1, m2):
     return out
 
 
-def match_reference(molecule, matched_pairs):
-    """Assign computed (seed-averaged) multiplets to reference rows."""
+def match_reference(molecule, matched_pairs, rule='orbitals'):
+    """Assign computed (seed-averaged) multiplets to reference rows.
+
+    rule 'orbitals' uses the main orbitals of the states (main_orbitals.py) and never
+    the reference energy.  rule 'energy' is the rule of the runs before it, kept so
+    that the old numbers can be formed again as a comparison.
+    Returns [(reference row, state or None, note)]."""
     refs = [s for s in STATES if s['molecule'] == molecule]
     # averaged multiplets (use seed1/seed2 matched pairs)
     # classify computed multiplets by (mult, irrep)
@@ -324,7 +357,15 @@ def match_reference(molecule, matched_pairs):
                    comps=[(x - 0.5*(a['e'] + b['e'])) * HA
                           for x in a['e_list']],
                    char_err=max(a['char_err'], b['char_err']))
+        if a.get('types') is not None and b.get('types') is not None:
+            rec['types'] = MO.mean_types([a['types'], b['types']])
         by_key.setdefault((a['mult'], a['irrep']), []).append(rec)
+    if rule == 'orbitals':
+        rows = [dict(r, irrep=reference_irrep(molecule, r['irrep'])) for r in refs]
+        got = MO.match(rows, [c for v in by_key.values() for c in v], MAIN_ORBITALS)
+        return [(r, *got[int(r['id'])]) for r in refs]
+    if rule != 'energy':
+        raise ValueError(f'unknown matching rule {rule!r}')
     out = []
     for r in refs:
         key = (r['mult'], reference_irrep(molecule, r['irrep']))
@@ -356,7 +397,7 @@ def match_reference(molecule, matched_pairs):
         for i, r in enumerate(refs_k):
             j = assigned.get(i)
             res[idxs[i]] = (r, cand[j] if j is not None else None)
-    return res
+    return [(r, c, dict(rule='energy')) for r, c in res]
 
 
 def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, delta=1e-3,
@@ -380,13 +421,14 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
         return dict(molecule=name, functional=xc,
                     error=f'bare CASCI: {type(ex).__name__}: {ex}',
                     failed=True, seconds=round(time.time() - t0, 1))
+    classes = active_classes(ctx, sinfo, at)
     seeds_out = []
     for seed in seeds:
         t = time.time()
         try:
             r = run_seed(ctx, sinfo, N, seed, sigma, delta, ridge, nstates,
                          symmetrize=symmetrize, detail=True, bare_info=bare_info,
-                         workers=workers)
+                         workers=workers, classes=classes)
         except Exception as ex:
             return dict(molecule=name, functional=xc, error=f'seed {seed}: {type(ex).__name__}: {ex}',
                         failed=True, seconds=round(time.time() - t0, 1))
@@ -398,10 +440,11 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
     else:
         pairs = [dict(a=m, b=m, overlap=1.0, seed_diff_eV=0.0) for m in seeds_out[0]['mults']]
     refmatch = match_reference(name, pairs)
+    by_energy = {int(r['id']): c for r, c, _ in match_reference(name, pairs, 'energy')}
     active = dict(nel=int(ctx['nel']), norb=int(ctx['k']), rule=sp.get('rule', 'U/2'),
                   occ_weights=[float(x) for x in sp.get('occ_weights', [])],
                   virt_weights=[float(x) for x in sp.get('virt_weights', [])],
-                  irreps=list(sinfo['orb_labels']),
+                  irreps=list(sinfo['orb_labels']), classes=list(classes),
                   tda_converged=bool(sp.get('tda_converged', True)),
                   reference_stable=bool(sinfo['ref_stable']),
                   tda_min_eV=sinfo['tda_min_eV'],
@@ -427,7 +470,7 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
     code = dict(git_state(), pyscf=PYSCF_VERSION, numpy=np.__version__,
                 xc_backend=XC.backend())
     records = []
-    for r, c in refmatch:
+    for r, c, note in refmatch:
         rec = dict(schema='stage6-doubles/1', target_id=int(r['id']),
                    molecule=name, state=r['state'],
                    **{'class': r['cls']}, percent_T1=r['percent_T1'], set=r['set'])
@@ -458,6 +501,10 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
                                  W_list=c.get('W_list'), W_min=c.get('W_min'),
                                  W_max=c.get('W_max'),
                                  W_bare_overlap=c.get('W_overlap'))
+        e = by_energy[int(r['id'])]
+        rec['matching'] = dict(note, table_sha256=MAIN_ORBITALS_SHA256,
+                               types=None if c is None else c['types'],
+                               energy_rule_eV=None if e is None else float(e['exc']))
         rec['geometry_sha256'] = geo_hash(name)
         rec['basis'] = basis
         rec['basis_sha256'] = basis_hash(basis, name)
@@ -483,7 +530,7 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
                                     W_list=m.get('W_list'),
                                     W_min=m.get('W_min'), W_max=m.get('W_max'),
                                     W_overlap=m.get('W_overlap'),
-                                    char_err=float(m['char_err']),
+                                    char_err=float(m['char_err']), types=m.get('types'),
                                     states=list(map(int, m['states'])))
                                for m in seeds_out[0]['mults']],
                    seed_matches=[dict(mult=p['a']['mult'], irrep=p['a']['irrep'],
