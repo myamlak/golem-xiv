@@ -3,7 +3,7 @@
 Bare CASCI spectrum in the rule-U active space (physical frozen-core
 Hamiltonian, no DFA fit and no static screening).  The W projector probability
 of each bare multiplet is matched to the reference rows by multiplicity, irrep
-and double character using the same one-to-one rule as bench.py.  W < 0.5 is
+and main orbitals, with the same rule as bench.py (main_orbitals.py).  W < 0.5 is
 class H.
 
 Usage: python freeze_class_h.py --set test --out results/class_h_frozen_test.json --jobs 3
@@ -17,17 +17,12 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from concurrent.futures.process import BrokenProcessPool
 
 import numpy as np
-from scipy.optimize import linear_sum_assignment
 
 import bench as B
 import symmetry as SYM
 import task4 as T4
 
 HA = B.HA
-
-
-def _wd(r):
-    return B.target_double_weight(r)
 
 
 def frozen_molecule(name, basis='6-31+g*', xc='lc_blyp', level=1,
@@ -38,6 +33,7 @@ def frozen_molecule(name, basis='6-31+g*', xc='lc_blyp', level=1,
     bi = B.bare_class_h(ctx, sinfo, nstates, delta_H=delta_H)
     bare_sp = bi['bare_sp']
     mults = SYM.assign_multiplets(bare_sp, sinfo['Us'], ctx['k'], sinfo['info'])
+    B.attach_types(mults, bare_sp, ctx['k'], B.active_classes(ctx, sinfo, at))
     e0 = mults[0]['e']
     for m in mults:
         m['exc'] = float((m['e'] - e0) * HA)
@@ -49,44 +45,35 @@ def frozen_molecule(name, basis='6-31+g*', xc='lc_blyp', level=1,
         m['W_max'] = float(max(vals)) if vals else None
     refs = [s for s in B.STATES if s['molecule'] == name]
     out = {}
-    by_key = {}
-    for m in mults:
-        by_key.setdefault((int(m['mult']), m['irrep']), []).append(m)
-    groups = {}
-    for r in refs:
-        groups.setdefault((r['mult'], B.reference_irrep(name, r['irrep'])), []).append(r)
     for r in refs:
         out[int(r['id'])] = dict(
             target_id=int(r['id']), molecule=name, state=r['state'],
             mult=int(r['mult']), irrep=B.reference_irrep(name, r['irrep']),
             tbe=float(r['tbe']),
             status='not_represented', W=None, W_list=None, class_H=None)
-    for key, rs in groups.items():
-        cand = [m for m in by_key.get(key, [])
-                if not (m['mult'] == 1 and abs(m['exc']) < 1e-4)]
-        if not cand:
+    rows = [dict(r, irrep=B.reference_irrep(name, r['irrep'])) for r in refs]
+    excited = [m for m in mults if not (m['mult'] == 1 and abs(m['exc']) < 1e-4)]
+    got = B.MO.match(rows, excited, B.MAIN_ORBITALS)
+    for r in refs:
+        m, note = got[int(r['id'])]
+        out[int(r['id'])]['matching'] = dict(note, table_sha256=B.MAIN_ORBITALS_SHA256)
+        if m is None:
             continue
-        C = np.zeros((len(rs), len(cand)))
-        for i, r in enumerate(rs):
-            wd = _wd(r)
-            for j, m in enumerate(cand):
-                C[i, j] = abs(m['exc'] - r['tbe']) + 10.0 * (m['w2'] - wd)**2
-        ri, ci = linear_sum_assignment(C)
-        for i, j in zip(ri, ci):
-            r, m = rs[i], cand[j]
-            W = None if m['W'] is None else float(m['W'])
-            out[int(r['id'])] = dict(
-                target_id=int(r['id']), molecule=name, state=r['state'],
-                mult=int(r['mult']), irrep=r['irrep'], tbe=float(r['tbe']),
-                status='matched', bare_exc_eV=float(m['exc']),
-                bare_irrep=m['irrep'], bare_dim=int(m['dim']),
-                bare_deg=int(m['deg']), bare_w2=float(m['w2']),
-                bare_w1=float(m['w1']), bare_w0=float(m['w0']),
-                bare_char_err=float(m['char_err']),
-                W=W, W_list=[None if x is None else float(x) for x in m['W_list']],
-                W_min=None if m['W_min'] is None else float(m['W_min']),
-                W_max=None if m['W_max'] is None else float(m['W_max']),
-                class_H=None if W is None else bool(W < 0.5))
+        W = None if m['W'] is None else float(m['W'])
+        out[int(r['id'])] = dict(
+            target_id=int(r['id']), molecule=name, state=r['state'],
+            mult=int(r['mult']), irrep=r['irrep'], tbe=float(r['tbe']),
+            status='matched',
+            matching=dict(note, table_sha256=B.MAIN_ORBITALS_SHA256),
+            bare_exc_eV=float(m['exc']),
+            bare_irrep=m['irrep'], bare_dim=int(m['dim']),
+            bare_deg=int(m['deg']), bare_w2=float(m['w2']),
+            bare_w1=float(m['w1']), bare_w0=float(m['w0']),
+            bare_char_err=float(m['char_err']),
+            W=W, W_list=[None if x is None else float(x) for x in m['W_list']],
+            W_min=None if m['W_min'] is None else float(m['W_min']),
+            W_max=None if m['W_max'] is None else float(m['W_max']),
+            class_H=None if W is None else bool(W < 0.5))
     meta = dict(molecule=name, active=dict(
         nel=int(ctx['nel']), norb=int(ctx['k']),
         irreps=list(sinfo['orb_labels']),

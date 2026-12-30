@@ -25,6 +25,15 @@ def load_results(outdir):
     for path in sorted(glob.glob(os.path.join(outdir, '*', '*.json'))):
         d = json.load(open(path))
         if d.get('failed'):
+            # A failed molecule stays in every denominator.
+            for ref in _refs(d.get('molecule')):
+                recs.append(dict(
+                    target_id=int(ref['id']), molecule=ref['molecule'], state=ref['state'],
+                    set=ref['set'], functional=d.get('functional'), class_H=None, W=None,
+                    reference=dict(tbe_eV=ref['tbe'], tbe_avtz_eV=ref['tbe_avtz'],
+                                   safe=B.SAFE.get((ref['molecule'], ref['state']))),
+                    result=dict(status='failed', energy_eV=None, reason=d.get('error')),
+                    **{'class': ref['cls']}))
             continue
         xc = d.get('functional', os.path.basename(os.path.dirname(path)))
         rows = d.get('records', [])
@@ -100,6 +109,9 @@ def apply_class_h_frozen(records, frozen):
     record_groups = collections.defaultdict(list)
     for r in records:
         if r.get('set') != 'test':
+            continue
+        if (r.get('matching') or {}).get('rule') == B.MO.RULE:
+            # Both sides used the main orbitals: nothing to exchange afterwards.
             continue
         res = r.get('result') or {}
         if res.get('status') != 'matched' or r.get('W') is None:
@@ -204,6 +216,23 @@ def load_pprpa(path):
                    converged=v.get('converged'), aux=v.get('aux'),
                    solver=v.get('solver'))
         out[(xc, int(tid))] = rec
+    return out
+
+
+def energy_rule_records(records):
+    """The same records with the energies that the earlier rule would have chosen."""
+    out = []
+    for r in records:
+        note = r.get('matching') or {}
+        if 'energy_rule_eV' not in note:
+            return None
+        e = note['energy_rule_eV']
+        res = dict(r['result'], energy_eV=e)
+        if e is None and res.get('status') == 'matched':
+            res['status'] = 'not_represented'
+        elif e is not None and res.get('status') == 'not_represented':
+            res['status'] = 'matched'
+        out.append(dict(r, result=res))
     return out
 
 
@@ -395,8 +424,16 @@ def main():
             'test all classH': dict(sets=['test'], class_H=True),
             'test all nonH': dict(sets=['test'], class_H=False),
             'test all safe': dict(sets=['test'], safe_only=True),
+            'final all': dict(sets=['final']),
+            'final genuine': dict(sets=['final'], classes=['genuine']),
+            'final partial': dict(sets=['final'], classes=['partial']),
             'all': dict(),
         }
+        old = energy_rule_records([r for r in recs
+                                   if (r.get('result') or {}).get('status') != 'failed'])
+        if old is not None:
+            summary.setdefault('sensitivity_energy_rule', {})[xc] = {
+                label: metrics(old, xc, **kw) for label, kw in blocks.items()}
         summary['metrics'][xc] = {}
         for label, kw in blocks.items():
             m = metrics(recs, xc, **kw)

@@ -24,6 +24,7 @@ from scipy.stats import qmc, norm
 
 HA = 27.2114
 SC = 20.0
+MAX_DENSE_FCI = 20000
 
 
 def spinfree_design(k, Ds):
@@ -62,6 +63,10 @@ def fci_states(ec, h, g, k, nel, nroots=10, detail=False):
     determinants with 0, 1, 2 spin orbitals outside the reference string, and (if
     detail) the CI coefficient matrix c and the string list st."""
     na, nb = nel//2, nel - nel//2
+    ndet = fci.cistring.num_strings(k, na)*fci.cistring.num_strings(k, nb)
+    if ndet > MAX_DENSE_FCI:
+        # pspace would silently keep only its lowest determinants.
+        raise ValueError(f'{ndet} determinants; the dense solver takes at most {MAX_DENSE_FCI}')
     H = fci.direct_spin1.pspace(h, g, k, (na, nb), np=100000)[1]
     e, U = np.linalg.eigh(H)
     out = []
@@ -77,7 +82,7 @@ def fci_states(ec, h, g, k, nel, nroots=10, detail=False):
     R = nxa[:, None] + nxb[None, :]
     for i in range(min(nroots, len(e))):
         c = np.zeros((dima, dimb))
-        aa, bb = addr if isinstance(addr, tuple) else divmod(addr, dima)
+        aa, bb = addr if isinstance(addr, tuple) else divmod(addr, dimb)
         c[aa, bb] = U[:, i]
         ss = fci.spin_op.spin_square0(c, k, (na, nb))[0]
         row = dict(e=float(ec + e[i]), mult=int(round(np.sqrt(1 + 4*abs(ss)))),
@@ -92,9 +97,28 @@ def spectrum(ec, h, g, k, nel, nroots=10):
     return fci_states(ec, h, g, k, nel, nroots, detail=False)
 
 
+def ridge_metric(k, metric):
+    """Weights of the squared parameters in the ridge penalty, constant first.
+
+    'parameter' weights every independent parameter by one. The penalty then
+    depends on the choice of the active orbitals, because h_pq with p < q stands
+    for two matrix elements. 'orbital' weights each parameter by the number of
+    elements of h and g that it fills, so the penalty is ||dh||^2 + ||dg||^2,
+    which no rotation of the active orbitals changes."""
+    iu = np.triu_indices(k)
+    f = np.where(iu[0] == iu[1], 1.0, 2.0)
+    il = np.triu_indices(len(f))
+    if metric == 'orbital':
+        two = np.outer(f, f)[il]*np.where(il[0] == il[1], 1.0, 2.0)
+        return np.concatenate([[0.0], f, two])
+    if metric == 'parameter':
+        return np.concatenate([[0.0], np.ones(len(f) + len(il[0]))])
+    raise ValueError(f'unknown ridge metric {metric!r}')
+
+
 def orbit_fit(ctx, ns, seed, sigma=3.0, delta=1e-3, ridge=1e-3, eps=None,
               nstates=12, sym=None, symmetrize=True, detail=False, return_Ds=False,
-              workers=1):
+              workers=1, metric='parameter'):
     """Orbit sampling and the ridge fit of the correction Delta H.
 
     Rotates only the reference determinant, alpha and beta spins independently, with
@@ -164,8 +188,7 @@ def orbit_fit(ctx, ns, seed, sigma=3.0, delta=1e-3, ridge=1e-3, eps=None,
     Aw = A*sw[:, None]/nrm
     bw = (b - p)*sw/nrm
     G = Aw.T@Aw
-    Rm = np.eye(len(G))*ridge
-    Rm[0, 0] = 0.0
+    Rm = np.diag(ridge*ridge_metric(k, metric))
     sol = np.linalg.solve(G + Rm + 1e-14*np.eye(len(G)), Aw.T@bw)
     rms = np.sqrt((w*(A@sol - b + p)**2).sum()/w.sum())
     dh, dg = unpack(sol, k, iu2, il, npq)
@@ -176,7 +199,8 @@ def orbit_fit(ctx, ns, seed, sigma=3.0, delta=1e-3, ridge=1e-3, eps=None,
     sp = fci_states(ctx['ecore'] + sol[0], h, g, k, nel, nstates, detail=detail)
     out = dict(rms=float(rms*HA), sol=sol, h=h, g=g, spectrum=sp, nel=nel, k=k,
                e_const=float(ctx['ecore'] + sol[0]), act=list(ctx['act']),
-               seed=seed, ns=ns, sigma=sigma, delta=delta, ridge=ridge)
+               seed=seed, ns=ns, sigma=sigma, delta=delta, ridge=ridge,
+               ridge_metric=metric)
     if return_Ds:
         out['Ds'] = Ds
         out['b'] = b
@@ -620,6 +644,8 @@ def prepare(at, basis, xc, nel, k, level=1, screen=True, mode='current', scale=S
     m.conv_tol = 1e-10
     m.conv_tol_grad = 1e-8
     m.kernel()
+    if not m.converged:
+        raise RuntimeError('REFERENCE_SCF_NOT_CONVERGED')
     ref_sym = None
     if space and space.get('sym_closure') and space.get('symmetry') is not None:
         ref_sym = symmetrize_reference_fock(m, space['symmetry'])
@@ -898,7 +924,7 @@ def evaluate(ctx, nsamp, seed, eps=None, nstates=10, mode=None):
         w = np.ones(len(b))
     sw = np.sqrt(w)
     sol = np.linalg.lstsq(A*sw[:, None], b*sw, rcond=1e-10)[0]
-    r = np.sqrt(((A@sol - b)**2).mean())
+    r = np.sqrt((w*(A@sol - b)**2).sum()/w.sum())
     hh, g = unpack(sol, k, iu2, il, npq2)
     sp = spectrum(ctx['ecore'] + sol[0], hh, g, k, nel, nstates)
     return dict(r=float(r), spectrum=sp, sol=sol, e=b, w=w,
