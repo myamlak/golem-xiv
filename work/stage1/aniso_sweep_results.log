@@ -1,0 +1,50 @@
+Anisotropic two-electron well matched-J shape sweep
+wells: 18; training: 8; held-out: 10
+convergence target: 0.002 mHa; failures: []
+q=1.00 lmax_work=4 lmax_last_diff=0.000000 mHa N_spread=0.000000 mHa passed=True
+q=0.70 lmax_work=16 lmax_last_diff=0.000000 mHa N_spread=0.000000 mHa passed=True
+q=0.50 lmax_work=20 lmax_last_diff=0.000000 mHa N_spread=0.000001 mHa passed=True
+q=0.35 lmax_work=24 lmax_last_diff=0.000000 mHa N_spread=0.000034 mHa passed=True
+q=0.20 lmax_work=28 lmax_last_diff=0.000303 mHa N_spread=0.000069 mHa passed=True
+q=2.00 lmax_work=24 lmax_last_diff=0.000000 mHa N_spread=0.000000 mHa passed=True
+
+Primary M0 scalar baseline vs exact correlation (all 18 wells):
+  exact range 35.3147..95.2805 mHa
+  scalar mu0 range 35.3147..40.8978 mHa
+  deficit mu0 range -0.0000..54.3826 (mean 15.0825, median 6.7796) mHa
+  scalar/exact fraction range 0.4084..1.0000 (mean 0.7827)
+  M0 held-out RMSE 21.0208 mHa, max 53.5107 mHa
+  M0 true held_out_shape: n=3 bias=-21.5493 RMSE=21.5553 max=22.0606 mHa
+  M0 true held_out_oblate: n=3 bias=-5.2095 RMSE=5.2101 max=5.3040 mHa
+  M0 true held_out_scale: n=6 bias=-15.2047 RMSE=23.9543 max=53.5107 mHa
+
+Well table:
+id, q, J_label, wp, wz, J_self, E_corr_mHa, scalar_mu0_mHa, deficit_mHa, fraction_mu0, A2, A3, A2_tau, A3_tau
+q1.00_low, 1.00, low, 0.272833, 0.272833, 0.3696229, 35.3147, 35.3147, -0.0000, 1.0000, 0.000000, 1.000000, 0.000000, 1.000000
+q1.00_mid, 1.00, mid, 0.437548, 0.437548, 0.4789356, 37.7980, 37.7980, -0.0000, 1.0000, 0.000000, 1.000000, 0.000000, 1.000000
+q1.00_high, 1.00, high, 0.888624, 0.888624, 0.7012472, 40.8978, 40.8978, -0.0000, 1.0000, 0.000000, 1.000000, 0.000000, 1.000000
+q0.70_low, 0.70, low, 0.311802, 0.218261, 0.3696233, 37.4573, 35.3147, 2.1427, 0.9428, 0.030275, 0.919711, 0.021604, 0.928836
+q0.70_mid, 0.70, mid, 0.499227, 0.349459, 0.4789355, 39.8649, 37.7980, 2.0670, 0.9482, 0.026918, 0.928080, 0.019653, 0.935532
+q0.70_high, 0.70, high, 1.011871, 0.708309, 0.7012470, 42.8692, 40.8978, 1.9713, 0.9540, 0.023299, 0.937216, 0.017441, 0.943071
+q0.50_low, 0.50, low, 0.363848, 0.181924, 0.3696238, 44.3325, 35.3147, 9.0178, 0.7966, 0.123787, 0.715745, 0.066546, 0.766029
+q0.50_mid, 0.50, mid, 0.579876, 0.289938, 0.4789356, 46.5016, 37.7980, 8.7036, 0.8128, 0.110259, 0.742447, 0.061421, 0.785294
+q0.50_high, 0.50, high, 1.168522, 0.584261, 0.7012429, 49.1529, 40.8978, 8.2551, 0.8321, 0.095287, 0.772966, 0.055302, 0.808083
+q0.35_low, 0.35, low, 0.441630, 0.154570, 0.3696246, 57.3754, 35.3147, 22.0606, 0.6155, 0.280861, 0.455109, 0.117788, 0.565785
+q0.35_mid, 0.35, mid, 0.698650, 0.244527, 0.4789357, 59.5286, 37.7980, 21.7306, 0.6350, 0.253918, 0.494146, 0.110875, 0.593538
+q0.35_high, 0.35, high, 1.394023, 0.487908, 0.7012471, 61.7545, 40.8978, 20.8567, 0.6623, 0.222270, 0.542771, 0.101975, 0.628947
+q0.20_low, 0.20, low, 0.631201, 0.126240, 0.3696245, 86.4734, 35.3147, 51.1587, 0.4084, 0.551928, 0.164291, 0.178564, 0.313397
+q0.20_mid, 0.20, mid, 0.985619, 0.197124, 0.4789362, 91.3086, 37.7980, 53.5107, 0.4140, 0.516669, 0.192753, 0.172705, 0.338341
+q0.20_high, 0.20, high, 1.928656, 0.385731, 0.7012482, 95.2805, 40.8978, 54.3826, 0.4292, 0.469957, 0.234472, 0.164220, 0.374241
+q2.00_low, 2.00, low, 0.226809, 0.453619, 0.3696242, 40.4225, 35.3147, 5.1078, 0.8736, 0.059766, 0.791480, 0.103317, 0.756468
+q2.00_mid, 2.00, mid, 0.362138, 0.724275, 0.4789355, 43.0146, 37.7980, 5.2166, 0.8787, 0.055798, 0.806245, 0.094825, 0.773926
+q2.00_high, 2.00, high, 0.731452, 1.462904, 0.7012471, 46.2019, 40.8978, 5.3040, 0.8852, 0.051211, 0.823191, 0.085168, 0.794206
+
+Exploratory M1: coefficients [3.5664248656673783, 0.5416743637142358]; cond=2.063e+01; cond_scaled=1.845e+01; train RMSE=1.3740; held-out RMSE=1.5566 mHa
+  M1 true held_out_shape: n=3 bias=2.1552 RMSE=2.2356 max=2.8898 mHa
+  M1 true held_out_oblate: n=3 bias=-1.6608 RMSE=1.6625 max=1.7514 mHa
+  M1 true held_out_scale: n=6 bias=0.1776 RMSE=1.1757 max=2.1416 mHa
+Exploratory M2: coefficients [3.942588455731839, 0.787643792599901, 1.004862036679673, 0.34373666270773695]; cond=6.885e+01; cond_scaled=2.198e+01; train RMSE=0.1048; held-out RMSE=1.6048 mHa; interpretable=False
+  M2 true held_out_shape: n=3 bias=1.1181 RMSE=1.1244 max=1.2862 mHa
+  M2 true held_out_oblate: n=3 bias=-2.6792 RMSE=2.6844 max=2.8875 mHa
+  M2 true held_out_scale: n=6 bias=-0.3844 RMSE=1.1952 max=2.6699 mHa
+M2: drop fitted interpretation: ill-conditioned or worse than M1 on held-out set

@@ -1,0 +1,63 @@
+{
+ "candidate": "flow_spin",
+ "seed": 1,
+ "scale": 0.1,
+ "laws": {
+  "L1-bond": {
+   "error_percent": 3.920026450563877e-07,
+   "bias_percent": 3.920026450563877e-07,
+   "worst_percent": 1.1769315059630086e-06,
+   "models": 4,
+   "skipped": 0,
+   "pass": true
+  },
+  "L2-polar": {
+   "error_percent": 0.5877360818149912,
+   "bias_percent": -0.5877360818149912,
+   "worst_percent": 1.8613974521389622,
+   "models": 6,
+   "skipped": 0,
+   "pass": true
+  },
+  "L3-chain": {
+   "error_percent": 7.3012334279847675,
+   "bias_percent": 7.3012334279847675,
+   "worst_percent": 20.41999240192382,
+   "models": 4,
+   "skipped": 0,
+   "pass": true
+  },
+  "L4-poor": {
+   "error_percent": 16.07315091731924,
+   "bias_percent": 16.07315091731924,
+   "worst_percent": 20.417361798388708,
+   "models": 4,
+   "skipped": 0,
+   "pass": false
+  },
+  "L4-rich": {
+   "error_percent": 8.77241772917787,
+   "bias_percent": 6.582085953572699,
+   "worst_percent": 16.33166318808908,
+   "models": 4,
+   "skipped": 0,
+   "pass": true
+  },
+  "L5-shell": {
+   "error_percent": 3.1534093896062956,
+   "bias_percent": 2.0249307884661567,
+   "worst_percent": 10.356680356144905,
+   "models": 4,
+   "skipped": 0,
+   "pass": true
+  },
+  "L6-dispersion": {
+   "error_percent": 99.99999999997713,
+   "bias_percent": 99.99999999997713,
+   "worst_percent": 100.00000000000149,
+   "models": 4,
+   "skipped": null,
+   "pass": false
+  }
+ }
+}
