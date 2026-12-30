@@ -9,7 +9,8 @@ from pyscf import lib
 lib.param.MAX_MEMORY = 100
 
 from pair_form_corrected import (laws, minimal_basis_model_safe,
-                                 old_pair_form, corrected_pair_form)
+                                 old_pair_form, corrected_pair_form,
+                                 orbital_choice_spread)
 
 K = 627.5095
 FCI_CACHE = 'molecules-fci.json'
@@ -24,6 +25,8 @@ def main():
         for scale in (1.0, 1.3, 1.7):
             m = minimal_basis_model_safe(name, scale)
             ok = bool(m.prepare())
+            if not ok:
+                raise RuntimeError(f'{name} x{scale}: Hartree-Fock did not converge')
             x = fci[f'{name} x{scale}']
             e_old = old_pair_form(m)
             e_new = corrected_pair_form(m)
@@ -33,8 +36,9 @@ def main():
             rows.append(dict(
                 name=name, scale=scale, prepared=ok,
                 E_HF=float(m.e_hf), E_FCI=float(x),
-                E_corr_exact_kcal=float(x - m.e_hf),
-                old_corr_kcal=float(e_old), corrected_corr_kcal=float(e_new),
+                E_corr_exact_kcal=float(K * (x - m.e_hf)),
+                old_corr_kcal=float(K * e_old), corrected_corr_kcal=float(K * e_new),
+                orbital_choice_spread_kcal=float(K * orbital_choice_spread(m)),
                 HF_error_kcal=float(hf_err),
                 old_error_kcal=float(old_err),
                 corrected_error_kcal=float(new_err),
@@ -81,7 +85,7 @@ def main():
     )
     json.dump(out, open('pair_form_molecules_results.json', 'w'), indent=1)
     lines = ['Stage 3 corrected pair form on minimal-basis BH, BF and Li2',
-             'name, scale, HF_error_kcal, old_pair_error_kcal, corrected_error_kcal, old_corr_kcal, corrected_corr_kcal']
+             'name, scale, HF_error_kcal, old_error_kcal, corrected_error_kcal, old_corr_kcal, corrected_corr_kcal']
     for r in rows:
         lines.append(f"{r['name']}, {r['scale']:.1f}, {r['HF_error_kcal']:.3f}, "
                      f"{r['old_error_kcal']:.3f}, {r['corrected_error_kcal']:.3f}, "

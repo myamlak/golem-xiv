@@ -162,3 +162,42 @@ def corrected_pair_form(m):
             s = np.linalg.svd(wmodes * fac, compute_uv=False)
             total += spin * q * f_plus(s).sum()
     return float(total)
+
+
+def _degenerate_blocks(energies, tolerance):
+    blocks = [[0]]
+    for i in range(1, len(energies)):
+        if energies[i] - energies[i - 1] < tolerance:
+            blocks[-1].append(i)
+        else:
+            blocks.append([i])
+    return [b for b in blocks if len(b) > 1]
+
+
+def orbital_choice_spread(m, samples=8, tolerance=1e-6, seed=0):
+    """Range of the corrected pair energy over rotations within degenerate orbitals.
+
+    The pair hopping leaves out the diagonal elements W_PP. Which elements are
+    diagonal depends on the orbitals, so inside a degenerate level the energy
+    depends on the eigenvectors that the eigensolver happens to return. The
+    result is in hartree; zero means that the value is well defined.
+    """
+    virtual, occupied = m.virt, m.occ
+    blocks = (_degenerate_blocks(m.ev, tolerance), _degenerate_blocks(m.eo, tolerance))
+    if not any(blocks):
+        return 0.0
+    rng = np.random.default_rng(seed)
+    values = [corrected_pair_form(m)]
+    try:
+        for _ in range(samples):
+            turned = []
+            for C, bs in zip((virtual, occupied), blocks):
+                C = C.copy()
+                for b in bs:
+                    C[:, b] = C[:, b] @ np.linalg.qr(rng.normal(size=(len(b), len(b))))[0]
+                turned.append(C)
+            m.virt, m.occ = turned
+            values.append(corrected_pair_form(m))
+    finally:
+        m.virt, m.occ = virtual, occupied
+    return float(np.ptp(values))
