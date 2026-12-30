@@ -5,7 +5,18 @@ import numpy as np
 import pyscf.lib
 from pyscf import dft
 
-_L = ctypes.CDLL(os.path.join(os.path.dirname(pyscf.lib.__file__), 'libxc.dll'))
+def _libxc_path():
+    """The LibXC library bundled with PySCF, on Windows, Linux and macOS."""
+    here = os.path.dirname(pyscf.lib.__file__)
+    for sub in ('', os.path.join('deps', 'lib'), os.path.join('deps', 'bin')):
+        for name in ('libxc.dll', 'libxc.so', 'libxc.dylib', 'xc.dll'):
+            path = os.path.join(here, sub, name)
+            if os.path.exists(path):
+                return path
+    raise ImportError('no LibXC library found below ' + here)
+
+
+_L = ctypes.CDLL(_libxc_path())
 _L.xc_func_alloc.restype = ctypes.c_void_p
 _D = ctypes.POINTER(ctypes.c_double)
 
