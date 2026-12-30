@@ -1,0 +1,28 @@
+== Carbon_trimer b3lyp davidson
+  ppRPA Carbon_trimer b3lyp s (davidson) roots 60 groups 28 2.3s
+    1Sigma_g+ deg 1/1 omega 11.118 exc 0.000 d_raw 0.007 d_frac 0.01
+    1Pi_u deg 2/2 omega 15.414 exc 4.296 d_raw 0.010 d_frac 0.01
+    1Delta_g deg 2/2 omega 18.862 exc 7.744 d_raw 1.006 d_frac 1.00
+    1Sigma_g+ deg 1/1 omega 19.342 exc 8.224 d_raw 1.004 d_frac 0.99
+    1Pi_g deg 2/2 omega 22.062 exc 10.944 d_raw 0.022 d_frac 0.02
+    1Sigma_u- deg 1/1 omega 22.429 exc 11.310 d_raw 0.006 d_frac 0.01
+    1Sigma_u+ deg 1/1 omega 23.009 exc 11.891 d_raw 1.000 d_frac 1.00
+    1Pi_g deg 2/2 omega 24.103 exc 12.985 d_raw 0.019 d_frac 0.02
+    1Sigma_g+ deg 1/1 omega 24.595 exc 13.477 d_raw 0.007 d_frac 0.01
+    1Sigma_u- deg 1/1 omega 25.032 exc 13.914 d_raw 0.004 d_frac 0.00
+    1Pi_u deg 2/2 omega 25.579 exc 14.461 d_raw 0.026 d_frac 0.03
+    1Pi_g deg 2/2 omega 26.422 exc 15.303 d_raw 0.986 d_frac 0.99
+  ppRPA Carbon_trimer b3lyp t (davidson) roots 60 groups 27 3.8s
+    3Pi_u deg 2/2 omega 14.240 exc 3.122 d_raw 0.008 d_frac 0.01
+    3Sigma_g- deg 1/1 omega 18.272 exc 7.154 d_raw 1.006 d_frac 1.00
+    3Pi_g deg 2/2 omega 20.883 exc 9.765 d_raw 0.020 d_frac 0.02
+    3Sigma_u- deg 1/1 omega 22.308 exc 11.190 d_raw 0.008 d_frac 0.01
+    3Delta_u deg 2/2 omega 23.123 exc 12.005 d_raw 1.000 d_frac 1.00
+    3Sigma_u- deg 1/1 omega 23.222 exc 12.104 d_raw 0.995 d_frac 1.00
+    3Pi_g deg 2/2 omega 24.039 exc 12.921 d_raw 0.013 d_frac 0.01
+    3Sigma_g+ deg 1/1 omega 24.214 exc 13.096 d_raw 0.004 d_frac 0.00
+    3Sigma_u- deg 1/1 omega 24.872 exc 13.754 d_raw 0.005 d_frac 0.00
+    3Pi_u deg 2/2 omega 25.586 exc 14.468 d_raw 0.003 d_frac 0.00
+    3Pi_g deg 2/2 omega 26.269 exc 15.151 d_raw 0.990 d_frac 0.99
+    3Sigma_g+ deg 1/1 omega 26.414 exc 15.295 d_raw 0.004 d_frac 0.00
+== Carbon_trimer done 115.0

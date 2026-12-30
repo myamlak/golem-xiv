@@ -1,0 +1,4 @@
+lc_blyp local seed 1 N=1024: frags [[0, 2], [1, 3]] | E(AB)-2E(A) -0.0415 (same-seed +8.12e-09) eV | exc alone 2.677 pair 2.683 diff +0.0056 eV | frag rms [0.2576307848574128, 0.2565412071684227] assembled rms 0.379 | 85s
+lc_blyp local seed 2 N=1024: frags [[0, 2], [1, 3]] | E(AB)-2E(A) +0.0090 (same-seed +1.24e-08) eV | exc alone 2.671 pair 2.650 diff -0.0212 eV | frag rms [0.2539971058236009, 0.2615662115846055] assembled rms 0.377 | 93s
+pbe local seed 1 N=1024: frags [[0, 2], [1, 3]] | E(AB)-2E(A) -0.0554 (same-seed +1.17e-08) eV | exc alone 2.525 pair 2.528 diff +0.0023 eV | frag rms [0.37068815113077613, 0.3683219698391301] assembled rms 0.541 | 115s
+pbe local seed 2 N=1024: frags [[0, 2], [1, 3]] | E(AB)-2E(A) +0.0022 (same-seed +2.30e-08) eV | exc alone 2.511 pair 2.490 diff -0.0204 eV | frag rms [0.3662323667910341, 0.3792922467277775] assembled rms 0.545 | 105s

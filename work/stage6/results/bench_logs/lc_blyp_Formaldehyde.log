@@ -1,0 +1,5 @@
+== Formaldehyde lc_blyp N=4096
+  Formaldehyde lc_blyp seed 1 rms 0.230 34.3s
+  Formaldehyde lc_blyp seed 2 rms 0.226 27.7s
+== Formaldehyde done 133.4s active 4e 4o irr ['B1', 'B2', 'B1', 'A1'] closure 2.8e-13
+   1A1          genuine  e   10.932 ref   10.859 err +0.073 sd 0.037 w2 0.87 W 0.98

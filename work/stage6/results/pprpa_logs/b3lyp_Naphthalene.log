@@ -1,0 +1,24 @@
+== Naphthalene b3lyp davidson
+Traceback (most recent call last):
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\pprpa_run.py", line 365, in main
+    out = {}
+    
+    ...<4 lines>...
+                               Uo_list, Uv_list, ntop=ntop)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\pprpa_run.py", line 300, in run_molecule
+    oo_dim = no * (no + 1) // 2 if mu == 's' else no * (no - 1) // 2
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\pprpa_run.py", line 256, in solve_spin
+    m.conv_tol = conv_tol
+    ^^^^^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\pprpa\rpprpa_davidson.py", line 682, in kernel
+    kernel(pprpa=self)
+    ~~~~~~^^^^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\pprpa\rpprpa_davidson.py", line 47, in kernel
+    mv_prod[nprod:ntri] = pprpa_contraction(pprpa, tri_vec[nprod:ntri])
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\pprpa\rpprpa_davidson.py", line 286, in pprpa_contraction
+    Lpq_z = numpy.zeros(shape=[naux * nmo, nmo], dtype=numpy.double)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 259. MiB for an array with shape (174330, 195) and data type float64
+== Naphthalene done None

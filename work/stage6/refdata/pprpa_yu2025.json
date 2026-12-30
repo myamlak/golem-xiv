@@ -1,0 +1,239 @@
+{
+ "source": "Yu, Li, Zhu, Yang, J. Chem. Phys. 162, 094101 (2025), Table I; arXiv:2411.16599; aug-cc-pVTZ",
+ "states": [
+  {
+   "molecule": "acrolein",
+   "state": "1A'",
+   "kind": "pd",
+   "tbe_avtz": 7.928,
+   "ppRPA_B3LYP": 7.945,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 8.159
+  },
+  {
+   "molecule": "benzoquinone",
+   "state": "1Ag",
+   "kind": "gd",
+   "tbe_avtz": 4.566,
+   "ppRPA_B3LYP": 5.976,
+   "ppRPA_PBE": 4.904,
+   "ppRPA_CAM_B3LYP": null
+  },
+  {
+   "molecule": "borole",
+   "state": "1A1",
+   "kind": "pd",
+   "tbe_avtz": 6.484,
+   "ppRPA_B3LYP": 7.395,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 7.469
+  },
+  {
+   "molecule": "borole",
+   "state": "1A1",
+   "kind": "gd",
+   "tbe_avtz": 4.708,
+   "ppRPA_B3LYP": 4.656,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 4.787
+  },
+  {
+   "molecule": "butadiene",
+   "state": "1Ag",
+   "kind": "pd",
+   "tbe_avtz": 6.515,
+   "ppRPA_B3LYP": 6.484,
+   "ppRPA_PBE": 6.162,
+   "ppRPA_CAM_B3LYP": 6.701
+  },
+  {
+   "molecule": "cyclobutadiene",
+   "state": "1Ag",
+   "kind": "gd",
+   "tbe_avtz": 4.036,
+   "ppRPA_B3LYP": 4.018,
+   "ppRPA_PBE": 3.923,
+   "ppRPA_CAM_B3LYP": 4.058
+  },
+  {
+   "molecule": "cyclopentadiene",
+   "state": "1A1",
+   "kind": "pd",
+   "tbe_avtz": 6.451,
+   "ppRPA_B3LYP": 6.489,
+   "ppRPA_PBE": 6.238,
+   "ppRPA_CAM_B3LYP": 6.652
+  },
+  {
+   "molecule": "cyclopentadienethione",
+   "state": "1A1",
+   "kind": "pd",
+   "tbe_avtz": 5.329,
+   "ppRPA_B3LYP": null,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 4.31
+  },
+  {
+   "molecule": "cyclopentadienone",
+   "state": "1A1",
+   "kind": "pd",
+   "tbe_avtz": 6.714,
+   "ppRPA_B3LYP": 7.691,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 7.762
+  },
+  {
+   "molecule": "cyclopentadienone",
+   "state": "1A1",
+   "kind": "gd",
+   "tbe_avtz": 5.009,
+   "ppRPA_B3LYP": 5.363,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 5.488
+  },
+  {
+   "molecule": "diazete",
+   "state": "1A1",
+   "kind": "gd",
+   "tbe_avtz": 6.605,
+   "ppRPA_B3LYP": 6.733,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 6.755
+  },
+  {
+   "molecule": "ethylene",
+   "state": "1Ag",
+   "kind": "gd",
+   "tbe_avtz": 12.899,
+   "ppRPA_B3LYP": 12.737,
+   "ppRPA_PBE": 12.968,
+   "ppRPA_CAM_B3LYP": 12.494
+  },
+  {
+   "molecule": "formaldehyde",
+   "state": "1A1",
+   "kind": "gd",
+   "tbe_avtz": 10.426,
+   "ppRPA_B3LYP": 10.371,
+   "ppRPA_PBE": 10.398,
+   "ppRPA_CAM_B3LYP": 10.245
+  },
+  {
+   "molecule": "glyoxal",
+   "state": "1Ag",
+   "kind": "gd",
+   "tbe_avtz": 5.492,
+   "ppRPA_B3LYP": 5.81,
+   "ppRPA_PBE": 4.982,
+   "ppRPA_CAM_B3LYP": 6.374
+  },
+  {
+   "molecule": "hexatriene",
+   "state": "1Ag",
+   "kind": "pd",
+   "tbe_avtz": 5.435,
+   "ppRPA_B3LYP": 5.046,
+   "ppRPA_PBE": 4.546,
+   "ppRPA_CAM_B3LYP": 5.56
+  },
+  {
+   "molecule": "naphthalene",
+   "state": "1Ag",
+   "kind": "pd",
+   "tbe_avtz": 6.748,
+   "ppRPA_B3LYP": 6.414,
+   "ppRPA_PBE": 7.408,
+   "ppRPA_CAM_B3LYP": 7.0
+  },
+  {
+   "molecule": "nitrosomethane",
+   "state": "1A'",
+   "kind": "gd",
+   "tbe_avtz": 4.732,
+   "ppRPA_B3LYP": 4.247,
+   "ppRPA_PBE": 4.412,
+   "ppRPA_CAM_B3LYP": 4.202
+  },
+  {
+   "molecule": "nitrous_acid",
+   "state": "1A'",
+   "kind": "gd",
+   "tbe_avtz": 7.969,
+   "ppRPA_B3LYP": 8.528,
+   "ppRPA_PBE": 8.247,
+   "ppRPA_CAM_B3LYP": 8.627
+  },
+  {
+   "molecule": "nitroxyl",
+   "state": "1A'",
+   "kind": "gd",
+   "tbe_avtz": 4.333,
+   "ppRPA_B3LYP": 4.638,
+   "ppRPA_PBE": 4.575,
+   "ppRPA_CAM_B3LYP": 4.639
+  },
+  {
+   "molecule": "octatetraene",
+   "state": "1Ag",
+   "kind": "pd",
+   "tbe_avtz": 4.68,
+   "ppRPA_B3LYP": 4.14,
+   "ppRPA_PBE": 3.594,
+   "ppRPA_CAM_B3LYP": 4.744
+  },
+  {
+   "molecule": "oxalyl_fluoride",
+   "state": "1A1",
+   "kind": "gd",
+   "tbe_avtz": 8.923,
+   "ppRPA_B3LYP": 9.556,
+   "ppRPA_PBE": 8.937,
+   "ppRPA_CAM_B3LYP": 9.5
+  },
+  {
+   "molecule": "pyrazine",
+   "state": "1Ag",
+   "kind": "pd",
+   "tbe_avtz": 8.48,
+   "ppRPA_B3LYP": 8.679,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 9.06
+  },
+  {
+   "molecule": "pyrazine",
+   "state": "1Ag",
+   "kind": "gd",
+   "tbe_avtz": 7.904,
+   "ppRPA_B3LYP": 8.607,
+   "ppRPA_PBE": null,
+   "ppRPA_CAM_B3LYP": 8.921
+  },
+  {
+   "molecule": "tetrazine",
+   "state": "1Ag",
+   "kind": "gd",
+   "tbe_avtz": 4.951,
+   "ppRPA_B3LYP": 5.216,
+   "ppRPA_PBE": 4.467,
+   "ppRPA_CAM_B3LYP": 5.693
+  },
+  {
+   "molecule": "tetrazine",
+   "state": "1B3g",
+   "kind": "gd",
+   "tbe_avtz": 6.215,
+   "ppRPA_B3LYP": 7.004,
+   "ppRPA_PBE": 6.152,
+   "ppRPA_CAM_B3LYP": 7.514
+  },
+  {
+   "molecule": "tetrazine",
+   "state": "3B3g",
+   "kind": "gd",
+   "tbe_avtz": 5.848,
+   "ppRPA_B3LYP": 5.989,
+   "ppRPA_PBE": 5.083,
+   "ppRPA_CAM_B3LYP": 6.536
+  }
+ ]
+}

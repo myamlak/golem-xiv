@@ -1,0 +1,29 @@
+== Benzene b3lyp davidson
+  WARNING Benzene b3lyp: N-2 reference breaks D6h (occ defect 0.75, vir defect 0.75); irrep weights are pair-amplitude projections only
+  ppRPA Benzene b3lyp s (davidson) roots 40 groups 40 11.2s
+    1mixed deg 1/1 w 0.510 omega 8.652 exc 0.000 d_raw 0.025 d_frac 0.02
+    1mixed deg 1/2 w 0.519 omega 14.918 exc 6.266 d_raw 0.025 d_frac 0.03
+    1E1g deg 1/2 w 0.997 omega 15.528 exc 6.876 d_raw 0.019 d_frac 0.02
+    1mixed deg 1/2 w 0.508 omega 15.820 exc 7.168 d_raw 0.036 d_frac 0.04
+    1mixed deg 1/2 w 0.504 omega 16.227 exc 7.574 d_raw 0.027 d_frac 0.03
+    1mixed deg 1/2 w 0.505 omega 16.265 exc 7.612 d_raw 0.015 d_frac 0.01
+    1mixed deg 1/1 w 0.501 omega 16.892 exc 8.240 d_raw 0.020 d_frac 0.02
+    1mixed deg 1/2 w 0.500 omega 16.907 exc 8.255 d_raw 0.015 d_frac 0.01
+    1E2g deg 1/2 w 0.978 omega 17.086 exc 8.434 d_raw 0.426 d_frac 0.43
+    1E1g deg 1/2 w 0.997 omega 17.208 exc 8.556 d_raw 0.015 d_frac 0.02
+    1E1u deg 1/2 w 0.993 omega 17.349 exc 8.697 d_raw 0.015 d_frac 0.01
+    1E2u deg 1/2 w 0.997 omega 17.971 exc 9.319 d_raw 0.020 d_frac 0.02
+  ppRPA Benzene b3lyp t (davidson) roots 40 groups 39 10.5s
+    3mixed deg 1/2 w 0.511 omega 12.720 exc 4.067 d_raw 0.010 d_frac 0.01
+    3mixed deg 1/2 w 0.501 omega 13.153 exc 4.501 d_raw 0.010 d_frac 0.01
+    3E1g deg 1/2 w 0.997 omega 15.485 exc 6.832 d_raw 0.018 d_frac 0.02
+    3mixed deg 1/2 w 0.504 omega 16.192 exc 7.540 d_raw 0.024 d_frac 0.02
+    3mixed deg 1/2 w 0.504 omega 16.258 exc 7.605 d_raw 0.014 d_frac 0.01
+    3mixed deg 1/2 w 0.516 omega 16.841 exc 8.188 d_raw 0.017 d_frac 0.02
+    3mixed deg 1/2 w 0.500 omega 16.884 exc 8.231 d_raw 0.014 d_frac 0.01
+    3E1g deg 1/2 w 0.981 omega 16.971 exc 8.318 d_raw 0.012 d_frac 0.01
+    3E1u deg 1/2 w 0.997 omega 17.217 exc 8.565 d_raw 0.009 d_frac 0.01
+    3E2g deg 1/2 w 0.981 omega 17.703 exc 9.050 d_raw 0.003 d_frac 0.00
+    3E2u deg 1/2 w 0.997 omega 17.942 exc 9.289 d_raw 0.017 d_frac 0.02
+    3mixed deg 1/2 w 0.521 omega 18.098 exc 9.446 d_raw 0.013 d_frac 0.01
+== Benzene done 461.6

@@ -1,0 +1,28 @@
+== Criegees_Intermediate b3lyp davidson
+  ppRPA Criegees_Intermediate b3lyp s (davidson) roots 40 groups 40 0.3s
+    1A' deg 1/1 omega 14.326 exc 0.000 d_raw 0.040 d_frac 0.04
+    1A' deg 1/1 omega 20.032 exc 5.706 d_raw 0.011 d_frac 0.01
+    1A'' deg 1/1 omega 21.570 exc 7.244 d_raw 0.016 d_frac 0.02
+    1A'' deg 1/1 omega 22.004 exc 7.678 d_raw 0.211 d_frac 0.21
+    1A'' deg 1/1 omega 22.686 exc 8.360 d_raw 0.009 d_frac 0.01
+    1A'' deg 1/1 omega 23.374 exc 9.048 d_raw 0.238 d_frac 0.24
+    1A'' deg 1/1 omega 24.022 exc 9.696 d_raw 0.037 d_frac 0.04
+    1A' deg 1/1 omega 24.154 exc 9.828 d_raw 0.038 d_frac 0.04
+    1A'' deg 1/1 omega 25.527 exc 11.201 d_raw 0.361 d_frac 0.36
+    1A' deg 1/1 omega 26.119 exc 11.794 d_raw 0.929 d_frac 0.93
+    1A'' deg 1/1 omega 26.503 exc 12.177 d_raw 0.048 d_frac 0.05
+    1A'' deg 1/1 omega 27.605 exc 13.280 d_raw 0.117 d_frac 0.12
+  ppRPA Criegees_Intermediate b3lyp t (davidson) roots 40 groups 40 0.3s
+    3A' deg 1/1 omega 14.965 exc 0.639 d_raw 0.002 d_frac 0.00
+    3A'' deg 1/1 omega 21.510 exc 7.184 d_raw 0.050 d_frac 0.05
+    3A'' deg 1/1 omega 21.623 exc 7.297 d_raw 0.132 d_frac 0.13
+    3A'' deg 1/1 omega 22.606 exc 8.280 d_raw 0.011 d_frac 0.01
+    3A'' deg 1/1 omega 23.268 exc 8.942 d_raw 0.205 d_frac 0.21
+    3A'' deg 1/1 omega 23.939 exc 9.613 d_raw 0.041 d_frac 0.04
+    3A' deg 1/1 omega 23.959 exc 9.633 d_raw 0.003 d_frac 0.00
+    3A'' deg 1/1 omega 25.156 exc 10.830 d_raw 0.466 d_frac 0.47
+    3A'' deg 1/1 omega 26.387 exc 12.061 d_raw 0.028 d_frac 0.03
+    3A'' deg 1/1 omega 27.458 exc 13.132 d_raw 0.155 d_frac 0.16
+    3A' deg 1/1 omega 27.518 exc 13.192 d_raw 0.030 d_frac 0.03
+    3A'' deg 1/1 omega 27.956 exc 13.630 d_raw 0.192 d_frac 0.19
+== Criegees_Intermediate done 77.2

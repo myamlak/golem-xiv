@@ -1,0 +1,28 @@
+== Nitrosomethane b3lyp davidson
+  ppRPA Nitrosomethane b3lyp s (davidson) roots 40 groups 40 0.3s
+    1A' deg 1/1 omega 15.775 exc 0.000 d_raw 0.008 d_frac 0.01
+    1A'' deg 1/1 omega 17.579 exc 1.804 d_raw 0.028 d_frac 0.03
+    1A' deg 1/1 omega 20.096 exc 4.321 d_raw 1.005 d_frac 1.00
+    1A' deg 1/1 omega 22.058 exc 6.283 d_raw 0.005 d_frac 0.00
+    1A' deg 1/1 omega 23.065 exc 7.290 d_raw 0.004 d_frac 0.00
+    1A'' deg 1/1 omega 23.404 exc 7.629 d_raw 0.012 d_frac 0.01
+    1A' deg 1/1 omega 23.539 exc 7.764 d_raw 0.004 d_frac 0.00
+    1A' deg 1/1 omega 24.264 exc 8.489 d_raw 0.007 d_frac 0.01
+    1A'' deg 1/1 omega 24.440 exc 8.666 d_raw 0.961 d_frac 0.96
+    1A'' deg 1/1 omega 24.821 exc 9.046 d_raw 0.065 d_frac 0.06
+    1A'' deg 1/1 omega 25.317 exc 9.542 d_raw 0.964 d_frac 0.96
+    1A' deg 1/1 omega 25.500 exc 9.726 d_raw 0.016 d_frac 0.02
+  ppRPA Nitrosomethane b3lyp t (davidson) roots 40 groups 40 0.3s
+    3A'' deg 1/1 omega 16.792 exc 1.018 d_raw 0.023 d_frac 0.02
+    3A' deg 1/1 omega 21.869 exc 6.094 d_raw 0.003 d_frac 0.00
+    3A' deg 1/1 omega 22.427 exc 6.652 d_raw 0.005 d_frac 0.01
+    3A'' deg 1/1 omega 23.349 exc 7.574 d_raw 0.007 d_frac 0.01
+    3A' deg 1/1 omega 23.355 exc 7.580 d_raw 0.003 d_frac 0.00
+    3A' deg 1/1 omega 24.031 exc 8.256 d_raw 0.004 d_frac 0.00
+    3A'' deg 1/1 omega 24.337 exc 8.562 d_raw 0.992 d_frac 0.99
+    3A'' deg 1/1 omega 24.721 exc 8.946 d_raw 0.065 d_frac 0.07
+    3A' deg 1/1 omega 25.026 exc 9.251 d_raw 0.005 d_frac 0.00
+    3A'' deg 1/1 omega 25.111 exc 9.336 d_raw 0.921 d_frac 0.92
+    3A'' deg 1/1 omega 25.638 exc 9.864 d_raw 0.999 d_frac 1.00
+    3A' deg 1/1 omega 25.766 exc 9.992 d_raw 0.987 d_frac 0.99
+== Nitrosomethane done 49.0

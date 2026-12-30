@@ -1,0 +1,225 @@
+loaded cache: results/screen_cache_lc_blyp.pkl
+prepare: xc=lc_blyp act=[12, 14, 15, 18] k=4 nel=4 occ=13 vir=31 converged=True 0.00s
+projection: nov=403 Fov_full=7.785e-10 Fov_inact=3.278e-10 Foo_offdiag=5.095e-10 Fvv_offdiag=4.847e-10
+dense eigenvalues c: {'min': 0.39523557689123806, 'max': 11.464628603623906} s: {'min': 0.31909486240926915, 'max': 11.459129683236446} diag_min {'c': 0.40869368295117353, 's': 0.36300875665580395}
+exact operator c/s: 2.559177578055396e-10 2.564887223667525e-10 sym: 7.295504175535684e-14 7.38003475610037e-14 source: 1.6674837413424787e-13 2.1490398352357707e-13
+  pcg[c] it 1: active 10 max_rel 1.399e-01
+  pcg[c] it 2: active 10 max_rel 2.322e-02
+  pcg[c] it 3: active 10 max_rel 4.357e-03
+  pcg[c] it 4: active 10 max_rel 6.978e-04
+  pcg[c] it 5: active 10 max_rel 1.033e-04
+  pcg[c] it 6: active 10 max_rel 8.614e-06
+  pcg[c] it 7: active 10 max_rel 1.031e-06
+  pcg[c] it 8: active 10 max_rel 8.188e-08
+  pcg[c] it 9: active 10 max_rel 7.033e-09
+  pcg[c] it 10: active 10 max_rel 5.692e-10
+  pcg[c] it 15: active 10 max_rel 6.743e-11
+  pcg[s] it 1: active 10 max_rel 1.978e-01
+  pcg[s] it 2: active 10 max_rel 2.300e-02
+  pcg[s] it 3: active 10 max_rel 3.184e-03
+  pcg[s] it 4: active 10 max_rel 3.994e-04
+  pcg[s] it 5: active 10 max_rel 6.506e-05
+  pcg[s] it 6: active 10 max_rel 1.335e-05
+  pcg[s] it 7: active 10 max_rel 1.937e-06
+  pcg[s] it 8: active 10 max_rel 2.053e-07
+  pcg[s] it 9: active 10 max_rel 3.947e-08
+  pcg[s] it 10: active 10 max_rel 4.867e-09
+  pcg[s] it 15: active 10 max_rel 7.077e-09
+  pcg[s] it 20: active 1 max_rel 1.783e-13
+  pcg[s] it 25: active 1 max_rel 1.288e-17
+  pcg[s] it 30: active 1 max_rel 1.016e-21
+  pcg[s] it 35: active 1 max_rel 4.789e-10
+  pcg[s] it 40: active 1 max_rel 3.277e-10
+  pcg[s] it 45: active 1 max_rel 5.348e-10
+  source 1/10: c it 16 res 5.97e-11, s it 16 res 1.05e-09
+  source 2/10: c it 16 res 9.90e-11, s it 16 res 1.27e-09
+  source 3/10: c it 16 res 9.61e-11, s it 16 res 1.73e-09
+  source 4/10: c it 16 res 7.48e-11, s it 16 res 9.67e-10
+  source 5/10: c it 16 res 4.71e-11, s it 16 res 9.73e-10
+  source 6/10: c it 16 res 1.30e-10, s it 16 res 1.36e-09
+  source 7/10: c it 16 res 4.06e-11, s it 48 res 2.52e-09
+  source 8/10: c it 16 res 7.12e-11, s it 16 res 1.18e-09
+  source 9/10: c it 16 res 8.67e-11, s it 16 res 1.11e-09
+  source 10/10: c it 16 res 3.01e-11, s it 16 res 1.14e-09
+exact solve: {'max_iter_c': 16, 'max_iter_s': 48, 'max_res_c': np.float64(1.2976337857228485e-10), 'max_res_s': np.float64(2.517422320589074e-09), 'max_abs_res_c': 5.133241203772971e-11, 'max_abs_res_s': 1.0065657143078003e-10, 'all_converged_c': True, 'all_converged_s': True, 'seconds': 110.6805408000946} Xc: 8.239742221860524e-12 Xs: 7.698646407872101e-13 es max abs: 2.631686535359279e-12 roots max abs: 5.968558980384842e-13
+{
+  "act": [
+    12,
+    14,
+    15,
+    18
+  ],
+  "dense": {
+    "ctx_Xc": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "norm_a": 0.45004939734304567,
+      "norm_b": 0.45004939734304567
+    },
+    "ctx_Xs": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "norm_a": 0.007007943359716002,
+      "norm_b": 0.007007943359716002
+    },
+    "diag_min": {
+      "c": 0.40869368295117353,
+      "s": 0.36300875665580395
+    },
+    "eig_c": {
+      "max": 11.464628603623906,
+      "min": 0.39523557689123806
+    },
+    "eig_s": {
+      "max": 11.459129683236446,
+      "min": 0.31909486240926915
+    },
+    "roots": [
+      -157.76675164802407,
+      -157.24408510336957,
+      -157.1651995113638,
+      -156.23784698138354,
+      -156.21697275728485,
+      -155.88497294435246
+    ]
+  },
+  "exact": {
+    "Xc": {
+      "max_abs": 8.239742221860524e-12,
+      "max_rel": 8.239742221860524e-12,
+      "norm_a": 0.45004939732820154,
+      "norm_b": 0.45004939734304567
+    },
+    "Xs": {
+      "max_abs": 7.698646407872101e-13,
+      "max_rel": 7.698646407872101e-13,
+      "norm_a": 0.0070079433593977225,
+      "norm_b": 0.007007943359716002
+    },
+    "es": {
+      "max_abs": 2.631686535359279e-12,
+      "max_rel": 2.631686535359279e-12,
+      "norm_a": 0.12116316042694301,
+      "norm_b": 0.12116316042854751
+    },
+    "op_c": {
+      "max_abs": 8.35097324625167e-09,
+      "max_rel": 2.559177578055396e-10,
+      "norm_a": 206.49607135546663,
+      "norm_b": 206.49607133989787
+    },
+    "op_s": {
+      "max_abs": 8.350983904392706e-09,
+      "max_rel": 2.564887223667525e-10,
+      "norm_a": 205.8989191193949,
+      "norm_b": 205.8989191038141
+    },
+    "rms": {
+      "dense": 8.79251776862914e-15,
+      "iterative": 6.993523870246153e-15
+    },
+    "roots": {
+      "max_abs": 5.968558980384842e-13,
+      "max_rel": 3.783153876236631e-15,
+      "norm_a": 383.9675537850842,
+      "norm_b": 383.96755378508453
+    },
+    "seconds": 126.60369825363159,
+    "solve": {
+      "all_converged_c": true,
+      "all_converged_s": true,
+      "max_abs_res_c": 5.133241203772971e-11,
+      "max_abs_res_s": 1.0065657143078003e-10,
+      "max_iter_c": 16,
+      "max_iter_s": 48,
+      "max_res_c": 1.2976337857228485e-10,
+      "max_res_s": 2.517422320589074e-09,
+      "seconds": 110.6805408000946
+    },
+    "solve_seconds": 110.68062615394592,
+    "source_c": {
+      "max_abs": 1.6674837413424787e-13,
+      "max_rel": 1.6674837413424787e-13,
+      "norm_a": 1.1270344535122123,
+      "norm_b": 1.127034453512212
+    },
+    "source_m": {
+      "max_abs": 2.1490398352357707e-13,
+      "max_rel": 2.1490398352357707e-13,
+      "norm_a": 0.10701232468313755,
+      "norm_b": 0.10701232468313757
+    },
+    "sym_c": {
+      "max_rel": 7.295504175535684e-14,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 0,
+          "lhs": 42.75462280657344,
+          "rel": 1.761623072464358e-14,
+          "rhs": 42.754622806572684
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "lhs": 234.06773456711093,
+          "rel": 1.2142514850655357e-16,
+          "rhs": 234.0677345671109
+        },
+        {
+          "i": 1,
+          "j": 0,
+          "lhs": 6.038465410636476,
+          "rel": 7.295504175535684e-14,
+          "rhs": 6.038465410636036
+        },
+        {
+          "i": 1,
+          "j": 1,
+          "lhs": 257.99989159237924,
+          "rel": 1.7625873719549127e-15,
+          "rhs": 257.9998915923788
+        }
+      ]
+    },
+    "sym_s": {
+      "max_rel": 7.38003475610037e-14,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 0,
+          "lhs": 38.816773578651805,
+          "rel": 1.867114455060988e-14,
+          "rhs": 38.81677357865108
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "lhs": 232.6624558625204,
+          "rel": 4.886342203350302e-16,
+          "rhs": 232.6624558625203
+        },
+        {
+          "i": 1,
+          "j": 0,
+          "lhs": 4.621394403094456,
+          "rel": 7.38003475610037e-14,
+          "rhs": 4.621394403094115
+        },
+        {
+          "i": 1,
+          "j": 1,
+          "lhs": 256.5283143433779,
+          "rel": 2.215873090122903e-16,
+          "rhs": 256.5283143433778
+        }
+      ]
+    },
+    "use_df": false
+  },
+  "mode": "exact",
+  "nov": 403,
+  "prepare_seconds": 0.0,
+  "seconds": 134.53294682502747,
+  "xc": "lc_blyp"
+}

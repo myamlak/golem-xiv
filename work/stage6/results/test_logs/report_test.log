@@ -1,0 +1,27 @@
+records 47 functionals ['lc_blyp']
+class-H frozen {'rows': 31, 'joined': 31, 'matched': 28, 'changed_class_H': 1, 'max_abs_W_diff': 2.1345702982955572e-11, 'missing': [], 'remapped': [{'molecule': 'Borole', 'old_target_id': 11, 'new_target_id': 10, 'benchmark_W': 0.9983822957925688, 'frozen_W': 0.9983822957925406, 'old_state': '1A1', 'new_state': '1A1'}, {'molecule': 'Borole', 'old_target_id': 10, 'new_target_id': 11, 'benchmark_W': 0.00036847084914233915, 'frozen_W': 0.00036847084914282845, 'old_state': '1A1', 'new_state': '1A1'}, {'molecule': 'Cyclopentadienone', 'old_target_id': 29, 'new_target_id': 27, 'benchmark_W': 0.3889079294431982, 'frozen_W': 0.3889079294493872, 'old_state': '1A1', 'new_state': '1A1'}, {'molecule': 'Cyclopentadienone', 'old_target_id': 27, 'new_target_id': 29, 'benchmark_W': 0.5220574015948265, 'frozen_W': 0.522057401588387, 'old_state': '1A1', 'new_state': '1A1'}], 'remap_groups': 4, 'remap_incomplete': [], 'unjoined_frozen': [], 'path': 'results/class_h_frozen_test.json', 'sha256': '56b08b3b23b0290755e2cedb2d0d67d82b638bf80dd8c8ebd7f219e6afaea732'}
+class-H frozen mismatches [] [{'target_id': 42, 'benchmark': 'not_represented', 'frozen': 'matched'}]
+== lc_blyp
+  design genuine       {'n': 12, 'matched': 9, 'coverage': 0.75, 'mae': 0.1743, 'mean': -0.1482, 'maxabs': 0.364, 'max_seed_diff': 0.1846, 'median_seed_diff': 0.0197}
+  design all           {'n': 16, 'matched': 13, 'coverage': 0.8125, 'mae': 0.1706, 'mean': -0.0893, 'maxabs': 0.364, 'max_seed_diff': 0.2343, 'median_seed_diff': 0.0203}
+  design genuine safe  {'n': 11, 'matched': 8, 'coverage': 0.7273, 'mae': 0.1506, 'mean': -0.1212, 'maxabs': 0.324, 'max_seed_diff': 0.1846, 'median_seed_diff': 0.02}
+  test all             {'n': 31, 'matched': 28, 'coverage': 0.9032, 'mae': 1.0276, 'mean': 0.4445, 'maxabs': 5.0143, 'max_seed_diff': 0.0845, 'median_seed_diff': 0.0037}
+  test genuine         {'n': 16, 'matched': 16, 'coverage': 1.0, 'mae': 0.707, 'mean': 0.7006, 'maxabs': 5.0143, 'max_seed_diff': 0.0845, 'median_seed_diff': 0.0032}
+  test partial         {'n': 15, 'matched': 12, 'coverage': 0.8, 'mae': 1.455, 'mean': 0.103, 'maxabs': 3.9581, 'max_seed_diff': 0.038, 'median_seed_diff': 0.0046}
+  test all classH      {'n': 14, 'matched': 13, 'coverage': 0.9286, 'mae': 1.1233, 'mean': 0.5178, 'maxabs': 5.0143, 'max_seed_diff': 0.0201, 'median_seed_diff': 0.0031}
+  test all nonH        {'n': 17, 'matched': 15, 'coverage': 0.8824, 'mae': 0.9446, 'mean': 0.381, 'maxabs': 3.9581, 'max_seed_diff': 0.0845, 'median_seed_diff': 0.0077}
+  test all safe        {'n': 7, 'matched': 5, 'coverage': 0.7143, 'mae': 0.922, 'mean': -0.7048, 'maxabs': 2.8548, 'max_seed_diff': 0.038, 'median_seed_diff': 0.005}
+  all                  {'n': 47, 'matched': 41, 'coverage': 0.8723, 'mae': 0.7558, 'mean': 0.2752, 'maxabs': 5.0143, 'max_seed_diff': 0.2343, 'median_seed_diff': 0.008}
+  ppRPA design genuine {'n': 12, 'matched': 12, 'coverage': 1.0, 'mae': 2.925, 'mean': 2.5812, 'maxabs': 13.4547}
+  ppRPA design all     {'n': 16, 'matched': 16, 'coverage': 1.0, 'mae': 3.0437, 'mean': 2.7858, 'maxabs': 13.4547}
+  ppRPA design genuine safe {'n': 11, 'matched': 11, 'coverage': 1.0, 'mae': 3.1659, 'mean': 2.7907, 'maxabs': 13.4547}
+  ppRPA test all       {'n': 31, 'matched': 29, 'coverage': 0.9355, 'mae': 1.6809, 'mean': 1.2311, 'maxabs': 5.7369}
+  ppRPA test genuine   {'n': 16, 'matched': 15, 'coverage': 0.9375, 'mae': 1.7829, 'mean': 1.5209, 'maxabs': 5.7369}
+  ppRPA test partial   {'n': 15, 'matched': 14, 'coverage': 0.9333, 'mae': 1.5715, 'mean': 0.9206, 'maxabs': 4.8981}
+  ppRPA test all classH {'n': 14, 'matched': 12, 'coverage': 0.8571, 'mae': 2.7081, 'mean': 2.6538, 'maxabs': 5.7369}
+  ppRPA test all nonH  {'n': 17, 'matched': 17, 'coverage': 1.0, 'mae': 0.9558, 'mean': 0.2268, 'maxabs': 4.8981}
+  ppRPA test all safe  {'n': 7, 'matched': 7, 'coverage': 1.0, 'mae': 0.9528, 'mean': 0.863, 'maxabs': 4.8981}
+  ppRPA all            {'n': 47, 'matched': 45, 'coverage': 0.9574, 'mae': 2.1655, 'mean': 1.7839, 'maxabs': 13.4547}
+wrote results/benchmark_table_test.md
+wrote results/bench_summary_test.json
+wrote results/bench_records_test.jsonl

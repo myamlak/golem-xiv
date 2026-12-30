@@ -1,0 +1,28 @@
+== Butadiene b3lyp davidson
+  ppRPA Butadiene b3lyp s (davidson) roots 40 groups 40 1.0s
+    1Ag deg 1/1 omega 11.526 exc 0.000 d_raw 0.049 d_frac 0.05
+    1Ag deg 1/1 omega 18.110 exc 6.584 d_raw 0.402 d_frac 0.40
+    1Bu deg 1/1 omega 18.266 exc 6.740 d_raw 0.043 d_frac 0.04
+    1Bg deg 1/1 omega 18.584 exc 7.058 d_raw 0.040 d_frac 0.04
+    1Au deg 1/1 omega 18.789 exc 7.263 d_raw 0.042 d_frac 0.04
+    1Au deg 1/1 omega 18.880 exc 7.354 d_raw 0.039 d_frac 0.04
+    1Bg deg 1/1 omega 19.829 exc 8.303 d_raw 0.044 d_frac 0.04
+    1Bg deg 1/1 omega 20.038 exc 8.512 d_raw 0.059 d_frac 0.06
+    1Bu deg 1/1 omega 20.305 exc 8.779 d_raw 0.036 d_frac 0.04
+    1Au deg 1/1 omega 20.492 exc 8.966 d_raw 0.039 d_frac 0.04
+    1Bg deg 1/1 omega 20.700 exc 9.174 d_raw 0.030 d_frac 0.03
+    1Ag deg 1/1 omega 20.771 exc 9.245 d_raw 0.239 d_frac 0.24
+  ppRPA Butadiene b3lyp t (davidson) roots 40 groups 40 1.0s
+    3Bu deg 1/1 omega 14.088 exc 2.562 d_raw 0.038 d_frac 0.04
+    3Ag deg 1/1 omega 17.794 exc 6.268 d_raw 0.006 d_frac 0.01
+    3Bg deg 1/1 omega 18.536 exc 7.011 d_raw 0.036 d_frac 0.04
+    3Au deg 1/1 omega 18.738 exc 7.212 d_raw 0.042 d_frac 0.04
+    3Au deg 1/1 omega 18.831 exc 7.305 d_raw 0.032 d_frac 0.03
+    3Bg deg 1/1 omega 19.787 exc 8.261 d_raw 0.041 d_frac 0.04
+    3Bu deg 1/1 omega 19.969 exc 8.443 d_raw 0.018 d_frac 0.02
+    3Bg deg 1/1 omega 20.001 exc 8.475 d_raw 0.055 d_frac 0.05
+    3Au deg 1/1 omega 20.434 exc 8.908 d_raw 0.036 d_frac 0.04
+    3Bg deg 1/1 omega 20.450 exc 8.924 d_raw 0.027 d_frac 0.03
+    3Ag deg 1/1 omega 21.086 exc 9.560 d_raw 0.030 d_frac 0.03
+    3Au deg 1/1 omega 21.123 exc 9.597 d_raw 0.057 d_frac 0.06
+== Butadiene done 340.5

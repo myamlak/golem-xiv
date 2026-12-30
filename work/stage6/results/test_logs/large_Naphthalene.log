@@ -1,0 +1,5 @@
+== Naphthalene lc_blyp N=4096
+  Naphthalene lc_blyp seed 1 rms 0.043 90.8s
+  Naphthalene lc_blyp seed 2 rms 0.044 94.4s
+== Naphthalene done 5167.0s active 6e 6o irr ['B1g', 'B3u', 'Au', 'B2g', 'B1g', 'B3u'] closure 2.2e-10
+   1Ag          partial  e    6.816 ref    6.814 err +0.002 sd 0.012 w2 0.07 W 0.04

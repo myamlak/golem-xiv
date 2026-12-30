@@ -1,0 +1,24 @@
+== Cyclopentadienethione lc_blyp N=4096
+  Cyclopentadienethione lc_blyp seed 1 rms 0.044 141.7s
+  Cyclopentadienethione lc_blyp seed 2 rms 0.044 123.5s
+== Cyclopentadienethione done 3080.2s active 6e 4o irr ['B1', 'A2', 'B2', 'B1'] closure 6.0e-13
+   1A1          partial  e    5.509 ref    5.366 err +0.143 sd 0.002 w2 0.13 W 0.02
+   1B1          genuine  e    3.555 ref    3.211 err +0.344 sd 0.020 w2 1.00 W 0.00
+   1A1          genuine  e    6.315 ref    5.780 err +0.535 sd 0.013 w2 0.91 W 0.90
+   3B1          genuine  e    3.448 ref    3.170 err +0.278 sd 0.001 w2 1.00 W 0.00
+== Cyclopentadiene lc_blyp N=4096
+  Cyclopentadiene lc_blyp seed 1 rms 0.097 91.2s
+  Cyclopentadiene lc_blyp seed 2 rms 0.095 96.8s
+== Cyclopentadiene done 872.3s active 4e 5o irr ['B1', 'A2', 'B1', 'A1', 'A2'] closure 3.6e-12
+   1A1          partial  e    6.340 ref    6.522 err -0.182 sd 0.038 w2 0.34 W 0.56
+== Hexatriene lc_blyp N=4096
+  Hexatriene lc_blyp seed 1 rms 0.058 153.8s
+  Hexatriene lc_blyp seed 2 rms 0.058 153.8s
+== Hexatriene done 1957.1s active 4e 5o irr ['Bg', 'Au', 'Bg', 'Bu', 'Au'] closure 3.8e-11
+   1Ag          partial  e    5.937 ref    5.471 err +0.466 sd 0.013 w2 0.49 W 0.64
+== Pyrazine lc_blyp N=4096
+  Pyrazine lc_blyp seed 1 rms 0.136 763.9s
+  Pyrazine lc_blyp seed 2 rms 0.136 131.7s
+== Pyrazine done 2534.1s active 8e 6o irr ['B1g', 'B2u', 'B2g', 'Ag', 'B3u', 'Au'] closure 1.2e-13
+   1Ag          partial  NOT REPRESENTED
+   1Ag          genuine  e    8.205 ref    8.049 err +0.156 sd 0.084 w2 0.98 W 0.73

@@ -1,0 +1,29 @@
+== Butadiene b3lyp davidson
+Traceback (most recent call last):
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\pprpa_run.py", line 347, in main
+    rec = run_molecule(
+        name, args.xc, basis=args.basis, ntop=args.ntop,
+    ...<2 lines>...
+        hh_state=args.hh_state, pp_state=args.pp_state,
+        auxbasis=args.auxbasis, charge=args.charge)
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\pprpa_run.py", line 282, in run_molecule
+    exci_pp, xy_pp = solve_spin(pr, solver, mu, no, nvir)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\pprpa_run.py", line 238, in solve_spin
+    pr.kernel(mu)
+    ~~~~~~~~~^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\pprpa\rpprpa_davidson.py", line 682, in kernel
+    kernel(pprpa=self)
+    ~~~~~~^^^^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\pprpa\rpprpa_davidson.py", line 123, in kernel
+    conv, ntri = pprpa_expand_space(
+                 ~~~~~~~~~~~~~~~~~~^
+        pprpa=pprpa, first_state=first_state, tri_vec=tri_vec,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        tri_vec_sig=tri_vec_sig, mv_prod=mv_prod, v_tri=v_tri)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\pprpa\rpprpa_davidson.py", line 405, in pprpa_expand_space
+    assert ntri < max_vec, (
+           ^^^^^^^^^^^^^^
+AssertionError: ppRPA Davidson expansion failed! ntri 600 exceeds max_vec 600!
+== Butadiene done None

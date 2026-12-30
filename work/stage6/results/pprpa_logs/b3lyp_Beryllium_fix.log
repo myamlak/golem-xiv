@@ -1,0 +1,28 @@
+== Beryllium b3lyp davidson
+  ppRPA Beryllium b3lyp s (davidson) roots 40 groups 16 0.7s
+    1S deg 1/1 w 1.000 omega 125.598 exc 0.000 d_raw 0.106 d_frac 0.11
+    1P deg 3/3 w 1.000 omega 132.100 exc 6.503 d_raw 0.046 d_frac 0.05
+    1D deg 5/5 w 1.000 omega 134.108 exc 8.510 d_raw 0.975 d_frac 0.98
+    1S deg 1/1 w 1.000 omega 134.305 exc 8.708 d_raw 0.048 d_frac 0.05
+    1P deg 3/3 w 1.000 omega 135.007 exc 9.410 d_raw 0.068 d_frac 0.07
+    1S deg 1/1 w 1.000 omega 136.756 exc 11.158 d_raw 0.913 d_frac 0.91
+    1P deg 3/3 w 1.000 omega 138.164 exc 12.567 d_raw 0.836 d_frac 0.84
+    1P deg 3/3 w 1.000 omega 138.501 exc 12.903 d_raw 1.000 d_frac 1.00
+    1D deg 5/5 w 1.000 omega 139.063 exc 13.465 d_raw 0.995 d_frac 0.99
+    1S deg 1/1 w 1.000 omega 139.797 exc 14.199 d_raw 0.932 d_frac 0.93
+    1P deg 3/3 w 1.000 omega 140.821 exc 15.224 d_raw 0.174 d_frac 0.17
+    1S deg 1/1 w 1.000 omega 143.052 exc 17.454 d_raw 0.314 d_frac 0.31
+  ppRPA Beryllium b3lyp t (davidson) roots 40 groups 15 0.7s
+    3P deg 3/3 w 1.000 omega 128.462 exc 2.864 d_raw 0.015 d_frac 0.02
+    3P deg 3/3 w 1.000 omega 133.541 exc 7.944 d_raw 1.000 d_frac 1.00
+    3S deg 1/1 w 1.000 omega 134.025 exc 8.427 d_raw 0.029 d_frac 0.03
+    3P deg 3/3 w 1.000 omega 134.934 exc 9.336 d_raw 0.008 d_frac 0.01
+    3P deg 3/3 w 1.000 omega 138.129 exc 12.531 d_raw 0.987 d_frac 0.99
+    3D deg 5/5 w 1.000 omega 138.600 exc 13.003 d_raw 1.000 d_frac 1.00
+    3S deg 1/1 w 1.000 omega 138.874 exc 13.277 d_raw 0.970 d_frac 0.97
+    3P deg 3/3 w 1.000 omega 138.932 exc 13.334 d_raw 1.000 d_frac 1.00
+    3P deg 3/3 w 1.000 omega 140.477 exc 14.879 d_raw 0.009 d_frac 0.01
+    3S deg 1/1 w 1.000 omega 142.185 exc 16.588 d_raw 0.346 d_frac 0.35
+    3D deg 5/5 w 1.000 omega 143.741 exc 18.144 d_raw 0.999 d_frac 1.00
+    3P deg 3/3 w 1.000 omega 145.031 exc 19.434 d_raw 1.000 d_frac 1.00
+== Beryllium done 2.7

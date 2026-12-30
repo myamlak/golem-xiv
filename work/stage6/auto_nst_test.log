@@ -1,0 +1,12 @@
+Carbon_trimer nst 2: k 3 nel 2 act [8, 9, 10] (37s) T2.91[d0.00] | T2.92[d0.00] | S3.90[d0.00] | S3.98[d0.00] | T7.22[d1.00] | S7.82[d1.00] | S7.89[d1.00]
+    ref 1Pi_g P 77.0 4.042
+    ref 1Delta_g G 1.0 5.263
+    ref 1Sigma_g+ G 1.0 5.924
+Carbon_trimer nst 3: k 5 nel 6 act [6, 7, 8, 9, 10] (32s) T2.81[d0.00] | T3.03[d0.00] | T3.61[d0.00] | S3.90[d0.00] | S3.93[d0.01] | T4.46[d0.00] | S4.60[d0.01]
+    ref 1Pi_g P 77.0 4.042
+    ref 1Delta_g G 1.0 5.263
+    ref 1Sigma_g+ G 1.0 5.924
+Carbon_trimer nst 4: k 6 nel 8 act [5, 6, 7, 8, 9, 10] (31s) T2.33[d0.18] | S2.34[d0.20] | T2.80[d0.11] | S2.91[d0.26] | T3.15[d0.14] | T3.55[d0.18] | S3.62[d0.17]
+    ref 1Pi_g P 77.0 4.042
+    ref 1Delta_g G 1.0 5.263
+    ref 1Sigma_g+ G 1.0 5.924

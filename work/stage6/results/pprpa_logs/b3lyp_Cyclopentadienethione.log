@@ -1,0 +1,28 @@
+== Cyclopentadienethione b3lyp davidson
+  ppRPA Cyclopentadienethione b3lyp s (davidson) roots 40 groups 40 1.4s
+    1A1 deg 1/1 omega 7.905 exc 0.000 d_raw 0.007 d_frac 0.01
+    1B2 deg 1/1 omega 10.254 exc 2.349 d_raw 0.007 d_frac 0.01
+    1A1 deg 1/1 omega 12.193 exc 4.288 d_raw 1.007 d_frac 1.00
+    1A2 deg 1/1 omega 14.910 exc 7.006 d_raw 0.010 d_frac 0.01
+    1B2 deg 1/1 omega 15.187 exc 7.282 d_raw 0.113 d_frac 0.11
+    1A1 deg 1/1 omega 15.365 exc 7.460 d_raw 0.117 d_frac 0.12
+    1A2 deg 1/1 omega 15.536 exc 7.631 d_raw 0.011 d_frac 0.01
+    1B1 deg 1/1 omega 15.662 exc 7.757 d_raw 0.012 d_frac 0.01
+    1A2 deg 1/1 omega 16.100 exc 8.195 d_raw 0.012 d_frac 0.01
+    1A2 deg 1/1 omega 16.259 exc 8.354 d_raw 0.012 d_frac 0.01
+    1B1 deg 1/1 omega 16.285 exc 8.380 d_raw 0.049 d_frac 0.05
+    1B2 deg 1/1 omega 16.469 exc 8.564 d_raw 0.027 d_frac 0.03
+  ppRPA Cyclopentadienethione b3lyp t (davidson) roots 40 groups 40 1.5s
+    3B2 deg 1/1 omega 9.505 exc 1.600 d_raw 0.009 d_frac 0.01
+    3B2 deg 1/1 omega 14.031 exc 6.126 d_raw 0.060 d_frac 0.06
+    3A1 deg 1/1 omega 14.056 exc 6.151 d_raw 0.041 d_frac 0.04
+    3A2 deg 1/1 omega 14.837 exc 6.933 d_raw 0.009 d_frac 0.01
+    3A2 deg 1/1 omega 15.454 exc 7.549 d_raw 0.008 d_frac 0.01
+    3B1 deg 1/1 omega 15.629 exc 7.724 d_raw 0.011 d_frac 0.01
+    3A1 deg 1/1 omega 15.776 exc 7.871 d_raw 0.962 d_frac 0.96
+    3A2 deg 1/1 omega 15.889 exc 7.984 d_raw 0.011 d_frac 0.01
+    3B2 deg 1/1 omega 16.002 exc 8.097 d_raw 0.929 d_frac 0.93
+    3A2 deg 1/1 omega 16.085 exc 8.180 d_raw 0.010 d_frac 0.01
+    3B1 deg 1/1 omega 16.194 exc 8.289 d_raw 0.035 d_frac 0.03
+    3B2 deg 1/1 omega 16.324 exc 8.419 d_raw 0.015 d_frac 0.02
+== Cyclopentadienethione done 410.4

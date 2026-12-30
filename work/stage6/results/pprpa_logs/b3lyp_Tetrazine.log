@@ -1,0 +1,28 @@
+== Tetrazine b3lyp davidson
+  ppRPA Tetrazine b3lyp s (davidson) roots 40 groups 39 2.9s
+    1Ag deg 1/1 omega 11.719 exc 0.000 d_raw 0.003 d_frac 0.00
+    1B1u deg 1/1 omega 14.427 exc 2.708 d_raw 0.009 d_frac 0.01
+    1Au deg 1/1 omega 15.536 exc 3.817 d_raw 0.007 d_frac 0.01
+    1Ag deg 1/1 omega 16.930 exc 5.211 d_raw 1.007 d_frac 1.00
+    1B1g deg 1/1 omega 18.770 exc 7.051 d_raw 1.001 d_frac 1.00
+    1B1g deg 1/1 omega 19.391 exc 7.672 d_raw 0.003 d_frac 0.00
+    1B3g deg 1/1 omega 19.549 exc 7.830 d_raw 0.035 d_frac 0.03
+    1B2u deg 1/1 omega 20.009 exc 8.290 d_raw 0.002 d_frac 0.00
+    1Ag deg 1/1 omega 20.397 exc 8.678 d_raw 0.999 d_frac 1.00
+    1B1g deg 1/1 omega 20.468 exc 8.749 d_raw 0.003 d_frac 0.00
+    1Au deg 1/1 omega 20.832 exc 9.113 d_raw 0.016 d_frac 0.02
+    1Ag deg 1/1 omega 21.006 exc 9.287 d_raw 0.009 d_frac 0.01
+  ppRPA Tetrazine b3lyp t (davidson) roots 40 groups 40 3.1s
+    3B1u deg 1/1 omega 13.862 exc 2.143 d_raw 0.007 d_frac 0.01
+    3Au deg 1/1 omega 15.294 exc 3.575 d_raw 0.006 d_frac 0.01
+    3B1g deg 1/1 omega 17.722 exc 6.003 d_raw 1.003 d_frac 1.00
+    3B3g deg 1/1 omega 19.105 exc 7.386 d_raw 0.025 d_frac 0.02
+    3B1g deg 1/1 omega 19.334 exc 7.615 d_raw 0.003 d_frac 0.00
+    3B2u deg 1/1 omega 19.973 exc 8.254 d_raw 0.005 d_frac 0.01
+    3B2u deg 1/1 omega 20.198 exc 8.479 d_raw 0.997 d_frac 1.00
+    3B1g deg 1/1 omega 20.397 exc 8.678 d_raw 0.003 d_frac 0.00
+    3Ag deg 1/1 omega 20.787 exc 9.068 d_raw 0.004 d_frac 0.00
+    3Au deg 1/1 omega 20.820 exc 9.101 d_raw 0.015 d_frac 0.01
+    3B3u deg 1/1 omega 21.092 exc 9.373 d_raw 0.003 d_frac 0.00
+    3B3g deg 1/1 omega 21.887 exc 10.168 d_raw 0.008 d_frac 0.01
+== Tetrazine done 240.7

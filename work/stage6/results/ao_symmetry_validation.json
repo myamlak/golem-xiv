@@ -1,0 +1,248 @@
+{
+ "schema": "ao-symmetry-validation/1",
+ "commit": "f4a5fcd178b56f05f4d80c2e1d9597bb58b41e42",
+ "timestamp": "2026-12-26 19:01:25",
+ "method": "exact Wigner-D matrices from atom permutation and shell l",
+ "thresholds": {
+  "aores": 1e-06,
+  "unitarity": 1e-12,
+  "group_law": 1e-08
+ },
+ "all_pass": true,
+ "molecules": {
+  "Acrolein": {
+   "group": "Cs",
+   "nops": 2,
+   "nao": 80,
+   "aores": 1.0658141036401503e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Benzene": {
+   "group": "D6h",
+   "nops": 24,
+   "nao": 120,
+   "aores": 2.264625837966605e-07,
+   "max_unitarity": 6.661338147750939e-16,
+   "max_group_law": 9.288524980968402e-10,
+   "pass_": true
+  },
+  "Benzoquinone": {
+   "group": "D2h",
+   "nops": 8,
+   "nao": 152,
+   "aores": 4.440892098500626e-16,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Beryllium": {
+   "group": "SO3",
+   "nops": 60,
+   "nao": 18,
+   "aores": 2.4424906541753444e-15,
+   "max_unitarity": 1.3322676295501878e-15,
+   "max_group_law": 5.8928348320789245e-15,
+   "pass_": true
+  },
+  "Borole": {
+   "group": "C2v",
+   "nops": 4,
+   "nao": 100,
+   "aores": 2.220446049250313e-16,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Butadiene": {
+   "group": "C2h",
+   "nops": 4,
+   "nao": 84,
+   "aores": 2.398081733190338e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.242300954899628e-16,
+   "pass_": true
+  },
+  "Carbon_dimer": {
+   "group": "D5d",
+   "nops": 20,
+   "nao": 36,
+   "aores": 1.7763568394002505e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 2.205652491346331e-15,
+   "pass_": true
+  },
+  "Carbon_trimer": {
+   "group": "D5d",
+   "nops": 20,
+   "nao": 54,
+   "aores": 1.7763568394002505e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 2.205652491346331e-15,
+   "pass_": true
+  },
+  "Criegees_Intermediate": {
+   "group": "Cs",
+   "nops": 2,
+   "nao": 58,
+   "aores": 2.5757174171303632e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Cyclobutadiene": {
+   "group": "D2h",
+   "nops": 8,
+   "nao": 80,
+   "aores": 2.1316282072803006e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Cyclopentadiene": {
+   "group": "C2v",
+   "nops": 4,
+   "nao": 102,
+   "aores": 1.509903313490213e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Cyclopentadienethione": {
+   "group": "C2v",
+   "nops": 4,
+   "nao": 120,
+   "aores": 3.552713678800501e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Cyclopentadienone": {
+   "group": "C2v",
+   "nops": 4,
+   "nao": 116,
+   "aores": 1.3322676295501878e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Diazete": {
+   "group": "C2h",
+   "nops": 4,
+   "nao": 76,
+   "aores": 1.687538997430238e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Ethylene": {
+   "group": "D2h",
+   "nops": 8,
+   "nao": 44,
+   "aores": 8.881784197001252e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Formaldehyde": {
+   "group": "C2v",
+   "nops": 4,
+   "nao": 40,
+   "aores": 8.881784197001252e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Glyoxal": {
+   "group": "C2h",
+   "nops": 4,
+   "nao": 76,
+   "aores": 5.329070518200751e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Hexatriene": {
+   "group": "C2h",
+   "nops": 4,
+   "nao": 124,
+   "aores": 3.9968028886505635e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Naphthalene": {
+   "group": "D2h",
+   "nops": 8,
+   "nao": 196,
+   "aores": 1.7763568394002505e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Nitrosomethane": {
+   "group": "Cs",
+   "nops": 2,
+   "nao": 60,
+   "aores": 9.769962616701378e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.242300954899628e-16,
+   "pass_": true
+  },
+  "Nitrous_acid": {
+   "group": "Cs",
+   "nops": 2,
+   "nao": 56,
+   "aores": 2.1316282072803006e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Nitroxyl": {
+   "group": "Cs",
+   "nops": 2,
+   "nao": 38,
+   "aores": 6.217248937900877e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.242300954899628e-16,
+   "pass_": true
+  },
+  "Octatetraene": {
+   "group": "C2h",
+   "nops": 4,
+   "nao": 164,
+   "aores": 3.552713678800501e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Oxalyl_fluoride": {
+   "group": "C2h",
+   "nops": 4,
+   "nao": 108,
+   "aores": 2.1316282072803006e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Pyrazine": {
+   "group": "D2h",
+   "nops": 8,
+   "nao": 116,
+   "aores": 2.1316282072803006e-14,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  },
+  "Tetrazine": {
+   "group": "D2h",
+   "nops": 8,
+   "nao": 112,
+   "aores": 3.552713678800501e-15,
+   "max_unitarity": 4.440892098500626e-16,
+   "max_group_law": 4.898587196589415e-16,
+   "pass_": true
+  }
+ }
+}

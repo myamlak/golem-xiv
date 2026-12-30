@@ -1,0 +1,7 @@
+== Carbon_dimer lc_blyp N=4096
+  Carbon_dimer lc_blyp seed 1 rms 0.227 14.1s
+  Carbon_dimer lc_blyp seed 2 rms 0.230 17.0s
+== Carbon_dimer done 41.8s active 6e 4o irr ['Sigma_u-', 'Pi_u', 'Pi_u', 'Sigma_g+'] closure 3.7e-11
+   1Delta_g     genuine  e    2.390 ref    2.292 err +0.098 sd 0.026 w2 1.00 W 0.50
+   1Sigma_g+    genuine  e    3.065 ref    2.509 err +0.556 sd 0.038 w2 0.99 W 0.49
+   3Sigma_g-    genuine  e    1.419 ref    1.394 err +0.025 sd 0.004 w2 1.00 W 0.00

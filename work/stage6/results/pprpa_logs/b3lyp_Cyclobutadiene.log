@@ -1,0 +1,28 @@
+== Cyclobutadiene b3lyp davidson
+  ppRPA Cyclobutadiene b3lyp s (davidson) roots 40 groups 40 2.1s
+    1Ag deg 1/1 omega 13.979 exc 0.000 d_raw 0.039 d_frac 0.04
+    1B1g deg 1/1 omega 17.322 exc 3.343 d_raw 0.022 d_frac 0.02
+    1Ag deg 1/1 omega 18.042 exc 4.063 d_raw 0.986 d_frac 0.98
+    1B1u deg 1/1 omega 19.855 exc 5.877 d_raw 0.021 d_frac 0.02
+    1B2g deg 1/1 omega 19.880 exc 5.902 d_raw 0.018 d_frac 0.02
+    1Au deg 1/1 omega 20.190 exc 6.212 d_raw 0.018 d_frac 0.02
+    1B3g deg 1/1 omega 20.735 exc 6.757 d_raw 0.051 d_frac 0.05
+    1B2g deg 1/1 omega 21.074 exc 7.096 d_raw 0.019 d_frac 0.02
+    1B3u deg 1/1 omega 21.249 exc 7.270 d_raw 0.011 d_frac 0.01
+    1B2g deg 1/1 omega 21.563 exc 7.585 d_raw 0.009 d_frac 0.01
+    1B1u deg 1/1 omega 21.571 exc 7.592 d_raw 0.043 d_frac 0.04
+    1B2u deg 1/1 omega 21.851 exc 7.873 d_raw 0.027 d_frac 0.03
+  ppRPA Cyclobutadiene b3lyp t (davidson) roots 40 groups 39 1.9s
+    3B1g deg 1/1 omega 15.183 exc 1.205 d_raw 0.006 d_frac 0.01
+    3B2u deg 1/1 omega 18.676 exc 4.697 d_raw 0.005 d_frac 0.00
+    3B1u deg 1/1 omega 19.664 exc 5.685 d_raw 0.015 d_frac 0.02
+    3B2g deg 1/1 omega 19.839 exc 5.861 d_raw 0.015 d_frac 0.01
+    3Au deg 1/1 omega 20.136 exc 6.158 d_raw 0.015 d_frac 0.02
+    3B3u deg 1/1 omega 20.523 exc 6.545 d_raw 1.000 d_frac 1.00
+    3B3g deg 1/1 omega 20.679 exc 6.700 d_raw 0.034 d_frac 0.03
+    3B2g deg 1/1 omega 20.832 exc 6.853 d_raw 0.010 d_frac 0.01
+    3B3u deg 1/1 omega 21.101 exc 7.123 d_raw 0.006 d_frac 0.01
+    3B1u deg 1/1 omega 21.355 exc 7.376 d_raw 0.037 d_frac 0.04
+    3B2g deg 1/1 omega 21.510 exc 7.531 d_raw 0.010 d_frac 0.01
+    3Au deg 1/1 omega 21.821 exc 7.843 d_raw 0.983 d_frac 0.98
+== Cyclobutadiene done 134.4

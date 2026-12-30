@@ -1,0 +1,29 @@
+== Carbon_dimer b3lyp davidson
+  WARNING Carbon_dimer b3lyp: N-2 reference breaks D5d (occ defect 0.997, vir defect 0.997); irrep weights are pair-amplitude projections only
+  ppRPA Carbon_dimer b3lyp s (davidson) roots 40 groups 40 0.9s
+    1mixed deg 1/1 w 0.526 omega 14.822 exc 0.000 d_raw 0.093 d_frac 0.09
+    1Pi_u deg 1/2 w 1.000 omega 15.289 exc 0.467 d_raw 0.014 d_frac 0.01
+    1Sigma_g+ deg 1/1 w 0.976 omega 15.933 exc 1.111 d_raw 0.975 d_frac 0.96
+    1mixed deg 1/2 w 0.505 omega 22.488 exc 7.667 d_raw 0.014 d_frac 0.01
+    1Pi_g deg 1/2 w 1.000 omega 23.463 exc 8.641 d_raw 1.011 d_frac 1.00
+    1Pi_g deg 1/2 w 1.000 omega 23.731 exc 8.910 d_raw 0.987 d_frac 0.99
+    1mixed deg 1/1 w 0.501 omega 25.717 exc 10.895 d_raw 0.021 d_frac 0.02
+    1Pi_u deg 1/2 w 1.000 omega 26.306 exc 11.484 d_raw 0.070 d_frac 0.07
+    1Pi_g deg 1/2 w 1.000 omega 27.122 exc 12.300 d_raw 0.020 d_frac 0.02
+    1mixed deg 1/1 w 0.835 omega 27.187 exc 12.366 d_raw 0.685 d_frac 0.68
+    1mixed deg 1/2 w 0.503 omega 27.302 exc 12.480 d_raw 0.009 d_frac 0.01
+    1mixed deg 1/1 w 0.665 omega 27.785 exc 12.963 d_raw 0.356 d_frac 0.36
+  ppRPA Carbon_dimer b3lyp t (davidson) roots 40 groups 40 0.8s
+    3Pi_u deg 1/2 w 1.000 omega 14.131 exc -0.691 d_raw 0.014 d_frac 0.01
+    3mixed deg 1/1 w 0.500 omega 19.569 exc 4.748 d_raw 0.005 d_frac 0.00
+    3mixed deg 1/1 w 0.503 omega 21.876 exc 7.054 d_raw 0.011 d_frac 0.01
+    3Pi_g deg 1/2 w 1.000 omega 21.962 exc 7.141 d_raw 0.984 d_frac 0.98
+    3Pi_g deg 1/2 w 1.000 omega 21.986 exc 7.165 d_raw 1.005 d_frac 1.00
+    3Pi_u deg 1/2 w 1.000 omega 26.266 exc 11.444 d_raw 0.011 d_frac 0.01
+    3Sigma_g+ deg 1/1 w 0.907 omega 26.706 exc 11.885 d_raw 0.814 d_frac 0.81
+    3Pi_g deg 1/2 w 1.000 omega 27.073 exc 12.252 d_raw 0.014 d_frac 0.01
+    3mixed deg 1/1 w 0.503 omega 27.267 exc 12.445 d_raw 0.010 d_frac 0.01
+    3mixed deg 1/1 w 0.593 omega 27.303 exc 12.481 d_raw 0.190 d_frac 0.19
+    3Pi_u deg 1/2 w 1.000 omega 27.862 exc 13.040 d_raw 0.778 d_frac 0.78
+    3Pi_u deg 1/2 w 1.000 omega 27.973 exc 13.152 d_raw 1.000 d_frac 1.00
+== Carbon_dimer done 18.0

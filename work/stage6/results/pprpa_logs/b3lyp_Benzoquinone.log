@@ -1,0 +1,28 @@
+== Benzoquinone b3lyp davidson
+  ppRPA Benzoquinone b3lyp s (davidson) roots 40 groups 39 6.1s
+    1Ag deg 1/1 omega 7.601 exc 0.000 d_raw 0.001 d_frac 0.00
+    1B3g deg 1/1 omega 10.795 exc 3.194 d_raw 0.007 d_frac 0.01
+    1Ag deg 1/1 omega 13.638 exc 6.037 d_raw 1.007 d_frac 1.00
+    1B1u deg 1/1 omega 13.691 exc 6.089 d_raw 0.008 d_frac 0.01
+    1Au deg 1/1 omega 14.804 exc 7.203 d_raw 0.014 d_frac 0.01
+    1B1g deg 1/1 omega 16.130 exc 8.529 d_raw 0.003 d_frac 0.00
+    1B3u deg 1/1 omega 16.616 exc 9.015 d_raw 0.003 d_frac 0.00
+    1B1g deg 1/1 omega 16.862 exc 9.261 d_raw 0.003 d_frac 0.00
+    1B2u deg 1/1 omega 17.179 exc 9.578 d_raw 0.003 d_frac 0.00
+    1Au deg 1/1 omega 17.499 exc 9.898 d_raw 0.002 d_frac 0.00
+    1B3g deg 1/1 omega 17.674 exc 10.073 d_raw 0.012 d_frac 0.01
+    1B2u deg 1/1 omega 17.703 exc 10.101 d_raw 1.000 d_frac 1.00
+  ppRPA Benzoquinone b3lyp t (davidson) roots 40 groups 40 6.8s
+    3B3g deg 1/1 omega 10.572 exc 2.971 d_raw 0.006 d_frac 0.01
+    3B1u deg 1/1 omega 13.545 exc 5.944 d_raw 0.006 d_frac 0.01
+    3Au deg 1/1 omega 14.674 exc 7.073 d_raw 0.011 d_frac 0.01
+    3B2u deg 1/1 omega 15.982 exc 8.381 d_raw 1.000 d_frac 1.00
+    3B1g deg 1/1 omega 16.050 exc 8.449 d_raw 0.002 d_frac 0.00
+    3B3u deg 1/1 omega 16.193 exc 8.591 d_raw 1.000 d_frac 1.00
+    3B3u deg 1/1 omega 16.515 exc 8.914 d_raw 0.003 d_frac 0.00
+    3B1g deg 1/1 omega 16.756 exc 9.154 d_raw 0.002 d_frac 0.00
+    3B2u deg 1/1 omega 17.079 exc 9.477 d_raw 0.003 d_frac 0.00
+    3Au deg 1/1 omega 17.490 exc 9.888 d_raw 0.002 d_frac 0.00
+    3B3g deg 1/1 omega 17.626 exc 10.024 d_raw 0.009 d_frac 0.01
+    3Ag deg 1/1 omega 17.748 exc 10.147 d_raw 0.002 d_frac 0.00
+== Benzoquinone done 847.8

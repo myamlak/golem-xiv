@@ -1,0 +1,282 @@
+{
+ "schema": "rule-u-batch-validation/1",
+ "commit": "772023aea3c6620e3958ad1cbbf37aa27d5f882d",
+ "timestamp": "2026-12-26 18:40:15",
+ "method": "batched J and K omega contractions in one VHF pass plus per-determinant grid XC",
+ "water": {
+  "lc_blyp": [
+   {
+    "n": 1,
+    "max_abs_diff_Ha": 1.4210854715202004e-14,
+    "diff_Ha": [
+     1.4210854715202004e-14
+    ]
+   },
+   {
+    "n": 4,
+    "max_abs_diff_Ha": 1.4210854715202004e-14,
+    "diff_Ha": [
+     1.4210854715202004e-14,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "pbe0": [
+   {
+    "n": 1,
+    "max_abs_diff_Ha": 0.0,
+    "diff_Ha": [
+     0.0
+    ]
+   },
+   {
+    "n": 4,
+    "max_abs_diff_Ha": 7.105427357601002e-15,
+    "diff_Ha": [
+     0.0,
+     7.105427357601002e-15,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "pbe": [
+   {
+    "n": 1,
+    "max_abs_diff_Ha": 0.0,
+    "diff_Ha": [
+     0.0
+    ]
+   },
+   {
+    "n": 4,
+    "max_abs_diff_Ha": 0.0,
+    "diff_Ha": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ "formaldehyde": {
+  "all_equal": true,
+  "fields_same": {
+   "nel": true,
+   "k": true,
+   "act": true,
+   "no_a": true,
+   "nv_a": true,
+   "occ_weights": true,
+   "virt_weights": true,
+   "tda_converged": true,
+   "doubles_selected": true
+  },
+  "doubles_cluster_max_abs_diff_eV": 9.017639968078583e-10,
+  "old_doubles_clusters": [
+   {
+    "start": 0,
+    "end": 1,
+    "min": -3947.4232840917925,
+    "max": -3947.4232840917925,
+    "intersects": true
+   },
+   {
+    "start": 1,
+    "end": 2,
+    "min": -3942.084872250306,
+    "max": -3942.084872250306,
+    "intersects": false
+   },
+   {
+    "start": 2,
+    "end": 3,
+    "min": -3936.0353292849027,
+    "max": -3936.0353292849027,
+    "intersects": false
+   },
+   {
+    "start": 3,
+    "end": 4,
+    "min": -3934.0363573676186,
+    "max": -3934.0363573676186,
+    "intersects": false
+   },
+   {
+    "start": 4,
+    "end": 5,
+    "min": -3931.56176237032,
+    "max": -3931.56176237032,
+    "intersects": false
+   },
+   {
+    "start": 5,
+    "end": 6,
+    "min": -3930.935702743001,
+    "max": -3930.935702743001,
+    "intersects": false
+   },
+   {
+    "start": 6,
+    "end": 7,
+    "min": -3929.8255070270984,
+    "max": -3929.8255070270984,
+    "intersects": false
+   },
+   {
+    "start": 7,
+    "end": 8,
+    "min": -3925.731201711221,
+    "max": -3925.731201711221,
+    "intersects": false
+   },
+   {
+    "start": 8,
+    "end": 9,
+    "min": -3922.7723418135442,
+    "max": -3922.7723418135442,
+    "intersects": false
+   },
+   {
+    "start": 9,
+    "end": 11,
+    "min": -3922.343399107557,
+    "max": -3922.3408054290967,
+    "intersects": false
+   },
+   {
+    "start": 11,
+    "end": 12,
+    "min": -3919.247556378939,
+    "max": -3919.247556378939,
+    "intersects": false
+   },
+   {
+    "start": 12,
+    "end": 13,
+    "min": -3916.439924017741,
+    "max": -3916.439924017741,
+    "intersects": false
+   },
+   {
+    "start": 13,
+    "end": 14,
+    "min": -3915.705976490706,
+    "max": -3915.705976490706,
+    "intersects": false
+   },
+   {
+    "start": 14,
+    "end": 15,
+    "min": -3915.2739466497137,
+    "max": -3915.2739466497137,
+    "intersects": false
+   }
+  ],
+  "new_doubles_clusters": [
+   {
+    "start": 0,
+    "end": 1,
+    "min": -3947.4232840920836,
+    "max": -3947.4232840920836,
+    "intersects": true
+   },
+   {
+    "start": 1,
+    "end": 2,
+    "min": -3942.084872250289,
+    "max": -3942.084872250289,
+    "intersects": false
+   },
+   {
+    "start": 2,
+    "end": 3,
+    "min": -3936.0353292852647,
+    "max": -3936.0353292852647,
+    "intersects": false
+   },
+   {
+    "start": 3,
+    "end": 4,
+    "min": -3934.0363573682143,
+    "max": -3934.0363573682143,
+    "intersects": false
+   },
+   {
+    "start": 4,
+    "end": 5,
+    "min": -3931.5617623710727,
+    "max": -3931.5617623710727,
+    "intersects": false
+   },
+   {
+    "start": 5,
+    "end": 6,
+    "min": -3930.935702743624,
+    "max": -3930.935702743624,
+    "intersects": false
+   },
+   {
+    "start": 6,
+    "end": 7,
+    "min": -3929.825507027746,
+    "max": -3929.825507027746,
+    "intersects": false
+   },
+   {
+    "start": 7,
+    "end": 8,
+    "min": -3925.731201711364,
+    "max": -3925.731201711364,
+    "intersects": false
+   },
+   {
+    "start": 8,
+    "end": 9,
+    "min": -3922.7723418138507,
+    "max": -3922.7723418138507,
+    "intersects": false
+   },
+   {
+    "start": 9,
+    "end": 11,
+    "min": -3922.3433991077586,
+    "max": -3922.340805429236,
+    "intersects": false
+   },
+   {
+    "start": 11,
+    "end": 12,
+    "min": -3919.2475563796133,
+    "max": -3919.2475563796133,
+    "intersects": false
+   },
+   {
+    "start": 12,
+    "end": 13,
+    "min": -3916.4399240186426,
+    "max": -3916.4399240186426,
+    "intersects": false
+   },
+   {
+    "start": 13,
+    "end": 14,
+    "min": -3915.7059764913934,
+    "max": -3915.7059764913934,
+    "intersects": false
+   },
+   {
+    "start": 14,
+    "end": 15,
+    "min": -3915.2739466504654,
+    "max": -3915.2739466504654,
+    "intersects": false
+   }
+  ],
+  "old_seconds": 34.4,
+  "new_seconds": 18.9
+ }
+}

@@ -1,0 +1,11 @@
+== Be lc_blyp/6-31+g* k 4 nel 2 act [1, 2, 3, 4] rms 0.073 prep 3s samp 11s
+   T2.85[d 0.00] | T3.16[d 0.00] | T4.03[d 0.00] | S5.53[d 0.00] | S5.60[d 0.00] | S5.85[d 0.00] | T7.45[d 1.00] | S7.86[d 1.00]
+== Nitroxyl lc_blyp/6-31+g* k 4 nel 4 act [6, 7, 8, 9] rms 0.229 prep 18s samp 21s
+   T0.69[d 0.01] | S1.55[d 0.02] | S4.17[d 0.99] | T5.53[d 0.00] | T6.96[d 0.01] | S7.07[d 0.01] | T8.80[d 0.99] | T9.09[d 0.95]
+   ref 1A' G 0.0% : pople 4.511 avdz 4.397 avtz 4.333
+== Formaldehyde lc_blyp/6-31+g* k 3 nel 2 act [7, 8, 9] rms 0.096 prep 12s samp 24s
+   T3.76[d 0.00] | S4.27[d 0.00] | S8.15[d 0.00] | T8.27[d 0.00] | S11.07[d 1.00] | T14.64[d 1.00] | S14.70[d 1.00] | S21.83[d 1.00]
+   ref 1A1 G 5.0% : pople 10.859 avdz 10.422 avtz 10.426
+== Ethylene lc_blyp/6-31+g* k 3 nel 2 act [7, 8, 9] rms 0.079 prep 20s samp 33s
+   T4.91[d 0.00] | T7.98[d 0.00] | S8.05[d 0.00] | S8.08[d 0.00] | S13.28[d 0.99] | T15.25[d 1.00] | S15.36[d 1.00] | S18.65[d 1.00]
+   ref 1Ag G 20.0% : pople 13.387 avdz 13.068 avtz 12.899

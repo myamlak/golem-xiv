@@ -1,0 +1,28 @@
+== Nitrous_acid b3lyp davidson
+  ppRPA Nitrous_acid b3lyp s (davidson) roots 40 groups 40 0.3s
+    1A' deg 1/1 omega 14.973 exc 0.000 d_raw 0.017 d_frac 0.02
+    1A'' deg 1/1 omega 18.846 exc 3.873 d_raw 0.025 d_frac 0.02
+    1A' deg 1/1 omega 23.099 exc 8.126 d_raw 0.036 d_frac 0.04
+    1A' deg 1/1 omega 23.535 exc 8.562 d_raw 0.994 d_frac 0.98
+    1A' deg 1/1 omega 25.254 exc 10.281 d_raw 0.018 d_frac 0.02
+    1A' deg 1/1 omega 25.684 exc 10.711 d_raw 0.014 d_frac 0.01
+    1A'' deg 1/1 omega 26.290 exc 11.317 d_raw 0.225 d_frac 0.23
+    1A'' deg 1/1 omega 26.561 exc 11.588 d_raw 0.777 d_frac 0.78
+    1A' deg 1/1 omega 26.933 exc 11.961 d_raw 0.023 d_frac 0.02
+    1A' deg 1/1 omega 27.626 exc 12.653 d_raw 0.024 d_frac 0.02
+    1A'' deg 1/1 omega 27.952 exc 12.979 d_raw 0.887 d_frac 0.88
+    1A' deg 1/1 omega 28.453 exc 13.480 d_raw 0.029 d_frac 0.03
+  ppRPA Nitrous_acid b3lyp t (davidson) roots 40 groups 40 0.2s
+    3A'' deg 1/1 omega 17.888 exc 2.915 d_raw 0.022 d_frac 0.02
+    3A' deg 1/1 omega 21.309 exc 6.337 d_raw 0.009 d_frac 0.01
+    3A' deg 1/1 omega 23.037 exc 8.064 d_raw 0.021 d_frac 0.02
+    3A' deg 1/1 omega 25.467 exc 10.495 d_raw 0.011 d_frac 0.01
+    3A'' deg 1/1 omega 26.278 exc 11.306 d_raw 0.122 d_frac 0.12
+    3A' deg 1/1 omega 26.339 exc 11.367 d_raw 0.007 d_frac 0.01
+    3A'' deg 1/1 omega 26.375 exc 11.403 d_raw 0.910 d_frac 0.91
+    3A'' deg 1/1 omega 27.356 exc 12.384 d_raw 0.944 d_frac 0.94
+    3A' deg 1/1 omega 27.374 exc 12.401 d_raw 0.018 d_frac 0.02
+    3A' deg 1/1 omega 27.917 exc 12.944 d_raw 0.011 d_frac 0.01
+    3A'' deg 1/1 omega 28.654 exc 13.681 d_raw 0.034 d_frac 0.03
+    3A' deg 1/1 omega 28.793 exc 13.821 d_raw 0.008 d_frac 0.01
+== Nitrous_acid done 35.3

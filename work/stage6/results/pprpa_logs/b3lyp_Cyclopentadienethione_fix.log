@@ -1,0 +1,29 @@
+== Cyclopentadienethione b3lyp davidson
+  WARNING Cyclopentadienethione b3lyp: N-2 reference breaks C2v (occ defect 0.966, vir defect 0.966); irrep weights are pair-amplitude projections only
+  ppRPA Cyclopentadienethione b3lyp s (davidson) roots 40 groups 40 3.2s
+    1mixed deg 1/1 w 0.520 omega 7.905 exc 0.000 d_raw 0.007 d_frac 0.01
+    1mixed deg 1/1 w 0.591 omega 10.254 exc 2.349 d_raw 0.007 d_frac 0.01
+    1A1 deg 1/1 w 0.999 omega 12.193 exc 4.288 d_raw 1.007 d_frac 1.00
+    1mixed deg 1/1 w 0.592 omega 14.910 exc 7.006 d_raw 0.010 d_frac 0.01
+    1mixed deg 1/1 w 0.631 omega 15.187 exc 7.282 d_raw 0.113 d_frac 0.11
+    1mixed deg 1/1 w 0.632 omega 15.365 exc 7.460 d_raw 0.117 d_frac 0.12
+    1mixed deg 1/1 w 0.592 omega 15.536 exc 7.631 d_raw 0.011 d_frac 0.01
+    1mixed deg 1/1 w 0.594 omega 15.662 exc 7.757 d_raw 0.012 d_frac 0.01
+    1mixed deg 1/1 w 0.595 omega 16.100 exc 8.195 d_raw 0.012 d_frac 0.01
+    1mixed deg 1/1 w 0.593 omega 16.259 exc 8.354 d_raw 0.012 d_frac 0.01
+    1mixed deg 1/1 w 0.609 omega 16.285 exc 8.380 d_raw 0.049 d_frac 0.05
+    1mixed deg 1/1 w 0.600 omega 16.469 exc 8.564 d_raw 0.027 d_frac 0.03
+  ppRPA Cyclopentadienethione b3lyp t (davidson) roots 40 groups 40 4.6s
+    3mixed deg 1/1 w 0.593 omega 9.505 exc 1.600 d_raw 0.009 d_frac 0.01
+    3mixed deg 1/1 w 0.612 omega 14.031 exc 6.126 d_raw 0.060 d_frac 0.06
+    3mixed deg 1/1 w 0.606 omega 14.056 exc 6.151 d_raw 0.041 d_frac 0.04
+    3mixed deg 1/1 w 0.594 omega 14.837 exc 6.933 d_raw 0.009 d_frac 0.01
+    3mixed deg 1/1 w 0.593 omega 15.454 exc 7.549 d_raw 0.008 d_frac 0.01
+    3mixed deg 1/1 w 0.595 omega 15.629 exc 7.724 d_raw 0.011 d_frac 0.01
+    3A1 deg 1/1 w 0.984 omega 15.776 exc 7.871 d_raw 0.962 d_frac 0.96
+    3mixed deg 1/1 w 0.594 omega 15.889 exc 7.984 d_raw 0.011 d_frac 0.01
+    3B2 deg 1/1 w 0.970 omega 16.002 exc 8.097 d_raw 0.929 d_frac 0.93
+    3mixed deg 1/1 w 0.594 omega 16.085 exc 8.180 d_raw 0.010 d_frac 0.01
+    3mixed deg 1/1 w 0.605 omega 16.194 exc 8.289 d_raw 0.035 d_frac 0.03
+    3mixed deg 1/1 w 0.597 omega 16.324 exc 8.419 d_raw 0.015 d_frac 0.02
+== Cyclopentadienethione done 550.4

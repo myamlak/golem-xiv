@@ -1,0 +1,5 @@
+== Beryllium lc_blyp N=4096
+  Beryllium lc_blyp seed 1 rms 0.086 19.6s
+  Beryllium lc_blyp seed 2 rms 0.084 15.8s
+== Beryllium done 64.1s active 2e 7o irr ['S', 'P', 'P', 'P', 'P', 'P', 'P'] closure 2.9e-11
+   1D           genuine  e    8.058 ref    8.038 err +0.020 sd 0.019 w2 1.00 W 1.00

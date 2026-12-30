@@ -1,0 +1,3 @@
+== direct vs Davidson Ethylene
+  result: {'max_energy_diff_eV': 1.5558522248326768e-12, 'pass_energy': True, 'seconds': 33.5}
+wrote results/pprpa_validation\validation_b3lyp.json

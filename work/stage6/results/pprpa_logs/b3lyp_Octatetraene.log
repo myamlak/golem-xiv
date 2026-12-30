@@ -1,0 +1,28 @@
+== Octatetraene b3lyp davidson
+  ppRPA Octatetraene b3lyp s (davidson) roots 40 groups 40 2.6s
+    1Ag deg 1/1 omega 7.673 exc 0.000 d_raw 0.050 d_frac 0.05
+    1Ag deg 1/1 omega 11.843 exc 4.171 d_raw 0.548 d_frac 0.55
+    1Bu deg 1/1 omega 12.276 exc 4.603 d_raw 0.097 d_frac 0.10
+    1Au deg 1/1 omega 13.545 exc 5.872 d_raw 0.053 d_frac 0.05
+    1Bu deg 1/1 omega 13.667 exc 5.994 d_raw 0.283 d_frac 0.28
+    1Bg deg 1/1 omega 13.777 exc 6.105 d_raw 0.084 d_frac 0.08
+    1Au deg 1/1 omega 13.881 exc 6.209 d_raw 0.093 d_frac 0.09
+    1Ag deg 1/1 omega 13.893 exc 6.221 d_raw 0.174 d_frac 0.17
+    1Bg deg 1/1 omega 14.165 exc 6.492 d_raw 0.093 d_frac 0.09
+    1Bg deg 1/1 omega 14.339 exc 6.667 d_raw 0.061 d_frac 0.06
+    1Au deg 1/1 omega 14.869 exc 7.196 d_raw 0.079 d_frac 0.08
+    1Bu deg 1/1 omega 15.034 exc 7.361 d_raw 0.058 d_frac 0.06
+  ppRPA Octatetraene b3lyp t (davidson) roots 40 groups 40 3.0s
+    3Bu deg 1/1 omega 9.220 exc 1.548 d_raw 0.070 d_frac 0.07
+    3Ag deg 1/1 omega 11.760 exc 4.087 d_raw 0.063 d_frac 0.06
+    3Bu deg 1/1 omega 13.254 exc 5.581 d_raw 0.207 d_frac 0.21
+    3Au deg 1/1 omega 13.531 exc 5.858 d_raw 0.051 d_frac 0.05
+    3Bg deg 1/1 omega 13.755 exc 6.083 d_raw 0.080 d_frac 0.08
+    3Ag deg 1/1 omega 13.771 exc 6.098 d_raw 0.098 d_frac 0.10
+    3Au deg 1/1 omega 13.863 exc 6.190 d_raw 0.089 d_frac 0.09
+    3Bg deg 1/1 omega 14.154 exc 6.481 d_raw 0.091 d_frac 0.09
+    3Bg deg 1/1 omega 14.313 exc 6.640 d_raw 0.058 d_frac 0.06
+    3Bu deg 1/1 omega 14.469 exc 6.797 d_raw 0.807 d_frac 0.81
+    3Au deg 1/1 omega 14.846 exc 7.174 d_raw 0.076 d_frac 0.08
+    3Bu deg 1/1 omega 14.950 exc 7.278 d_raw 0.049 d_frac 0.05
+== Octatetraene done 1174.7

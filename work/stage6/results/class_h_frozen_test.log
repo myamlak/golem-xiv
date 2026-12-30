@@ -1,0 +1,113 @@
+  00 Acrolein                 1A'        A'         matched          W 0.004 H True (239s)
+done Acrolein 239s -> results/class_h_frozen_test.json
+  10 Borole                   1A1        A1         matched          W 0.9984 H False (625s)
+  11 Borole                   1A1        A1         matched          W 0.0004 H True (625s)
+done Borole 625s -> results/class_h_frozen_test.json
+malloc(160141376) failed in CVHFallocate_JKArray
+Traceback (most recent call last):
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\freeze_class_h.py", line 192, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\freeze_class_h.py", line 154, in main
+    name, meta, recs, dt, err = fut.result()
+                                ~~~~~~~~~~^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+  21 Cyclobutadiene           1Ag        Ag         matched          W 1.0 H False (347s)
+done Cyclobutadiene 347s -> results/class_h_frozen_test.json
+  22 Cyclopentadiene          1A1        A1         matched          W 0.5649 H False (606s)
+done Cyclopentadiene 606s -> results/class_h_frozen_test.json
+Traceback (most recent call last):
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\freeze_class_h.py", line 103, in _worker
+    meta, recs = frozen_molecule(name, basis=basis, xc=xc, level=level,
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 nstates=nstates, delta_H=delta_H)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\freeze_class_h.py", line 36, in frozen_molecule
+    ctx, sinfo = B.parse_ctx(at, basis, xc, level=level, screen=False,
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             delta_H=delta_H)
+                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\bench.py", line 189, in parse_ctx
+    ctx = RQ.prepare(at, basis, xc, 'auto', 2, level=level, screen=screen,
+                     mode=mode, space=space, screen_method=screen_method,
+    ...<2 lines>...
+                     screen_batch_size=screen_batch_size,
+                     screen_tol=screen_tol)
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\requant.py", line 685, in prepare
+    PP = np.array(PP)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 7.05 GiB for an array with shape (5151, 4, 45912) and data type float64
+
+FAILED Benzene MemoryError: Unable to allocate 7.05 GiB for an array with shape (5151, 4, 45912) and data type float64
+=== resumed with closure fix c0d3e35 Sat Dec 26 20:48:58     2026 ===
+malloc(160141376) failed in CVHFallocate_JKArray
+WORKER_POOL_BROKEN: A process in the process pool was terminated abruptly while the future was running or pending.
+completed before worker failure: []
+missing: ['Benzene', 'Benzoquinone', 'Cyclopentadienethione', 'Cyclopentadienone', 'Diazete', 'Hexatriene', 'Naphthalene', 'Octatetraene', 'Oxalyl_fluoride', 'Pyrazine', 'Tetrazine']
+=== restart jobs=2 Sat Dec 26 21:04:55     2026 ===
+  01 Benzene                  1E2g       E2g        matched          W 0.5 H False (1205s)
+  02 Benzene                  1A1g       A1g        matched          W 0.2737 H True (1205s)
+done Benzene 1205s -> results/class_h_frozen_test.json
+  03 Benzoquinone             1Ag        Ag         matched          W 0.025 H True (2908s)
+  04 Benzoquinone             1B3u       B3u        not_represented  W None H None (2908s)
+  05 Benzoquinone             1B2g       B2g        not_represented  W None H None (2908s)
+  06 Benzoquinone             1Au        Au         matched          W 0.0 H True (2908s)
+  07 Benzoquinone             1B1g       B1g        matched          W 0.8764 H False (2908s)
+  08 Benzoquinone             1Ag        Ag         matched          W 0.622 H False (2908s)
+done Benzoquinone 2908s -> results/class_h_frozen_test.json
+  23 Cyclopentadienethione    1A1        A1         matched          W 0.0217 H True (1841s)
+  24 Cyclopentadienethione    1B1        B1         matched          W 0.0 H True (1841s)
+  25 Cyclopentadienethione    1A1        A1         matched          W 0.9021 H False (1841s)
+  26 Cyclopentadienethione    3B1        B1         matched          W 0.0 H True (1841s)
+done Cyclopentadienethione 1841s -> results/class_h_frozen_test.json
+=== restart jobs=3 after peer memory freed Sat Dec 26 21:58:32     2026 ===
+  31 Diazete                  1A1        A1         matched          W 0.0636 H True (226s)
+done Diazete 226s -> results/class_h_frozen_test.json
+  27 Cyclopentadienone        1A1        A1         matched          W 0.3889 H True (1768s)
+  28 Cyclopentadienone        1B1        B1         matched          W 0.0 H True (1768s)
+  29 Cyclopentadienone        1A1        A1         matched          W 0.5221 H False (1768s)
+  30 Cyclopentadienone        3B1        B1         matched          W 0.0 H True (1768s)
+done Cyclopentadienone 1768s -> results/class_h_frozen_test.json
+  35 Hexatriene               1Ag        Ag         matched          W 0.6421 H False (1930s)
+done Hexatriene 1930s -> results/class_h_frozen_test.json
+  41 Oxalyl_fluoride          1Ag        Ag         matched          W 0.7653 H False (524s)
+done Oxalyl_fluoride 524s -> results/class_h_frozen_test.json
+  42 Pyrazine                 1Ag        Ag         matched          W 0.0211 H True (544s)
+  43 Pyrazine                 1Ag        Ag         matched          W 0.7293 H False (544s)
+done Pyrazine 544s -> results/class_h_frozen_test.json
+  44 Tetrazine                1Ag        Ag         matched          W 0.9988 H False (744s)
+  45 Tetrazine                1B3g       B3g        matched          W 0.9988 H False (744s)
+  46 Tetrazine                3B3g       B3g        matched          W 0.9988 H False (744s)
+done Tetrazine 744s -> results/class_h_frozen_test.json
+  40 Octatetraene             1Ag        Ag         matched          W 0.6376 H False (2702s)
+done Octatetraene 2702s -> results/class_h_frozen_test.json
+Traceback (most recent call last):
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\freeze_class_h.py", line 103, in _worker
+    meta, recs = frozen_molecule(name, basis=basis, xc=xc, level=level,
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 nstates=nstates, delta_H=delta_H)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\freeze_class_h.py", line 36, in frozen_molecule
+    ctx, sinfo = B.parse_ctx(at, basis, xc, level=level, screen=False,
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             delta_H=delta_H)
+                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\bench.py", line 189, in parse_ctx
+    ctx = RQ.prepare(at, basis, xc, 'auto', 2, level=level, screen=screen,
+                     mode=mode, space=space, screen_method=screen_method,
+    ...<2 lines>...
+                     screen_batch_size=screen_batch_size,
+                     screen_tol=screen_tol)
+  File "C:\Users\myaml\dev\_dft-tddft-program-stage6\work\stage6\requant.py", line 656, in prepare
+    Co, Cv = C[:, occ], C[:, vir]
+                        ~^^^^^^^^
+IndexError: index 195 is out of bounds for axis 1 with size 195
+
+FAILED Naphthalene IndexError: index 195 is out of bounds for axis 1 with size 195
+=== Naphthalene retry after MO-column fix 1b6d9e1 Sat Dec 26 23:49:22     2026 ===
+  36 Naphthalene              1Ag        Ag         matched          W 0.0392 H True (4134s)
+done Naphthalene 4134s -> results/class_h_frozen_test.json

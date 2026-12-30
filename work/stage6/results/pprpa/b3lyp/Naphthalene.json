@@ -1,0 +1,7 @@
+{
+ "molecule": "Naphthalene",
+ "functional": "b3lyp",
+ "solver": "davidson",
+ "error": "MemoryError: Unable to allocate 259. MiB for an array with shape (174330, 195) and data type float64",
+ "failed": true
+}

@@ -1,0 +1,5 @@
+== Nitrosomethane lc_blyp N=4096
+  Nitrosomethane lc_blyp seed 1 rms 0.182 39.1s
+  Nitrosomethane lc_blyp seed 2 rms 0.177 43.1s
+== Nitrosomethane done 198.6s active 4e 4o irr ["A''", "A'", "A''", "A'"] closure 9.7e-13
+   1A'          genuine  e    4.732 ref    4.861 err -0.129 sd 0.019 w2 0.99 W 1.00

@@ -1,0 +1,10 @@
+skip existing results/bench\lc_blyp\Cyclopentadienone.json
+skip existing results/bench\lc_blyp\Cyclobutadiene.json
+skip existing results/bench\lc_blyp\Acrolein.json
+== Tetrazine lc_blyp N=4096
+  Tetrazine lc_blyp seed 1 rms 0.016 121.4s
+  Tetrazine lc_blyp seed 2 rms 0.016 98.0s
+== Tetrazine done 1838.5s active 2e 3o irr ['B3g', 'Au', 'B3u'] closure 7.3e-14
+   1Ag          genuine  e    5.509 ref    5.035 err +0.474 sd 0.003 w2 1.00 W 1.00
+   1B3g         genuine  e    6.966 ref    6.282 err +0.684 sd 0.001 w2 1.00 W 1.00
+   3B3g         genuine  e    6.017 ref    5.919 err +0.098 sd 0.003 w2 1.00 W 1.00

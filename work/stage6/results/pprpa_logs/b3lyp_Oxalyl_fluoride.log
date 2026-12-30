@@ -1,0 +1,28 @@
+== Oxalyl_fluoride b3lyp davidson
+  ppRPA Oxalyl_fluoride b3lyp s (davidson) roots 40 groups 40 2.7s
+    1Ag deg 1/1 omega 11.836 exc 0.000 d_raw 0.003 d_frac 0.00
+    1Au deg 1/1 omega 16.500 exc 4.664 d_raw 0.009 d_frac 0.01
+    1Bg deg 1/1 omega 20.421 exc 8.585 d_raw 0.026 d_frac 0.03
+    1Ag deg 1/1 omega 21.417 exc 9.581 d_raw 0.970 d_frac 0.97
+    1Ag deg 1/1 omega 21.837 exc 10.001 d_raw 0.036 d_frac 0.04
+    1Bu deg 1/1 omega 22.383 exc 10.547 d_raw 0.008 d_frac 0.01
+    1Au deg 1/1 omega 23.555 exc 11.719 d_raw 0.003 d_frac 0.00
+    1Bu deg 1/1 omega 23.774 exc 11.939 d_raw 0.004 d_frac 0.00
+    1Bu deg 1/1 omega 24.547 exc 12.712 d_raw 0.007 d_frac 0.01
+    1Ag deg 1/1 omega 24.899 exc 13.063 d_raw 0.004 d_frac 0.00
+    1Bg deg 1/1 omega 25.086 exc 13.251 d_raw 0.002 d_frac 0.00
+    1Ag deg 1/1 omega 25.208 exc 13.373 d_raw 0.004 d_frac 0.00
+  ppRPA Oxalyl_fluoride b3lyp t (davidson) roots 40 groups 40 4.4s
+    3Au deg 1/1 omega 16.105 exc 4.269 d_raw 0.007 d_frac 0.01
+    3Bg deg 1/1 omega 20.312 exc 8.476 d_raw 0.015 d_frac 0.01
+    3Bu deg 1/1 omega 21.509 exc 9.674 d_raw 0.006 d_frac 0.01
+    3Ag deg 1/1 omega 21.605 exc 9.770 d_raw 0.003 d_frac 0.00
+    3Bu deg 1/1 omega 23.311 exc 11.475 d_raw 0.022 d_frac 0.02
+    3Au deg 1/1 omega 23.545 exc 11.709 d_raw 0.002 d_frac 0.00
+    3Bu deg 1/1 omega 23.692 exc 11.856 d_raw 0.971 d_frac 0.97
+    3Bu deg 1/1 omega 24.207 exc 12.371 d_raw 0.009 d_frac 0.01
+    3Ag deg 1/1 omega 24.795 exc 12.959 d_raw 0.002 d_frac 0.00
+    3Bg deg 1/1 omega 25.071 exc 13.235 d_raw 0.002 d_frac 0.00
+    3Ag deg 1/1 omega 25.119 exc 13.283 d_raw 0.003 d_frac 0.00
+    3Bu deg 1/1 omega 25.122 exc 13.286 d_raw 0.007 d_frac 0.01
+== Oxalyl_fluoride done 312.5

@@ -1,0 +1,235 @@
+loaded cache: results/screen_cache_pbe.pkl
+prepare: xc=pbe act=[12, 14, 15, 16] k=4 nel=4 occ=13 vir=31 converged=True 0.00s
+projection: nov=403 Fov_full=4.373e-09 Fov_inact=2.493e-09 Foo_offdiag=4.381e-09 Fvv_offdiag=3.945e-09
+dense eigenvalues c: {'min': 0.3411038804666393, 'max': 11.326468914999861} s: {'min': 0.2987361122850801, 'max': 11.315473588345423} diag_min {'c': 0.35647114118308654, 's': 0.31053243586696566}
+DF meta: {"auxbasis_detail": {"C": {"name": "cc-pv5z-ri"}, "H": {"name": "cc-pv5z-ri"}}, "auxbasis_names": {"C": "cc-pv5z-ri", "H": "cc-pv5z-ri"}, "df_cache": "_TemporaryFileWrapper", "max_memory": 200.0, "naux": 1318}
+df operator c/s: 2.790942449763425e-07 9.978059946318005e-10 sym: 8.586034939241484e-15 2.4051505866348272e-14 source: 1.832472519350259e-07 9.540979117872439e-17
+  pcg[c] it 1: active 10 max_rel 1.438e-01
+  pcg[c] it 2: active 10 max_rel 2.768e-02
+  pcg[c] it 3: active 10 max_rel 6.108e-03
+  pcg[c] it 4: active 10 max_rel 8.337e-04
+  pcg[c] it 5: active 10 max_rel 1.334e-04
+  pcg[c] it 6: active 10 max_rel 2.017e-05
+  pcg[c] it 7: active 10 max_rel 3.555e-06
+  pcg[c] it 8: active 10 max_rel 3.084e-07
+  pcg[c] it 9: active 10 max_rel 2.639e-08
+  pcg[c] it 10: active 10 max_rel 2.094e-09
+  pcg[s] it 1: active 10 max_rel 1.451e-01
+  pcg[s] it 2: active 10 max_rel 9.735e-03
+  pcg[s] it 3: active 10 max_rel 7.863e-04
+  pcg[s] it 4: active 10 max_rel 6.987e-05
+  pcg[s] it 5: active 10 max_rel 8.231e-06
+  pcg[s] it 6: active 10 max_rel 6.576e-07
+  pcg[s] it 7: active 10 max_rel 5.554e-08
+  pcg[s] it 8: active 10 max_rel 4.644e-09
+  pcg[s] it 9: active 10 max_rel 4.062e-10
+  pcg[s] it 10: active 10 max_rel 2.721e-11
+  source 1/10: c it 12 res 2.66e-12, s it 12 res 1.16e-14
+  source 2/10: c it 12 res 1.24e-11, s it 12 res 6.34e-14
+  source 3/10: c it 12 res 1.28e-12, s it 12 res 7.91e-15
+  source 4/10: c it 12 res 5.07e-12, s it 12 res 6.22e-14
+  source 5/10: c it 12 res 3.40e-12, s it 12 res 1.24e-14
+  source 6/10: c it 12 res 1.30e-11, s it 12 res 5.38e-14
+  source 7/10: c it 12 res 1.03e-12, s it 12 res 9.95e-15
+  source 8/10: c it 12 res 2.65e-12, s it 12 res 9.82e-15
+  source 9/10: c it 12 res 1.11e-11, s it 12 res 5.60e-14
+  source 10/10: c it 12 res 2.29e-12, s it 12 res 9.28e-15
+df solve: {'max_iter_c': 12, 'max_iter_s': 12, 'max_res_c': np.float64(1.3016437813117808e-11), 'max_res_s': np.float64(6.344067928040235e-14), 'max_abs_res_c': 5.834915687251068e-12, 'max_abs_res_s': 3.1197778482438627e-15, 'all_converged_c': True, 'all_converged_s': True, 'seconds': 50.77712154388428} Xc: 3.3292134160589626e-08 Xs: 5.191876876337043e-12 es max abs: 2.7649778452931706e-08 roots max abs: 2.4396854314545635e-08
+{
+  "act": [
+    12,
+    14,
+    15,
+    16
+  ],
+  "dense": {
+    "ctx_Xc": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "norm_a": 0.4672490283301509,
+      "norm_b": 0.4672490283301509
+    },
+    "ctx_Xs": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "norm_a": 0.0074072185140589,
+      "norm_b": 0.0074072185140589
+    },
+    "diag_min": {
+      "c": 0.35647114118308654,
+      "s": 0.31053243586696566
+    },
+    "eig_c": {
+      "max": 11.326468914999861,
+      "min": 0.3411038804666393
+    },
+    "eig_s": {
+      "max": 11.315473588345423,
+      "min": 0.2987361122850801
+    },
+    "roots": [
+      -158.3164366560988,
+      -157.54655130866624,
+      -157.5426532441202,
+      -156.96953775464448,
+      -156.76756324817688,
+      -156.56166593361917
+    ]
+  },
+  "df": {
+    "Xc": {
+      "max_abs": 3.3292134160589626e-08,
+      "max_rel": 3.3292134160589626e-08,
+      "norm_a": 0.4672491191684165,
+      "norm_b": 0.4672490283301509
+    },
+    "Xs": {
+      "max_abs": 5.191876876337043e-12,
+      "max_rel": 5.191876876337043e-12,
+      "norm_a": 0.007407218517780427,
+      "norm_b": 0.0074072185140589
+    },
+    "df_meta": {
+      "auxbasis_detail": {
+        "C": {
+          "name": "cc-pv5z-ri"
+        },
+        "H": {
+          "name": "cc-pv5z-ri"
+        }
+      },
+      "auxbasis_names": {
+        "C": "cc-pv5z-ri",
+        "H": "cc-pv5z-ri"
+      },
+      "df_cache": "_TemporaryFileWrapper",
+      "max_memory": 200.0,
+      "naux": 1318
+    },
+    "es": {
+      "max_abs": 2.7649778452931706e-08,
+      "max_rel": 2.7649778452931706e-08,
+      "norm_a": 0.2090960089200772,
+      "norm_b": 0.2090959554238469
+    },
+    "op_c": {
+      "max_abs": 9.049460906851436e-06,
+      "max_rel": 2.790942449763425e-07,
+      "norm_a": 204.40878208315112,
+      "norm_b": 204.40879340642857
+    },
+    "op_s": {
+      "max_abs": 3.2279238837418234e-08,
+      "max_rel": 9.978059946318005e-10,
+      "norm_a": 203.51766662370176,
+      "norm_b": 203.5176666574791
+    },
+    "rms": {
+      "dense": 9.187389012045167e-15,
+      "iterative": 6.466036496704424e-15
+    },
+    "roots": {
+      "max_abs": 2.4396854314545635e-08,
+      "max_rel": 1.5410184077165854e-10,
+      "norm_a": 385.2684226367074,
+      "norm_b": 385.26842259069707
+    },
+    "seconds": 63.44508671760559,
+    "solve": {
+      "all_converged_c": true,
+      "all_converged_s": true,
+      "max_abs_res_c": 5.834915687251068e-12,
+      "max_abs_res_s": 3.1197778482438627e-15,
+      "max_iter_c": 12,
+      "max_iter_s": 12,
+      "max_res_c": 1.3016437813117808e-11,
+      "max_res_s": 6.344067928040235e-14,
+      "seconds": 50.77712154388428
+    },
+    "solve_seconds": 50.7771532535553,
+    "source_c": {
+      "max_abs": 1.832472519350259e-07,
+      "max_rel": 1.832472519350259e-07,
+      "norm_a": 1.1445928868153297,
+      "norm_b": 1.1445927756556031
+    },
+    "source_m": {
+      "max_abs": 9.540979117872439e-17,
+      "max_rel": 9.540979117872439e-17,
+      "norm_a": 0.10834285836052553,
+      "norm_b": 0.10834285836052551
+    },
+    "sym_c": {
+      "max_rel": 8.586034939241484e-15,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 0,
+          "lhs": 40.898343015502974,
+          "rel": 5.212016062538971e-16,
+          "rhs": 40.89834301550295
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "lhs": 229.75086508731903,
+          "rel": 3.711199444616071e-16,
+          "rhs": 229.75086508731894
+        },
+        {
+          "i": 1,
+          "j": 0,
+          "lhs": 6.6204504480888176,
+          "rel": 8.586034939241484e-15,
+          "rhs": 6.620450448088874
+        },
+        {
+          "i": 1,
+          "j": 1,
+          "lhs": 254.60563801408983,
+          "rel": 1.3395638675761526e-15,
+          "rhs": 254.6056380140895
+        }
+      ]
+    },
+    "sym_s": {
+      "max_rel": 2.4051505866348272e-14,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 0,
+          "lhs": 37.28463550590429,
+          "rel": 3.8114506209807556e-16,
+          "rhs": 37.284635505904276
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "lhs": 227.89041718963205,
+          "rel": 9.977324990108295e-16,
+          "rhs": 227.89041718963182
+        },
+        {
+          "i": 1,
+          "j": 0,
+          "lhs": 5.908509344142487,
+          "rel": 2.4051505866348272e-14,
+          "rhs": 5.9085093441426295
+        },
+        {
+          "i": 1,
+          "j": 1,
+          "lhs": 255.0392108540323,
+          "rel": 1.1144054804447591e-15,
+          "rhs": 255.039210854032
+        }
+      ]
+    },
+    "use_df": true
+  },
+  "mode": "df",
+  "nov": 403,
+  "prepare_seconds": 0.0,
+  "seconds": 67.62651801109314,
+  "xc": "pbe"
+}

@@ -1,0 +1,55 @@
+start b3lyp Acrolein 22:00:11
+start b3lyp Benzene 22:00:11
+start b3lyp Benzoquinone 22:00:12
+done b3lyp Acrolein rc=0 22:03:48
+start b3lyp Borole 22:03:54
+done b3lyp Borole rc=0 22:08:11
+start b3lyp Carbon_dimer 22:08:15
+done b3lyp Benzene rc=0 22:08:57
+start b3lyp Criegees_Intermediate 22:09:02
+done b3lyp Carbon_dimer rc=0 22:10:14
+start b3lyp Cyclobutadiene 22:10:16
+done b3lyp Criegees_Intermediate rc=0 22:10:37
+start b3lyp Cyclopentadiene 22:10:39
+done b3lyp Cyclobutadiene rc=0 22:12:50
+start b3lyp Cyclopentadienethione 22:12:52
+done b3lyp Benzoquinone rc=0 22:14:45
+start b3lyp Cyclopentadienone 22:14:47
+done b3lyp Cyclopentadiene rc=0 22:15:01
+start b3lyp Diazete 22:15:04
+done b3lyp Diazete rc=0 22:16:41
+start b3lyp Ethylene 22:16:42
+done b3lyp Ethylene rc=0 22:17:14
+start b3lyp Formaldehyde 22:17:16
+done b3lyp Formaldehyde rc=0 22:17:45
+start b3lyp Glyoxal 22:17:47
+done b3lyp Glyoxal rc=0 22:19:19
+start b3lyp Hexatriene 22:19:19
+done b3lyp Cyclopentadienone rc=0 22:19:45
+start b3lyp Naphthalene 22:19:48
+done b3lyp Cyclopentadienethione rc=0 22:19:54
+start b3lyp Nitrosomethane 22:19:56
+done b3lyp Nitrosomethane rc=0 22:20:50
+start b3lyp Nitrous_acid 22:20:51
+done b3lyp Nitrous_acid rc=0 22:21:31
+start b3lyp Nitroxyl 22:21:33
+done b3lyp Nitroxyl rc=0 22:21:52
+start b3lyp Octatetraene 22:21:55
+done b3lyp Hexatriene rc=0 22:26:41
+start b3lyp Oxalyl_fluoride 22:26:43
+done b3lyp Oxalyl_fluoride rc=0 22:32:06
+start b3lyp Pyrazine 22:32:08
+done b3lyp Pyrazine rc=0 22:38:02
+start b3lyp Tetrazine 22:38:04
+done b3lyp Octatetraene rc=0 22:41:32
+start pbe Acrolein 22:41:33
+done b3lyp Tetrazine rc=0 22:42:09
+start pbe Benzene 22:42:11
+done pbe Acrolein rc=1 22:50:36
+start pbe Benzoquinone 22:50:39
+done b3lyp Naphthalene rc=0 22:51:19
+start pbe Beryllium 22:51:20
+done pbe Beryllium rc=1 22:51:35
+start pbe Borole 22:51:37
+done pbe Borole rc=1 22:52:01
+start pbe Butadiene 22:52:03

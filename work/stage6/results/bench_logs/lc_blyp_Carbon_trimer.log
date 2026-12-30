@@ -1,0 +1,7 @@
+== Carbon_trimer lc_blyp N=4096
+  Carbon_trimer lc_blyp seed 1 rms 0.300 36.8s
+  Carbon_trimer lc_blyp seed 2 rms 0.310 31.5s
+== Carbon_trimer done 181.3s active 8e 6o irr ['Sigma_g+', 'Pi_u', 'Pi_u', 'Sigma_u-', 'Pi_g', 'Pi_g'] closure 2.3e-08
+   1Pi_g        partial  e    3.976 ref    4.042 err -0.066 sd 0.234 w2 0.23 W 0.00
+   1Delta_g     genuine  e    4.939 ref    5.263 err -0.324 sd 0.121 w2 0.91 W 0.61
+   1Sigma_g+    genuine  e    5.628 ref    5.924 err -0.296 sd 0.185 w2 0.88 W 0.60

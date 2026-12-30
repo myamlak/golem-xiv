@@ -1,0 +1,327 @@
+{
+ "schema": "stage6-summary/1",
+ "functionals": [
+  "lc_blyp"
+ ],
+ "class_h_frozen": {
+  "rows": 31,
+  "joined": 31,
+  "matched": 28,
+  "changed_class_H": 1,
+  "max_abs_W_diff": 2.1345702982955572e-11,
+  "missing": [],
+  "W_mismatch": [],
+  "status_mismatch": [
+   {
+    "target_id": 42,
+    "benchmark": "not_represented",
+    "frozen": "matched"
+   }
+  ],
+  "remapped": [
+   {
+    "molecule": "Borole",
+    "old_target_id": 11,
+    "new_target_id": 10,
+    "benchmark_W": 0.9983822957925688,
+    "frozen_W": 0.9983822957925406,
+    "old_state": "1A1",
+    "new_state": "1A1"
+   },
+   {
+    "molecule": "Borole",
+    "old_target_id": 10,
+    "new_target_id": 11,
+    "benchmark_W": 0.00036847084914233915,
+    "frozen_W": 0.00036847084914282845,
+    "old_state": "1A1",
+    "new_state": "1A1"
+   },
+   {
+    "molecule": "Cyclopentadienone",
+    "old_target_id": 29,
+    "new_target_id": 27,
+    "benchmark_W": 0.3889079294431982,
+    "frozen_W": 0.3889079294493872,
+    "old_state": "1A1",
+    "new_state": "1A1"
+   },
+   {
+    "molecule": "Cyclopentadienone",
+    "old_target_id": 27,
+    "new_target_id": 29,
+    "benchmark_W": 0.5220574015948265,
+    "frozen_W": 0.522057401588387,
+    "old_state": "1A1",
+    "new_state": "1A1"
+   }
+  ],
+  "remap_groups": 4,
+  "remap_incomplete": [],
+  "unjoined_frozen": [],
+  "path": "results/class_h_frozen_test.json",
+  "sha256": "56b08b3b23b0290755e2cedb2d0d67d82b638bf80dd8c8ebd7f219e6afaea732"
+ },
+ "metrics": {
+  "lc_blyp": {
+   "design genuine": {
+    "n": 12,
+    "matched": 9,
+    "coverage": 0.75,
+    "mae": 0.17429495814282614,
+    "mean": -0.148217927827199,
+    "maxabs": 0.36400283136396805,
+    "max_seed_diff": 0.18461659991547918,
+    "median_seed_diff": 0.01974203637931815
+   },
+   "design all": {
+    "n": 16,
+    "matched": 13,
+    "coverage": 0.8125,
+    "mae": 0.17058567844365177,
+    "mean": -0.08932816957884339,
+    "maxabs": 0.36400283136396805,
+    "max_seed_diff": 0.23426728162680588,
+    "median_seed_diff": 0.02026998814443637
+   },
+   "design genuine safe": {
+    "n": 11,
+    "matched": 8,
+    "coverage": 0.7272727272727273,
+    "mae": 0.1505814739901834,
+    "mean": -0.12124481488510286,
+    "maxabs": 0.3239674266574486,
+    "max_seed_diff": 0.18461659991547918,
+    "median_seed_diff": 0.02000601226187726
+   },
+   "test all": {
+    "n": 31,
+    "matched": 28,
+    "coverage": 0.9032258064516129,
+    "mae": 1.0275704272432677,
+    "mean": 0.4444951397332279,
+    "maxabs": 5.014286634511453,
+    "max_seed_diff": 0.08449729693446528,
+    "median_seed_diff": 0.00370099552113734
+   },
+   "test genuine": {
+    "n": 16,
+    "matched": 16,
+    "coverage": 1.0,
+    "mae": 0.7069802249813499,
+    "mean": 0.7005858079203737,
+    "maxabs": 5.014286634511453,
+    "max_seed_diff": 0.08449729693446528,
+    "median_seed_diff": 0.0031512945734890607
+   },
+   "test partial": {
+    "n": 15,
+    "matched": 12,
+    "coverage": 0.8,
+    "mae": 1.4550240302591584,
+    "mean": 0.10304091548370035,
+    "maxabs": 3.9580868318516433,
+    "max_seed_diff": 0.038042257465250806,
+    "median_seed_diff": 0.004575619926810548
+   },
+   "test all classH": {
+    "n": 14,
+    "matched": 13,
+    "coverage": 0.9285714285714286,
+    "mae": 1.1233112762970814,
+    "mean": 0.5177784364154442,
+    "maxabs": 5.014286634511453,
+    "max_seed_diff": 0.020076653658408716,
+    "median_seed_diff": 0.0031357458284944073
+   },
+   "test all nonH": {
+    "n": 17,
+    "matched": 15,
+    "coverage": 0.8823529411764706,
+    "mae": 0.9445950247299625,
+    "mean": 0.3809829492753073,
+    "maxabs": 3.9580868318516433,
+    "max_seed_diff": 0.08449729693446528,
+    "median_seed_diff": 0.007739971117236344
+   },
+   "test all safe": {
+    "n": 7,
+    "matched": 5,
+    "coverage": 0.7142857142857143,
+    "mae": 0.9219649959838516,
+    "mean": -0.7048442346005868,
+    "maxabs": 2.854785570826188,
+    "max_seed_diff": 0.038042257465250806,
+    "median_seed_diff": 0.004982263758177563
+   },
+   "all": {
+    "n": 47,
+    "matched": 41,
+    "coverage": 0.8723404255319149,
+    "mae": 0.7558435556726578,
+    "mean": 0.2752340904391566,
+    "maxabs": 5.014286634511453,
+    "max_seed_diff": 0.23426728162680588,
+    "median_seed_diff": 0.00802309928676781
+   }
+  }
+ },
+ "pprpa": {
+  "lc_blyp": {
+   "design genuine": {
+    "n": 12,
+    "matched": 12,
+    "coverage": 1.0,
+    "mae": 2.9250390803660014,
+    "mean": 2.581177990994931,
+    "maxabs": 13.454699955192297
+   },
+   "design all": {
+    "n": 16,
+    "matched": 16,
+    "coverage": 1.0,
+    "mae": 3.0437456741070816,
+    "mean": 2.7858498570787793,
+    "maxabs": 13.454699955192297
+   },
+   "design genuine safe": {
+    "n": 11,
+    "matched": 11,
+    "coverage": 1.0,
+    "mae": 3.1658543984339804,
+    "mean": 2.7907332100291775,
+    "maxabs": 13.454699955192297
+   },
+   "test all": {
+    "n": 31,
+    "matched": 29,
+    "coverage": 0.9354838709677419,
+    "mae": 1.6808833439066717,
+    "mean": 1.2310967474316041,
+    "maxabs": 5.736857593294699
+   },
+   "test genuine": {
+    "n": 16,
+    "matched": 15,
+    "coverage": 0.9375,
+    "mae": 1.7829487668581407,
+    "mean": 1.5209122054106643,
+    "maxabs": 5.736857593294699
+   },
+   "test partial": {
+    "n": 15,
+    "matched": 14,
+    "coverage": 0.9333333333333333,
+    "mae": 1.5715275336015264,
+    "mean": 0.9205801853111822,
+    "maxabs": 4.898098886405542
+   },
+   "test all classH": {
+    "n": 14,
+    "matched": 12,
+    "coverage": 0.8571428571428571,
+    "mae": 2.7081244465128265,
+    "mean": 2.6537967895211154,
+    "maxabs": 5.736857593294699
+   },
+   "test all nonH": {
+    "n": 17,
+    "matched": 17,
+    "coverage": 1.0,
+    "mae": 0.9557719773611509,
+    "mean": 0.22683789419194883,
+    "maxabs": 4.898098886405542
+   },
+   "test all safe": {
+    "n": 7,
+    "matched": 7,
+    "coverage": 1.0,
+    "mae": 0.9527620505930486,
+    "mean": 0.8629639309477144,
+    "maxabs": 4.898098886405542
+   },
+   "all": {
+    "n": 47,
+    "matched": 45,
+    "coverage": 0.9574468085106383,
+    "mae": 2.1654566168668175,
+    "mean": 1.7838978530839331,
+    "maxabs": 13.454699955192297
+   }
+  }
+ },
+ "bootstrap": {
+  "lc_blyp": {
+   "test all": {
+    "n": 26,
+    "mae_det": 1.0934198545785088,
+    "mae_pp": 1.664340304969833,
+    "diff_mean": 0.5709204503913243,
+    "ci_low": -0.3586631727030302,
+    "ci_high": 1.5503836062453777,
+    "nboot": 10000,
+    "seed": 20261225
+   },
+   "test genuine": {
+    "n": 15,
+    "mae_det": 0.7313676048895161,
+    "mae_pp": 1.7829487668581407,
+    "diff_mean": 1.0515811619686246,
+    "ci_low": -0.30607748249323324,
+    "ci_high": 2.475701404449189,
+    "nboot": 10000,
+    "seed": 20261225
+   },
+   "test partial": {
+    "n": 11,
+    "mae_det": 1.5871274677907714,
+    "mae_pp": 1.502601493303959,
+    "diff_mean": -0.08452597448681232,
+    "ci_low": -1.1588430741177638,
+    "ci_high": 1.0469317959707405,
+    "nboot": 10000,
+    "seed": 20261225
+   },
+   "test all classH": {
+    "n": 11,
+    "mae_det": 1.296362804371981,
+    "mae_pp": 2.9266511271404996,
+    "diff_mean": 1.6302883227685185,
+    "ci_low": -0.41596445962856543,
+    "ci_high": 3.555989213594199,
+    "nboot": 10000,
+    "seed": 20261225
+   },
+   "test all nonH": {
+    "n": 15,
+    "mae_det": 0.9445950247299625,
+    "mae_pp": 0.7386457020446777,
+    "diff_mean": -0.20594932268528476,
+    "ci_low": -0.7956237624782023,
+    "ci_high": 0.23666812805586526,
+    "nboot": 10000,
+    "seed": 20261225
+   },
+   "test all safe": {
+    "n": 5,
+    "mae_det": 0.9219649959838516,
+    "mae_pp": 0.300179253936388,
+    "diff_mean": -0.6217857420474636,
+    "ci_low": -1.281850581784053,
+    "ci_high": -0.16847891886123456,
+    "nboot": 10000,
+    "seed": 20261225
+   },
+   "all": {
+    "n": 39,
+    "mae_det": 0.7858084625335565,
+    "mae_pp": 1.635995673569652,
+    "diff_mean": 0.8501872110360954,
+    "ci_low": 0.13667382142507903,
+    "ci_high": 1.617718556496389,
+    "nboot": 10000,
+    "seed": 20261225
+   }
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "reference-fock-validation/1",
+ "commit": "c25364a157da70bfbd683673018f61685db38947",
+ "timestamp": "2026-12-26 20:26:08",
+ "molecule": "Benzene",
+ "functional": "lc_blyp",
+ "basis": "6-31+G*",
+ "scf_seconds": 71.5,
+ "aores": 2.264625837966605e-07,
+ "raw": {
+  "occ_vir_cross": 1.9245423752629485e-05,
+  "occupied_leakage": 1.924303528752044e-05,
+  "mo_unitarity": 4.011888855674191e-07
+ },
+ "projected": {
+  "occ_vir_cross": 5.066072677115846e-07,
+  "occupied_leakage": 5.066072677115846e-07,
+  "mo_unitarity": 4.011859037626242e-07
+ },
+ "fock_symmetrization": {
+  "aores": 2.264625837966605e-07,
+  "fock_offdiag": 2.583276282471413e-05,
+  "energy_shift": 3.120994235136787e-05
+ },
+ "rotation": {
+  "occ_vir_frobenius": 2.671542110960513e-05,
+  "occ_vir_max": 7.719051103789777e-06,
+  "vir_occ_frobenius": 2.6715421099653087e-05,
+  "vir_occ_max": 7.719097530352796e-06
+ },
+ "total_energy_Ha": {
+  "before": -231.57481755025825,
+  "after": -231.57481754912274,
+  "difference": 1.135504135163501e-09,
+  "difference_eV": 3.0898641605850585e-08
+ },
+ "density": {
+  "max_abs_diff": 0.00016720826788286375,
+  "frobenius_diff": 0.001593668908508277,
+  "frobenius_norm_before": 6.437953782390732,
+  "relative_frobenius": 0.0002475427693916232,
+  "electrons_before": 41.99999999999997,
+  "electrons_after": 42.000000000000036
+ },
+ "note": "The Fock projection rotates the canonical orbital basis (including a small occ-vir mixing that removes the grid asymmetry); prepare() uses the projected orbitals for the inactive density, rule U, determinant energies and response.",
+ "pass_": true
+}
