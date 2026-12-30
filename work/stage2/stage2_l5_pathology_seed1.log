@@ -1,0 +1,4 @@
+L5-shell idx=0 start=hf converged=False success=True it=8 E=8.733212327674268 ginf=11.927115264916399 gap=0.001999999999975799 term=CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH; gradient_above_tolerance
+L5-shell idx=0 start=broken_symmetry converged=False success=True it=8 E=8.733212327674098 ginf=11.92711526491523 gap=0.0019999999999686935 term=CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH; gradient_above_tolerance
+L5-shell idx=1 start=hf converged=False success=False it=20 E=6.624422657295791 ginf=4.129198537818672 gap=0.0024863336264404623 term=STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+L5-shell idx=1 start=broken_symmetry converged=False success=False it=20 E=6.624422657295527 ginf=4.129198533509296 gap=0.0024863336590561502 term=STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT

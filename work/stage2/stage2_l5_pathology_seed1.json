@@ -1,0 +1,100 @@
+[
+ {
+  "law": "L5-shell",
+  "index": 0,
+  "E_FCI": 9.13262588430037,
+  "E_HF": 19.3067944848588,
+  "seconds": 7.91,
+  "records": [
+   {
+    "start_name": "hf",
+    "success": true,
+    "converged": false,
+    "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH; gradient_above_tolerance",
+    "iterations": 8,
+    "gradient_tolerance": 0.0001,
+    "gradient_norm": 12.986824864337924,
+    "gradient_inf": 11.927115264916399,
+    "energy_hf": 19.694300444949423,
+    "energy_B": -10.961088117275155,
+    "energy_total": 8.733212327674268,
+    "energy_analytic": 8.733212327674261,
+    "energy_mismatch": 7.105427357601002e-15,
+    "min_gap_raw": 0.001999999999975799,
+    "min_full_local_gap": 2.594070923072959,
+    "kappa_by_fragment": {},
+    "selected": false
+   },
+   {
+    "start_name": "broken_symmetry",
+    "success": true,
+    "converged": false,
+    "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH; gradient_above_tolerance",
+    "iterations": 8,
+    "gradient_tolerance": 0.0001,
+    "gradient_norm": 12.986824864337235,
+    "gradient_inf": 11.92711526491523,
+    "energy_hf": 19.694300444948993,
+    "energy_B": -10.961088117274896,
+    "energy_total": 8.733212327674098,
+    "energy_analytic": 8.73321232767408,
+    "energy_mismatch": 1.7763568394002505e-14,
+    "min_gap_raw": 0.0019999999999686935,
+    "min_full_local_gap": 2.594070923071392,
+    "kappa_by_fragment": {},
+    "duplicate_hf": true,
+    "bias_lambda": 0.5,
+    "selected": false
+   }
+  ]
+ },
+ {
+  "law": "L5-shell",
+  "index": 1,
+  "E_FCI": 6.900384570973059,
+  "E_HF": 8.47283409891678,
+  "seconds": 9.89,
+  "records": [
+   {
+    "start_name": "hf",
+    "success": false,
+    "converged": false,
+    "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "iterations": 20,
+    "gradient_tolerance": 0.0001,
+    "gradient_norm": 4.902397440362175,
+    "gradient_inf": 4.129198537818672,
+    "energy_hf": 9.249903507173151,
+    "energy_B": -2.62548084987736,
+    "energy_total": 6.624422657295791,
+    "energy_analytic": 6.624422657295791,
+    "energy_mismatch": 0.0,
+    "min_gap_raw": 0.0024863336264404623,
+    "min_full_local_gap": 1.748831549082361,
+    "kappa_by_fragment": {},
+    "selected": false
+   },
+   {
+    "start_name": "broken_symmetry",
+    "success": false,
+    "converged": false,
+    "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "iterations": 20,
+    "gradient_tolerance": 0.0001,
+    "gradient_norm": 4.902397438517086,
+    "gradient_inf": 4.129198533509296,
+    "energy_hf": 9.249903506180225,
+    "energy_B": -2.6254808488846972,
+    "energy_total": 6.624422657295527,
+    "energy_analytic": 6.624422657295529,
+    "energy_mismatch": -1.7763568394002505e-15,
+    "min_gap_raw": 0.0024863336590561502,
+    "min_full_local_gap": 1.7488315479377663,
+    "kappa_by_fragment": {},
+    "duplicate_hf": true,
+    "bias_lambda": 0.5,
+    "selected": false
+   }
+  ]
+ }
+]

@@ -1,0 +1,153 @@
+[
+ {
+  "name": "protocol_freeze",
+  "ok": true,
+  "result": {
+   "points": 84,
+   "basis": "aug-cc-pVTZ",
+   "grid_level": 4
+  }
+ },
+ {
+  "name": "frozen_core_identity",
+  "ok": true,
+  "result": [
+   {
+    "name": "H2",
+    "Ecore": 0.7141392859919029,
+    "active_HF": -1.8308454232280096,
+    "full_RHF": -1.1167061372361047,
+    "difference": -1.9984014443252818e-15
+   },
+   {
+    "name": "LiH",
+    "Ecore": -6.802973550011907,
+    "active_HF": -1.0590503101152158,
+    "full_RHF": -7.862023860127118,
+    "difference": -4.440892098500626e-15
+   }
+  ]
+ },
+ {
+  "name": "range_separated_eri",
+  "ok": true,
+  "result": {
+   "max_abs_difference": 2.0296264668928643e-16
+  }
+ },
+ {
+  "name": "stage1_energy_constants",
+  "ok": true,
+  "result": {
+   "E_HF_full": -1.1167061372361045,
+   "delta_E_x_lr": 0.30495164957004184,
+   "E_x_sr_PBE": -0.30781318211300684,
+   "E_c_sr_pairgas": -0.03979007193828962,
+   "E_base": -1.159357741717359
+  }
+ },
+ {
+  "name": "two_channel_identity",
+  "ok": true,
+  "result": [
+   {
+    "policy": "clip",
+    "spin_odd_diff": 0.0,
+    "two_channel_diff": 0.0,
+    "wrong_odd_combination": -10.59489575774341,
+    "two_channel": -10.477504671569584,
+    "wrong_diff": 0.11739108617382676,
+    "spin_even": -10.028820587230344,
+    "charge": -11.8235569245873
+   },
+   {
+    "policy": "shift",
+    "spin_odd_diff": 0.0,
+    "two_channel_diff": 0.0,
+    "wrong_odd_combination": -10.59489575774341,
+    "two_channel": -10.477504671569584,
+    "wrong_diff": 0.11739108617382676,
+    "spin_even": -10.028820587230344,
+    "charge": -11.8235569245873
+   }
+  ]
+ },
+ {
+  "name": "cross_centre_shift",
+  "ok": true,
+  "result": {
+   "shift": [
+    0.01,
+    0.0020000000000000018,
+    0.002,
+    0.5,
+    0.002
+   ],
+   "clip": [
+    0.01,
+    0.002,
+    0.002,
+    0.5,
+    0.002
+   ]
+  }
+ },
+ {
+  "name": "same_determinant_base_terms",
+  "ok": true,
+  "result": {
+   "max_abs_difference": 0.0,
+   "differences": {
+    "E_HF_full": 0.0,
+    "delta_E_x_lr": 0.0,
+    "E_x_sr_PBE": 0.0,
+    "E_c_sr_pairgas": 0.0,
+    "E_base": 0.0
+   }
+  }
+ },
+ {
+  "name": "both_start_records",
+  "ok": true,
+  "result": {
+   "names": [
+    "hf",
+    "broken_symmetry"
+   ],
+   "n_converged": 2,
+   "selected_start": "hf"
+  }
+ },
+ {
+  "name": "finite_difference_plateau",
+  "ok": true,
+  "result": {
+   "base_x0": 0.1,
+   "steps": [
+    0.002,
+    0.001,
+    0.0005
+   ],
+   "derivatives": [
+    0.4565383034300097,
+    0.45655168225344767,
+    0.45655682915946016
+   ],
+   "relative_change": 1.1273308564838118e-05,
+   "norms": [
+    0.4565383034300097,
+    0.45655168225344767,
+    0.45655682915946016
+   ]
+  }
+ },
+ {
+  "name": "failure_retention",
+  "ok": true,
+  "result": {
+   "json_rows": 1,
+   "csv_rows": 1,
+   "failure": "RuntimeError: forced failure"
+  }
+ }
+]
