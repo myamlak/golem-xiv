@@ -1,0 +1,5 @@
+118 molecules, 0 missing
+error of atomisation energies: mean -52.5, mean absolute 58.2, largest 287.2 kcal/mol
+after removing one constant per element: mean absolute 7.36 kcal/mol  (this measures the chemistry; the constants measure the atoms)
+constants: Al +6.2, B -4.4, C -10.7, Cl +4.6, F -67.9, H +1.0, Li -2.8, N -9.6, Na -1.8, O -38.9, P +9.4, S +2.3, Si +5.8
+largest remaining: H2O +77.0, HF +76.5, SiH4 +53.2, CS +51.5, CH2_s1A1d +35.0, C6H6 -26.2, CO +24.5, NH3 +23.6, PH3 -21.8, C5H8 -18.1

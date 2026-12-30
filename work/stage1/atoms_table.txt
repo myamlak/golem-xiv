@@ -1,0 +1,8 @@
+Atoms He-Ar, total correlation energy with full interaction (mu=0, def2-TZVP), millihartree.
+cand1 uses the provisional anchored N(sBar/V) map; cand2 uses N=1 for y<=1 and min(y,3.088) for y>1.
+atom    exact       N=1     cand1     cand2
+He       42.0     42.55     42.55     52.62
+Be       94.3     79.08     88.86    113.54
+Ne      390.5    222.59    410.09    373.39
+Mg      438.3    257.28    307.17    493.96
+Ar      722.2    397.93    451.45    691.28

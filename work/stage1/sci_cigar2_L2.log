@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "C:\Users\myaml\dev\_dft-tddft-program\work\stage1\cigar_sci.py", line 52, in <module>
+    r = run(4, wp, wz, L, select_cutoff=sc, ci_coeff_cutoff=cc_)
+  File "C:\Users\myaml\dev\_dft-tddft-program\work\stage1\cigar_sci.py", line 35, in run
+    e, ci = fci.selected_ci.kernel(h1, eri, mol.nao, (ne // 2, ne // 2),
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   verbose=verbose, conv_tol=conv_tol,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   max_cycle=max_cycle, select_cutoff=select_cutoff,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   ci_coeff_cutoff=ci_coeff_cutoff)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\fci\selected_ci.py", line 497, in kernel
+    return direct_spin1._kfactory(SelectedCI, h1e, eri, norb, nelec, ci0,
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  level_shift, tol, lindep, max_cycle,
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                                  ci_coeff_cutoff=ci_coeff_cutoff, ecore=ecore,
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  **kwargs)
+                                  ^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\fci\direct_spin1.py", line 295, in _kfactory
+    e, c = cis.kernel(h1e, eri, norb, nelec, ci0, ecore=ecore, **unknown)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\fci\selected_ci.py", line 425, in kernel_float_space
+    hdiag = myci.make_hdiag(h1e, eri, ci_strs, norb, nelec, compress=True)
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\fci\selected_ci.py", line 322, in make_hdiag
+    occslsta = cistring._strs2occslst(ci_strs[0], norb)
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyscf\fci\cistring.py", line 117, in _strs2occslst
+    occslst = numpy.where(occ_masks)[1].reshape(na,-1)
+ValueError: cannot reshape array of size 698 into shape (338,newaxis)
