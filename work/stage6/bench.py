@@ -15,8 +15,11 @@ import subprocess
 import time
 
 import numpy as np
+import pyscf
+from pyscf import gto
 from scipy.optimize import linear_sum_assignment
 
+import fastxc as XC
 import requant as RQ
 import screen_iter as SI
 import symmetry as SYM
@@ -25,7 +28,7 @@ import task4 as T4
 
 HA = RQ.HA
 BOHR = 0.529177210903
-PYSCF_VERSION = '2.15.1'
+PYSCF_VERSION = pyscf.__version__
 
 
 def load_states():
@@ -92,19 +95,25 @@ def load_safe():
 SAFE = load_safe()
 
 
-def git_commit():
-    try:
-        return subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-    except Exception:
-        return 'unknown'
+def git_state():
+    """Commit of this file's repository and the uncommitted Python files in it."""
+    here = os.path.dirname(os.path.abspath(__file__))
+
+    def git(*args):
+        return subprocess.check_output(['git', '-C', here, *args], text=True)
+    changed = [x[3:] for x in git('status', '--porcelain', '--', '*.py').splitlines()]
+    return dict(commit=git('rev-parse', 'HEAD').strip(), uncommitted=sorted(changed))
 
 
 def geo_hash(name):
     return hashlib.sha256(json.dumps(T4.GEO[name], sort_keys=True).encode()).hexdigest()
 
 
-def basis_hash(basis):
-    return hashlib.sha256(basis.lower().encode()).hexdigest()
+def basis_hash(basis, name):
+    """SHA-256 of the exponents and coefficients that the molecule uses."""
+    elements = sorted({row[0] for row in T4.GEO[name]})
+    data = {e: gto.basis.load(basis, e) for e in elements}
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
 def bare_class_h(ctx, info, nstates, delta_H=1e-3):
@@ -415,7 +424,8 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
     sampling = dict(law='orbit', sigma=sigma, delta=delta, ridge=ridge, N=N,
                     seeds=list(seeds), symmetrised=bool(symmetrize),
                     fit_rms_eV=[float(r['rms']) for r in seeds_out])
-    code = dict(commit=git_commit(), pyscf=PYSCF_VERSION)
+    code = dict(git_state(), pyscf=PYSCF_VERSION, numpy=np.__version__,
+                xc_backend=XC.backend())
     records = []
     for r, c in refmatch:
         rec = dict(schema='stage6-doubles/1', target_id=int(r['id']),
@@ -450,7 +460,7 @@ def molecule_run(name, xc, basis='6-31+g*', N=4096, seeds=(1, 2), sigma=3.0, del
                                  W_bare_overlap=c.get('W_overlap'))
         rec['geometry_sha256'] = geo_hash(name)
         rec['basis'] = basis
-        rec['basis_sha256'] = basis_hash(basis)
+        rec['basis_sha256'] = basis_hash(basis, name)
         rec['method'] = 'determinant-fit'
         rec['functional'] = xc
         rec['grid'] = dict(sinfo.get('grid', dict(level=level)))

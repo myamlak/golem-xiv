@@ -320,11 +320,12 @@ def run_molecule(name, xc, basis='6-31+g*', ntop=40, solver='davidson',
                              auxbasis=auxbasis, max_memory=max_memory)
     if not m.converged:
         raise RuntimeError(f'N-2 reference SCF did not converge for {name} {xc}')
-    no, nmo = mol.nelectron // 2, mol.nao
+    # PySCF drops linearly dependent orbitals, so count the orbitals, not the AOs.
+    no, nmo = mol.nelectron // 2, m.mo_coeff.shape[1]
     nvir = nmo - no
     rec = dict(molecule=name, functional=xc, basis=basis, charge=int(charge),
                converged=bool(m.converged), e_n2=float(m.e_tot),
-               nocc=no, nvir=nvir, nao=nmo, symmetry=info['group'],
+               nocc=no, nvir=nvir, nao=mol.nao, symmetry=info['group'],
                solver=solver, nroot=int(nroot), max_vec=int(max_vec),
                max_iter=int(max_iter), residue_thresh=float(residue),
                aux=aux_metadata(m, auxbasis),

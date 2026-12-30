@@ -140,6 +140,16 @@ _CLIB = None
 _KIND = {'lc_blyp': 0, 'pbe': 1, 'pbe0': 2, 'blyp': 3}
 
 
+def backend():
+    """'numpy', or the SHA-256 of the optional compiled library when it is used."""
+    lib = _clib()
+    if not lib:
+        return 'numpy'
+    import hashlib
+    with open(lib._name, 'rb') as stream:
+        return 'library ' + hashlib.sha256(stream.read()).hexdigest()
+
+
 def _clib():
     global _CLIB
     if _CLIB is None:

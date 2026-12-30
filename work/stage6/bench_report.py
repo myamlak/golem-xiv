@@ -25,6 +25,15 @@ def load_results(outdir):
     for path in sorted(glob.glob(os.path.join(outdir, '*', '*.json'))):
         d = json.load(open(path))
         if d.get('failed'):
+            # A failed molecule stays in every denominator.
+            for ref in _refs(d.get('molecule')):
+                recs.append(dict(
+                    target_id=int(ref['id']), molecule=ref['molecule'], state=ref['state'],
+                    set=ref['set'], functional=d.get('functional'), class_H=None, W=None,
+                    reference=dict(tbe_eV=ref['tbe'], tbe_avtz_eV=ref['tbe_avtz'],
+                                   safe=B.SAFE.get((ref['molecule'], ref['state']))),
+                    result=dict(status='failed', energy_eV=None, reason=d.get('error')),
+                    **{'class': ref['cls']}))
             continue
         xc = d.get('functional', os.path.basename(os.path.dirname(path)))
         rows = d.get('records', [])
