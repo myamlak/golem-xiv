@@ -25,19 +25,19 @@ orthogonalisation, frozen core and `E_HF`) while forming J/K from the small two-
 integral array directly; PySCF's general J/K allocation requested a larger buffer than
 available memory on this host at times.
 
-## BH, BF and Li2 (errors in kcal/mol relative to full CI)
+## BH, BF and Li2 (all entries in kcal/mol relative to full CI)
 
 | molecule | scale | HF error | old pair-form error | corrected error | old E_corr | corrected E_corr |
 |---|---:|---:|---:|---:|---:|---:|
-| BH | 1.0 | 35.880 | -25.923 | -24.060 | -0.0985 | -0.0955 |
-| BH | 1.3 | 47.078 | -16.251 | -13.866 | -0.1009 | -0.0971 |
-| BH | 1.7 | 73.211 | -7.457 | -6.168 | -0.1286 | -0.1265 |
-| BF | 1.0 | 53.685 | -20.847 | -18.235 | -0.1188 | -0.1146 |
-| BF | 1.3 | 66.578 | -14.929 | -11.513 | -0.1299 | -0.1244 |
-| BF | 1.7 | 96.192 | 2.755 | 4.911 | -0.1489 | -0.1455 |
-| Li2 | 1.0 | 17.365 | -12.705 | -11.804 | -0.0479 | -0.0465 |
-| Li2 | 1.3 | 19.465 | -12.511 | -12.304 | -0.0510 | -0.0506 |
-| Li2 | 1.7 | 32.631 | -9.802 | -12.744 | -0.0676 | -0.0723 |
+| BH | 1.0 | 35.880 | -25.923 | -24.060 | -61.803 | -59.940 |
+| BH | 1.3 | 47.078 | -16.251 | -13.866 | -63.329 | -60.943 |
+| BH | 1.7 | 73.211 | -7.457 | -6.168 | -80.668 | -79.379 |
+| BF | 1.0 | 53.685 | -20.847 | -18.235 | -74.532 | -71.920 |
+| BF | 1.3 | 66.578 | -14.929 | -11.513 | -81.507 | -78.090 |
+| BF | 1.7 | 96.192 | 2.755 | 4.911 | -93.437 | -91.281 |
+| Li2 | 1.0 | 17.365 | -12.705 | -11.804 | -30.070 | -29.169 |
+| Li2 | 1.3 | 19.465 | -12.511 | -12.304 | -31.976 | -31.770 |
+| Li2 | 1.7 | 32.631 | -9.802 | -12.744 | -42.433 | -45.375 |
 
 Equilibrium absolute errors improve for all three molecules; BH improves at all three
 distances; BF and Li2 worsen slightly at x1.7.  Across all nine points 7/9 absolute
