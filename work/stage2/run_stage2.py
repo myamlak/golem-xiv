@@ -50,7 +50,15 @@ def run_repair1(args):
                 rng = np.random.default_rng([args.seed, s2.LAW_IDS[law]])
                 count = max(4, int(args.scale * s2.LAWS[law][2]))
                 for idx in range(min(args.nmodels, count)):
-                    m = s2.lattice_l2b(rng) if law == 'L2b' else s2.LAWS[law][1](rng)
+                    try:
+                        m = (s2.lattice_l2b(rng, slot=idx) if law == 'L2b'
+                             else s2.LAWS[law][1](rng))
+                    except s2.L2BGenerationRefusal as exc:
+                        out.append(dict(law=law, index=idx, refused=True, attempts=exc.attempts,
+                                        reason=exc.reason, last_info=exc.last_info,
+                                        candidate=candidate, shared_exchange=shared))
+                        log.append(f'{law} model={idx} REFUSED after {exc.attempts}: {exc.reason}')
+                        continue
                     if not m.prepare():
                         continue
                     s2.GAP_POLICY = 'clip'
@@ -90,7 +98,15 @@ def run_relax(args):
                 rng = np.random.default_rng([args.seed, s2.LAW_IDS[law]])
                 count = max(4, int(args.scale * s2.LAWS[law][2]))
                 for idx in range(min(args.nmodels, count)):
-                    m = s2.lattice_l2b(rng) if law == 'L2b' else s2.LAWS[law][1](rng)
+                    try:
+                        m = (s2.lattice_l2b(rng, slot=idx) if law == 'L2b'
+                             else s2.LAWS[law][1](rng))
+                    except s2.L2BGenerationRefusal as exc:
+                        out.append(dict(law=law, index=idx, refused=True, attempts=exc.attempts,
+                                        reason=exc.reason, last_info=exc.last_info,
+                                        candidate=candidate, shared_exchange=shared))
+                        log.append(f'{law} model={idx} REFUSED after {exc.attempts}: {exc.reason}')
+                        continue
                     if not m.prepare():
                         continue
                     s2.SHARED_EXCHANGE = shared

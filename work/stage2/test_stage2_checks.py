@@ -51,38 +51,89 @@ def main():
     out['stream_preservation'] = stream_rows
     print('stream preservation: passed', flush=True)
 
-    # L2b structural checks over all 60 seed-1 models.
+    # L2b has its own immutable ID; all 60 requested slots must be active.
     rng = np.random.default_rng([1, s2.LAW_IDS['L2b']])
     l2b_rows = []
     for i in range(60):
-        m = s2.lattice_l2b(rng)
+        m = s2.lattice_l2b(rng, slot=i)
         assert m.h.shape == (3, 3) and m.g.shape == (3, 3, 3, 3)
         assert m.nel == 4 and np.array_equal(m.site, np.array([0, 0, 1]))
         assert np.allclose(m.h, m.h.T, atol=0, rtol=0)
+        assert m.prepare()
+        assert m.info['accepted'] is True
+        active, structural = s2._l2b_structure(m)
+        assert active, (i, structural, m.info)
+        assert structural['lp_occupation'] >= 0.90
+        assert structural['bond_density_abs'] >= 1.0e-4
+        assert structural['bond_flow_frobenius'] >= 1.0e-4
+        assert m.info['delta_lp'] >= 6.0 and m.info['delta_lp'] <= 8.0
+        assert 0.60 <= m.info['t'] <= 1.40
+        assert 0.50 <= m.info['U0'] <= 1.50
         assert _eightfold(m.g), f'L2b {i} ERI symmetry'
-        assert m.info['U_A'] >= 0 and m.info['U_B'] >= 0 and m.info['U_pb'] >= 0
-        assert 0.05 <= m.info['j'] <= 0.25 and 1.0 <= m.info['delta_lp'] <= 4.0
-        ok = m.prepare()
-        assert ok, f'L2b {i} RHF failed'
         e_fci = s2.exact_energy(m)
         assert np.isfinite(e_fci), f'L2b {i} FCI'
-        s2.GAP_POLICY = 'clip'; s2.SHARED_EXCHANGE = False
+        s2.SHARED_EXCHANGE = False
+        s2.GAP_POLICY = 'clip'
         e_spin = s2.flow_spin(m)
-        e_2ch = s2.flow_two_channel(m)
-        assert np.isfinite(e_spin) and np.isfinite(e_2ch)
+        e_two = s2.flow_two_channel(m)
+        assert np.isfinite(e_spin) and np.isfinite(e_two)
+        assert abs(e_spin) > 1.0e-12 or abs(e_two) > 1.0e-12
         l2b_rows.append(dict(index=i, E_HF=float(m.e_hf), E_FCI=float(e_fci),
-                             E_B_spin=float(e_spin), E_B_2ch=float(e_2ch),
+                             E_B_spin=float(e_spin), E_B_two_channel=float(e_two),
                              min_gap_raw=float(m.raw_gaps.min()),
-                             **{k: float(v) for k, v in m.info.items()}))
+                             structure=structural, info=dict(m.info)))
+    assert len(l2b_rows) == 60
     out['l2b'] = l2b_rows
     print('L2b structural: passed 60 models', flush=True)
+
+    # Same generator stream and common model realisation across candidate settings.
+    common_ok = True
+    reference_models = None
+    for shared in (False, True):
+        for policy in ('clip', 'shift'):
+            s2.SHARED_EXCHANGE = shared
+            s2.GAP_POLICY = policy
+            rng = np.random.default_rng([1, s2.LAW_IDS['L2b']])
+            models = [s2.lattice_l2b(rng, slot=i) for i in range(60)]
+            if reference_models is None:
+                reference_models = models
+            else:
+                for i, (m, ref) in enumerate(zip(models, reference_models)):
+                    common_ok &= bool(
+                        np.array_equal(m.h, ref.h) and np.array_equal(m.g, ref.g)
+                        and np.array_equal(m.site, ref.site) and m.nel == ref.nel
+                        and np.allclose(m.h, m.h.T, atol=0, rtol=0))
+    assert common_ok
+    out['l2b_common_realisation'] = bool(common_ok)
+    print('L2b common realisation across settings: passed', flush=True)
+
+    # A forced structural failure must raise a named refusal after max_attempts.
+    original_structure = s2._l2b_structure
+    try:
+        s2._l2b_structure = lambda model, **kwargs: (False, dict(reason='forced_refusal'))
+        rng = np.random.default_rng([1, s2.LAW_IDS['L2b']])
+        try:
+            s2.lattice_l2b(rng, slot=17, max_attempts=3)
+            raise AssertionError('expected L2BGenerationRefusal')
+        except s2.L2BGenerationRefusal as exc:
+            assert exc.attempts == 3 and exc.slot == 17
+            out['l2b_refusal_test'] = dict(attempts=exc.attempts, slot=exc.slot,
+                                           reason=exc.reason)
+        r = s2.test_law('L2b', lambda m: 0.0, 1, scale=0.1)
+        assert r['gate_blocked'] is True and r['refused'] == r['requested']
+        out['l2b_refusal_gate_blocked'] = dict(requested=r['requested'],
+                                               refused=r['refused'],
+                                               gate_blocked=r['gate_blocked'])
+    finally:
+        s2._l2b_structure = original_structure
+    print('L2b refusal path: passed', flush=True)
 
     # Repair 2: shifted active gaps reach the floor, and the clip control is unchanged.
     neg = [r['index'] for r in l2b_rows if r['min_gap_raw'] < 0]
     rng = np.random.default_rng([1, s2.LAW_IDS['L2b']])
     shift_rows = []
     for i in range(60):
-        m = s2.lattice_l2b(rng); m.prepare()
+        m = s2.lattice_l2b(rng, slot=i); m.prepare()
         K, J = s2.weighted_pairs(m)
         d_clip, diag_clip = s2.candidate_gaps(m, K, J, 'spin', policy='clip')
         d_shift, diag_shift = s2.candidate_gaps(m, K, J, 'spin', policy='shift')

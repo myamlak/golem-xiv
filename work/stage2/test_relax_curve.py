@@ -71,12 +71,64 @@ def test_relax():
                 gradient_inf=out['selected']['gradient_inf'])
 
 
+def test_stage2_four_columns():
+    base = dict(E_base=-1.0)
+    out = ce.stage2_total_from_parts(
+        base, E_B_spin_odd=-0.01, E_B_spin_even=-0.02,
+        E_B_charge=-0.04)
+    assert abs(out['E_B_two_channel_lr'] - (0.75 * -0.02 + 0.25 * -0.04)) < 1e-15
+    assert abs(out['E_total_stage2'] - (-1.0 + out['E_B_two_channel_lr'])) < 1e-15
+    for key in ('E_B_spin_odd_lr', 'E_B_spin_even_lr', 'E_B_charge_lr',
+                'E_B_two_channel_lr'):
+        assert key in ce.CURVE_COLUMNS
+    wrong = 0.75 * -0.01 + 0.25 * -0.04
+    assert abs(wrong - out['E_B_two_channel_lr']) > 1e-6
+    try:
+        ce.stage2_total_from_parts(base, E_B_spin_odd=-0.01, E_B_charge=-0.04)
+        raise AssertionError('expected missing spin-even error')
+    except ValueError:
+        pass
+    return out
+
+
+def test_cross_centre_shift():
+    import curve_protocol as cp
+    raw = np.array([0.01, -0.05, 0.0, -1.0])
+    active = np.array([True, True, True, False])
+    channels = np.array([[0, 0], [0, 1], [1, 0], [0, 0]], int)
+    shift = cp._channel_shift(raw, active, channels, 'shift')
+    clip = cp._channel_shift(raw, active, channels, 'clip')
+    assert abs(shift[0] - 0.01) < 1e-15
+    assert abs(shift[1] - 2e-3) < 1e-15
+    assert abs(shift[2] - 2e-3) < 1e-15
+    assert np.allclose(clip, np.maximum(raw, 2e-3), atol=0, rtol=0)
+    return dict(shift=shift.tolist(), clip=clip.tolist())
+
+
+def test_frozen_core_smoke():
+    from pyscf import gto, scf
+    import curve_protocol as cp
+    mol = gto.M(atom='H 0 0 0; H 0 0 0.741', basis='sto-3g', verbose=0)
+    mf = scf.RHF(mol); mf.conv_tol = 1e-11; mf.kernel()
+    model, Ccore, Cact, g_lr, Ecore = cp._build_active_model(mol, mf, 'H2', shared=True)
+    diff = float(Ecore + model.e_hf - mf.e_tot)
+    assert abs(diff) < 1e-8
+    return dict(Ecore=Ecore, active_hf=float(model.e_hf),
+                full_rhf=float(mf.e_tot), difference=diff)
+
+
 def main():
     out = {}
     out['b_assembly'] = test_b_assembly(); print('b_assembly passed', flush=True)
     out['base_components_h2'] = test_base_components_h2(); print('base_components_h2 passed', flush=True)
     out['valence_bond_flow'] = test_valence_bond_flow(); print('valence_bond_flow passed', flush=True)
     out['relax'] = test_relax(); print('relax passed', out['relax'], flush=True)
+    out['stage2_four_columns'] = test_stage2_four_columns()
+    print('stage2_four_columns passed', flush=True)
+    out['cross_centre_shift'] = test_cross_centre_shift()
+    print('cross_centre_shift passed', flush=True)
+    out['frozen_core_smoke'] = test_frozen_core_smoke()
+    print('frozen_core_smoke passed', flush=True)
     json.dump(out, open('test_relax_curve_results.json', 'w'), indent=1, default=float)
     print('written test_relax_curve_results.json', flush=True)
 

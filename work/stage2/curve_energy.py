@@ -185,17 +185,26 @@ class CurveProtocol:
 
 CURVE_COLUMNS = (
     'distance', 'E_HF_full', 'delta_E_x_lr', 'E_x_sr_PBE', 'E_c_sr_pairgas', 'E_base',
-    'E_B_spin_lr', 'E_B_charge_lr', 'E_B_two_channel_lr', 'E_total_stage2',
-    'E_reference', 'E_reference_asymptote',
+    'E_B_spin_odd_lr', 'E_B_spin_even_lr', 'E_B_charge_lr', 'E_B_two_channel_lr',
+    'E_total_stage2', 'E_reference', 'E_reference_asymptote',
 )
 
 
-def stage2_total_from_parts(base_components, E_B_spin=None, E_B_charge=None, E_B=None):
-    """Combine Stage 1 base components with the long-range B contribution."""
-    E_base = base_components['E_base']
-    if E_B is None:
-        if E_B_spin is None or E_B_charge is None:
-            raise ValueError('give E_B or both E_B_spin and E_B_charge')
-        E_B = 0.75 * E_B_spin + 0.25 * E_B_charge
-    return dict(E_base=E_base, E_B_spin_lr=E_B_spin, E_B_charge_lr=E_B_charge,
-                E_B_two_channel_lr=E_B, E_total_stage2=E_base + E_B)
+def stage2_total_from_parts(base_components, E_B_spin_odd=None,
+                            E_B_spin_even=None, E_B_charge=None,
+                            E_B_two_channel=None):
+    """Combine the Stage 1 base with the defined B components.
+
+    E_B_spin_odd is a standalone flow_spin comparator. The two-channel total
+    is ALWAYS 0.75*trace(K,f_both) + 0.25*trace(2J-K,f_both).
+    """
+    if E_B_two_channel is None:
+        if E_B_spin_even is None or E_B_charge is None:
+            raise ValueError('two-channel assembly requires E_B_spin_even and E_B_charge')
+        E_B_two_channel = 0.75*float(E_B_spin_even) + 0.25*float(E_B_charge)
+    return dict(E_base=float(base_components['E_base']),
+                E_B_spin_odd_lr=None if E_B_spin_odd is None else float(E_B_spin_odd),
+                E_B_spin_even_lr=None if E_B_spin_even is None else float(E_B_spin_even),
+                E_B_charge_lr=None if E_B_charge is None else float(E_B_charge),
+                E_B_two_channel_lr=float(E_B_two_channel),
+                E_total_stage2=float(base_components['E_base']) + float(E_B_two_channel))
