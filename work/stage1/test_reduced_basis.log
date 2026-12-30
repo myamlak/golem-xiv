@@ -1,0 +1,10 @@
+cigar1 (1, 1) nao 105 Ehf 10.11169 Ec 95.198 err% -5.39 t 54.9
+cigar1 (2, 1) nao 80 Ehf 10.149288 Ec 94.795 err% -5.79 t 77.9
+cigar1 (1, 2) nao 80 Ehf 10.111715 Ec 94.538 err% -6.05 t 49.8
+cigar1 (2, 2) nao 55 Ehf 10.153744 Ec 93.722 err% -6.86 t 7.9
+cigar1 (3, 2) nao 30 Ehf 10.817868 Ec 100.139 err% -0.48 t 4.6
+iso8w10 (1, 1) nao 80 Ehf 230.513318 Ec 297.849 err% -5.85 t 11.9
+iso8w10 (2, 1) nao 55 Ehf 230.606957 Ec 293.374 err% -7.26 t 8.2
+iso8w10 (1, 2) nao 55 Ehf 230.524958 Ec 283.422 err% -10.41 t 6.4
+iso8w10 (2, 2) nao 30 Ehf 230.647044 Ec 265.993 err% -15.92 t 4.4
+iso8w10 (3, 2) nao 14 Ehf 264.008345 Ec 228.627 err% -27.73 t 9.1

@@ -1,0 +1,10 @@
+118 molecules; HF max diff 0.0 kcal/mol
+HF                                                               mean -167.36 MAE 167.36 max 348.48 shifts  4.92
+sr PBE + model pair0.4 + long-range MP2                          mean  -45.62 MAE  45.66 max 106.59 shifts  3.10
+sr PBE + model k1.5_0.4 + long-range MP2                         mean   +2.65 MAE   3.76 max  19.24 shifts  2.17
+sr PBE + model k2.0_0.4 + long-range MP2                         mean   -3.52 MAE   4.08 max  13.08 shifts  2.12
+   worst [('O3', -13.1), ('SiF4', -12.4), ('SO2', -12.0), ('C2H6SO', -10.1), ('C2F4', 9.2), ('isobutane', -9.1), ('C2H6CHOH', -8.8), ('trans-butane', -8.7), ('butadiene', -8.7), ('AlF3', -8.4), ('isobutene', -8.1), ('H2CCHCN', -7.9), ('CH3CH2OH', -7.5), ('CH3CH2OCH3', -7.4), ('C3H9N', -7.3), ('C3H8', -7.3), ('C2H6NH', -6.9), ('C3H6_Cs', -6.8), ('H2O2', -6.8), ('CH3CH2NH2', -6.6), ('CH3OCH3', -6.4), ('2-butyne', -6.3), ('ClNO', -6.3), ('NCCN', -6.3), ('H2O', -6.3)]
+   worst20 saved ['O3', 'SiF4', 'SO2', 'C2H6SO', 'C2F4', 'isobutane', 'C2H6CHOH', 'trans-butane', 'butadiene', 'AlF3', 'isobutene', 'H2CCHCN', 'CH3CH2OH', 'CH3CH2OCH3', 'C3H9N', 'C3H8', 'C2H6NH', 'C3H6_Cs', 'H2O2', 'CH3CH2NH2']
+sr PBE + model k3.0_0.4 + long-range MP2                         mean  -12.94 MAE  12.99 max  26.79 shifts  2.05
+sr PBE + model k2.0_0.4 (no long-range)                          mean  -12.38 MAE  12.40 max  30.65 shifts  2.14
+HF + model k2.0 full interaction mu=0                            mean  -26.57 MAE  27.41 max 133.48 shifts  6.32

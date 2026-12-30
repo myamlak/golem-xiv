@@ -1,0 +1,10 @@
+Stage 3 joining analysis (design seed 1, preliminary)
+On-atom reference: pair form corrected exact; excitation fails with M;
+joined = excitation + pair - second order.
+Law summary:
+L1-bond: n=20 no=[1, 1] nv=[1, 1] old=0.00% pair=0.00% exc=0.00% join=64.95%
+L2-polar: n=60 no=[1, 1] nv=[1, 1] old=0.64% pair=0.64% exc=0.64% join=60.27%
+L3-chain: n=40 no=[2, 2] nv=[2, 2] old=8.93% pair=11.78% exc=6.87% join=75.74%
+L4-poor: n=40 no=[1, 1] nv=[3, 3] old=35.06% pair=20.59% exc=60.88% join=28.18%
+L4-rich: n=40 no=[3, 3] nv=[1, 1] old=16.00% pair=21.64% exc=29.95% join=837.73%
+L5-shell: n=40 no=[2, 2] nv=[2, 2] old=38.50% pair=42.07% exc=7.35% join=4389.84%

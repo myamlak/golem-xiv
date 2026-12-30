@@ -1,0 +1,11 @@
+candidate flow_spin, seed 1 (design set); errors in per cent of the energy missing in Hartree-Fock
+law            models   error    bias  median   worst   gate
+L1-bond            20     0.0    +0.0     0.0       0    0.1  pass
+L2-polar           60     0.6    -0.6     0.3       7    5.0  pass
+L3-chain           40     7.3    +7.3     4.1      38   10.0  pass
+L4-poor            40    10.7    -1.5    10.8      51   15.0  pass
+L4-rich            40     8.6    -2.1     9.0      29   15.0  pass
+L5-shell           40     7.3    +2.6     3.5      68   15.0  pass
+L6-dispersion      30   123.0  +123.0   100.0     238   15.0  FAIL
+L7-molecules       63    17.5   +12.8    10.3      90   15.0  FAIL
+written laws-flow_spin-1.json

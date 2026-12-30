@@ -1,0 +1,20 @@
+level4 completed: 18 of 20
+AlF3           Ec L2 -1.357367 L4 -1.357369 d -0.00 kcal/mol EHFdiff 0.00e+00 time 144s
+C2F4           Ec L2 -1.568571 L4 -1.568561 d +0.01 kcal/mol EHFdiff 0.00e+00 time 296s
+C2H6CHOH       Ec L2 -0.985096 L4 -0.985096 d -0.00 kcal/mol EHFdiff 0.00e+00 time 431s
+C2H6NH         Ec L2 -0.738159 L4 -0.738157 d +0.00 kcal/mol EHFdiff 0.00e+00 time 314s
+C2H6SO         Ec L2 -1.374945 L4 -1.374946 d -0.00 kcal/mol EHFdiff 0.00e+00 time 328s
+C3H6_Cs        Ec L2 -0.668499 L4 -0.668499 d -0.00 kcal/mol EHFdiff 0.00e+00 time 218s
+C3H9N          Ec L2 -0.968456 L4 -0.968463 d -0.00 kcal/mol EHFdiff 0.00e+00 time 723s
+CH3CH2OCH3     Ec L2 -0.982287 L4 -0.982291 d -0.00 kcal/mol EHFdiff 0.00e+00 time 697s
+CH3CH2OH       Ec L2 -0.754712 L4 -0.754709 d +0.00 kcal/mol EHFdiff 0.00e+00 time 242s
+H2CCHCN        Ec L2 -0.811380 L4 -0.811382 d -0.00 kcal/mol EHFdiff 0.00e+00 time 366s
+H2O2           Ec L2 -0.555138 L4 -0.555138 d -0.00 kcal/mol EHFdiff 0.00e+00 time 34s
+O3             Ec L2 -0.761022 L4 -0.761021 d +0.00 kcal/mol EHFdiff 0.00e+00 time 53s
+SO2            Ec L2 -1.129948 L4 -1.129949 d -0.00 kcal/mol EHFdiff 0.00e+00 time 63s
+SiF4           Ec L2 -1.712990 L4 -1.712973 d +0.01 kcal/mol EHFdiff 0.00e+00 time 241s
+butadiene      Ec L2 -0.846557 L4 -0.846557 d +0.00 kcal/mol EHFdiff 0.00e+00 time 306s
+isobutane      Ec L2 -0.950029 L4 -0.950037 d -0.01 kcal/mol EHFdiff 0.00e+00 time 464s
+isobutene      Ec L2 -0.898799 L4 -0.898797 d +0.00 kcal/mol EHFdiff 0.00e+00 time 510s
+trans-butane   Ec L2 -0.948990 L4 -0.948997 d -0.00 kcal/mol EHFdiff 0.00e+00 time 672s
+max |d| kcal/mol 0.010768920099220643 mean 0.0023566121589130395

@@ -1,0 +1,15 @@
+atom H: base_lr -0.36585814 N1 0.000000 cand2 0.000000 t 0.78s
+atom Li: base_lr -6.18696773 N1 -0.044107 cand2 -0.066666 t 0.23s
+atom Be: base_lr -12.61876061 N1 -0.071637 cand2 -0.105943 t 0.23s
+atom B: base_lr -21.70955866 N1 -0.089133 cand2 -0.129903 t 0.44s
+atom C: base_lr -33.80326027 N1 -0.103167 cand2 -0.150792 t 0.39s
+atom N: base_lr -49.22424070 N1 -0.114043 cand2 -0.171295 t 0.44s
+atom O: base_lr -68.26164017 N1 -0.154379 cand2 -0.239859 t 0.66s
+atom F: base_lr -91.26660777 N1 -0.190610 cand2 -0.307675 t 0.44s
+atom Na: base_lr -150.10448726 N1 -0.223534 cand2 -0.420889 t 0.46s
+atom Mg: base_lr -186.04454171 N1 -0.246818 cand2 -0.482727 t 0.47s
+atom Al: base_lr -226.41904689 N1 -0.262025 cand2 -0.500400 t 0.69s
+atom Si: base_lr -271.40417061 N1 -0.276281 cand2 -0.521905 t 0.72s
+atom P: base_lr -321.15554068 N1 -0.289214 cand2 -0.542415 t 0.60s
+atom S: base_lr -375.78345933 N1 -0.327585 cand2 -0.592006 t 0.58s
+atom Cl: base_lr -435.48053792 N1 -0.363243 cand2 -0.639776 t 0.69s

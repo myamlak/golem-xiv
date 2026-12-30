@@ -1,0 +1,28 @@
+eri built 45 3.699907064437866
+{'ne': 2, 'wp': 0.1, 'wz': 0.1, 'exact': 29.0492, 'E_HF': 0.5290431856945365, 'Ec_mHa': 28.736555027227233, 'Ec_CCSD_mHa': 28.736555027227233, 'Ec_T_mHa': -0.0, 'ratio': 0.9892373981805775, 't': 27.58978271484375}
+{'ne': 2, 'wp': 1, 'wz': 1, 'exact': 41.203, 'E_HF': 3.7714994177079997, 'Ec_mHa': 38.810205503301944, 'Ec_CCSD_mHa': 38.810205503301944, 'Ec_T_mHa': -0.0, 'ratio': 0.9419266923112866, 't': 14.265796184539795}
+{'ne': 2, 'wp': 10, 'wz': 10, 'exact': 46.5395, 'E_HF': 32.49563706450665, 'Ec_mHa': 42.18924212740993, 'Ec_CCSD_mHa': 42.18924212740993, 'Ec_T_mHa': -0.0, 'ratio': 0.9065254703512057, 't': 15.035095453262329}
+{'ne': 4, 'wp': 0.3, 'wz': 0.21, 'exact': 84.3547, 'E_HF': 3.7736195102067924, 'Ec_mHa': 78.235289452839, 'Ec_CCSD_mHa': 76.42801951345277, 'Ec_T_mHa': 1.8072699393862424, 'ratio': 0.9274561992732948, 't': 24.580845594406128}
+{'ne': 4, 'wp': 1, 'wz': 0.7, 'exact': 100.6261, 'E_HF': 10.11200368013032, 'Ec_mHa': 90.31455557990894, 'Ec_CCSD_mHa': 89.4047646137476, 'Ec_T_mHa': 0.9097909661613321, 'ratio': 0.8975261446077006, 't': 22.112244606018066}
+{'ne': 6, 'wp': 0.21, 'wz': 0.3, 'exact': 139.3018, 'E_HF': 6.725917316683541, 'Ec_mHa': 125.66809156899814, 'Ec_CCSD_mHa': 119.61115591468175, 'Ec_T_mHa': 6.056935654316384, 'ratio': 0.9021282680410314, 't': 62.735636711120605}
+{'ne': 6, 'wp': 0.7, 'wz': 1, 'exact': 170.4688, 'E_HF': 17.230512446767513, 'Ec_mHa': 150.08712706878634, 'Ec_CCSD_mHa': 146.50584632083613, 'Ec_T_mHa': 3.5812807479502275, 'ratio': 0.8804375174154235, 't': 51.2873375415802}
+Traceback (most recent call last):
+  File "C:\Users\myaml\dev\_dft-tddft-program\work\stage1\osc_ref_wells.py", line 16, in <module>
+    res = run_osc_well(int(r['ne']), float(r['wp']), float(r['wz']), Nmax=5, lmax=4,
+                       eri=eri, basis=b, nstarts=1)
+  File "C:\Users\myaml\dev\_dft-tddft-program\work\stage1\osc_well.py", line 49, in run_osc_well
+    r = rhf_general(h1, eri_w, nocc=nocc, nstarts=nstarts, seed=1, tol=conv_tol)
+  File "C:\Users\myaml\dev\_dft-tddft-program\work\stage1\wells_aniso.py", line 102, in rhf_general
+    J, K = jk(P)
+           ~~^^^
+  File "C:\Users\myaml\dev\_dft-tddft-program\work\stage1\wells_aniso.py", line 84, in jk
+    K = np.einsum('prqs,rs->pq', eri, P, optimize=True)
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\_core\einsumfunc.py", line 1635, in einsum
+    new_view = bmm_einsum(einsum_str, *tmp_operands, **kwargs)
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\_core\einsumfunc.py", line 1199, in bmm_einsum
+    b = reshape(b, new_shape_b)
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\_core\fromnumeric.py", line 299, in reshape
+    return _wrapfunc(a, 'reshape', shape, order=order)
+  File "C:\Users\myaml\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\_core\fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 31.3 MiB for an array with shape (45, 45, 45, 45) and data type float64
